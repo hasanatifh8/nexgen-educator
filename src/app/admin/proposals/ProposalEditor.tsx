@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { IconCheck, IconDownload, IconEye, IconRefresh } from "@/components/Icons";
+import { IconCheck, IconDownload, IconEye, IconMail, IconRefresh } from "@/components/Icons";
 import { formatINR } from "@/lib/catalog";
 import { loadProposalAssets } from "@/lib/proposal/assets";
 import { buildProposalPdf, programFee, programHoursTotal, type ProposalOrg, type ProposalProgram, type ProposalStats } from "@/lib/proposal/pdf";
-import { BOARDS, DESIGNATIONS, LIMITS, SALUTATIONS, proposalFileName, validateProposal, type ProposalErrors, type ProposalInput } from "@/lib/proposal/types";
+import { BOARDS, DESIGNATIONS, LIMITS, SALUTATIONS, addressee, proposalFileName, validateProposal, type ProposalEmail, type ProposalErrors, type ProposalInput } from "@/lib/proposal/types";
 import { Field, FormError, inputCls } from "../fields";
-import { markProposalDownloadedAction, saveProposalAction } from "./actions";
+import { emailProposalAction, markProposalDownloadedAction, saveProposalAction } from "./actions";
+import EmailProposalDialog, { type EmailDraft } from "./EmailProposalDialog";
 
 type Props = {
   initial: ProposalInput;
@@ -20,17 +21,39 @@ type Props = {
   onlinePayments?: boolean;
   /** Start the download as soon as the page opens (the “Download” link on the list). */
   autoDownload?: boolean;
+  /** Emails already sent for this proposal. */
+  emails?: ProposalEmail[];
 };
+
+const fmtSent = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+
+/** First draft of the covering email, written from the proposal's own details. The admin can edit all of it. */
+function emailDraft(form: ProposalInput, ref: string, orgName: string, lastTo: string): EmailDraft {
+  const signature = [form.preparedBy, form.preparedByTitle, orgName, form.preparedPhone].filter(Boolean).join("\n");
+  return {
+    to: lastTo,
+    cc: "",
+    subject: `Teacher training proposal for ${form.schoolName} (${ref})`,
+    message:
+      `Dear ${addressee(form)},\n\n` +
+      `Please find attached our proposal for teacher professional development at ${form.schoolName}. ` +
+      `It sets out the programmes we recommend, how certification works, and the fees for your team.\n\n` +
+      `I would be glad to answer any questions or set up a short call at a time that suits you.\n\n` +
+      `Warm regards,\n${signature}`,
+  };
+}
 
 const optional = (label: string) => <>{label} <span className="font-normal text-slate-400">(optional)</span></>;
 
-export default function ProposalEditor({ initial, saved, programs, org, stats, attemptsPerDay, onlinePayments = false, autoDownload }: Props) {
+export default function ProposalEditor({ initial, saved, programs, org, stats, attemptsPerDay, onlinePayments = false, autoDownload, emails = [] }: Props) {
   const [form, setForm] = useState<ProposalInput>(initial);
   const [current, setCurrent] = useState(saved);
   const [dirty, setDirty] = useState(false);
   const [errors, setErrors] = useState<ProposalErrors>({});
   const [error, setError] = useState<string>();
-  const [busy, setBusy] = useState<"save" | "download" | null>(null);
+  const [busy, setBusy] = useState<"save" | "download" | "email" | null>(null);
+  const [sentLog, setSentLog] = useState(emails);
+  const [emailing, setEmailing] = useState<{ id: string; ref: string; draft: EmailDraft } | null>(null);
   const [notice, setNotice] = useState<string>();
   const [preview, setPreview] = useState<{ url: string; pages: number } | null>(null);
   const [previewError, setPreviewError] = useState<string>();
@@ -131,6 +154,40 @@ export default function ProposalEditor({ initial, saved, programs, org, stats, a
       setError("Could not create the PDF. Check your connection and try again.");
     } finally {
       setBusy(null);
+    }
+  };
+
+  // Saves first, so the email always carries a reference number and the latest edits.
+  const onEmail = async () => {
+    setBusy("email");
+    try {
+      const s = await save();
+      if (s) setEmailing({ ...s, draft: emailDraft(form, s.ref, org.name, sentLog.at(-1)?.to.join(", ") ?? "") });
+    } catch {
+      setError("Could not save. Check your connection and try again.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const sendEmail = async (draft: EmailDraft): Promise<string | void> => {
+    if (!emailing) return;
+    const doc = await build(form, emailing.ref);
+    const fd = new FormData();
+    fd.set("id", emailing.id);
+    fd.set("to", draft.to);
+    fd.set("cc", draft.cc);
+    fd.set("subject", draft.subject);
+    fd.set("message", draft.message);
+    fd.set("pdf", new File([doc.output("blob")], proposalFileName(form), { type: "application/pdf" }));
+    const res = await emailProposalAction(fd);
+    if (!res.ok) return res.error;
+    setEmailing(null);
+    if (res.entry) {
+      setSentLog((l) => [...l, res.entry!]);
+      setNotice(`Emailed ${proposalFileName(form)} to ${res.entry.to.join(", ")}.`);
+    } else {
+      setNotice("Not actually sent: email isn’t set up on this computer (no RESEND_API_KEY), so it was printed in the server terminal. On the live site it will be delivered.");
     }
   };
 
@@ -283,6 +340,9 @@ export default function ProposalEditor({ initial, saved, programs, org, stats, a
             <button type="button" onClick={onDownload} disabled={busy !== null} className="btn-primary flex-1 py-3 disabled:opacity-60">
               <IconDownload className="h-4 w-4" /> {busy === "download" ? "Preparing PDF…" : current && !dirty ? "Download PDF" : "Save & download PDF"}
             </button>
+            <button type="button" onClick={onEmail} disabled={busy !== null} className="btn-secondary py-3 disabled:opacity-60">
+              <IconMail className="h-4 w-4" /> {busy === "email" ? "Saving…" : current && !dirty ? "Email proposal" : "Save & email"}
+            </button>
             <button type="button" onClick={onSave} disabled={busy !== null || (!!current && !dirty)} className="btn-secondary py-3 disabled:opacity-60">
               {busy === "save" ? "Saving…" : current && !dirty ? "Saved" : "Save"}
             </button>
@@ -290,6 +350,17 @@ export default function ProposalEditor({ initial, saved, programs, org, stats, a
           <p className="mt-2 text-xs text-slate-500">
             {current ? <>Reference <span className="font-mono font-semibold text-navy-900">{current.ref}</span>{dirty && " · unsaved changes"}</> : "A reference number is given when you first save."}
           </p>
+          {sentLog.length > 0 && (
+            <ul className="mt-2 space-y-0.5 text-xs text-slate-600">
+              {sentLog.slice(-3).reverse().map((e) => (
+                <li key={e.sentAt} className="flex gap-1.5">
+                  <IconMail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  <span>Emailed to <span className="font-semibold text-navy-900">{e.to.join(", ")}</span>{e.cc.length ? ` (cc ${e.cc.join(", ")})` : ""} · {fmtSent(e.sentAt)}{e.sentBy ? ` by ${e.sentBy}` : ""}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {emailing && <EmailProposalDialog initial={emailing.draft} fileName={proposalFileName(form)} onClose={() => setEmailing(null)} onSend={sendEmail} />}
         </div>
       </div>
 

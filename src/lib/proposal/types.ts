@@ -41,7 +41,18 @@ export type Proposal = ProposalInput & {
   updatedAt: string;
   /** Last time the PDF was downloaded from the admin portal. */
   downloadedAt?: string;
+  /** Every time the PDF was emailed from the admin portal, oldest first. */
+  emails?: ProposalEmail[];
 };
+
+export type ProposalEmail = { to: string[]; cc: string[]; subject: string; sentAt: string; sentBy: string };
+
+/** Splits “a@x.com, b@y.com; c@z.com” into addresses. Returns null if any of them is invalid. */
+export function parseEmailList(raw: string, max = 5): string[] | null {
+  const list = [...new Set(raw.split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean))];
+  if (list.length > max || list.some((e) => e.length > LIMITS.email || !isEmail(e))) return null;
+  return list;
+}
 
 export const LIMITS = { name: 80, school: 120, city: 60, note: 700, title: 80, phone: 30, email: 120, teachers: 5000 } as const;
 

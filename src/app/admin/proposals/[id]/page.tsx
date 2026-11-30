@@ -38,7 +38,7 @@ async function EditProposal({ params, searchParams }: { params: P["params"]; sea
         <ConfirmDelete action={deleteProposalAction} id={proposal.id} name={`the proposal for ${proposal.schoolName}`} label="Delete proposal" />
       </div>
       <div className="mt-6">
-        <ProposalEditor key={proposal.id} initial={input} saved={{ id: proposal.id, ref }} programs={programs} org={org} stats={stats} attemptsPerDay={attemptsPerDay} onlinePayments={onlinePayments} autoDownload={sp.download === "1"} />
+        <ProposalEditor key={proposal.id} initial={input} saved={{ id: proposal.id, ref }} programs={programs} org={org} stats={stats} attemptsPerDay={attemptsPerDay} onlinePayments={onlinePayments} autoDownload={sp.download === "1"} emails={proposal.emails} />
       </div>
     </>
   );

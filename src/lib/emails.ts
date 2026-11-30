@@ -219,3 +219,15 @@ export function certificateIssuedEmail(firstName: string, brand: Brand, c: { tit
     footnote: `Verification link: ${base}/verify/${c.credentialId}`,
   });
 }
+
+/**
+ * A personal email typed by an admin (e.g. sending a school proposal). Plain letter styling, no banner,
+ * so it reads like a normal business email. Blank lines start paragraphs; single line breaks are kept.
+ */
+export function proposalEmailHtml(message: string): string {
+  const paragraphs = message
+    .split(/\n{2,}/)
+    .map((p) => `<p style="margin:0 0 14px">${escapeHtml(p.trim()).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+  return `<!doctype html><html><body style="margin:0;padding:24px 16px;background:#ffffff"><div style="max-width:620px;font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1e293b">${paragraphs}</div></body></html>`;
+}

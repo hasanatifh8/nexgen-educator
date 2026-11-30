@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { Proposal, ProposalInput } from "./proposal/types";
+import type { Proposal, ProposalEmail, ProposalInput } from "./proposal/types";
 import { getJson, setJson, withLock } from "./store";
 
 /** School proposals, stored as one document (Postgres in production, data/proposals.json locally — see ./store). */
@@ -56,5 +56,16 @@ export async function markProposalDownloaded(id: string) {
 export async function deleteProposal(id: string) {
   await withLock(KEY, async () => {
     await setJson(KEY, (await readAll()).filter((p) => p.id !== id));
+  });
+}
+
+export async function recordProposalEmail(id: string, entry: ProposalEmail) {
+  await withLock(KEY, async () => {
+    const list = await readAll();
+    const p = list.find((x) => x.id === id);
+    if (p) {
+      p.emails = [...(p.emails ?? []), entry].slice(-50);
+      await setJson(KEY, list);
+    }
   });
 }

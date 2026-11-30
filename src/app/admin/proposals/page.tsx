@@ -51,8 +51,8 @@ async function Proposals({ searchParams }: { searchParams: PageProps<"/admin/pro
                       {p.discountPercent > 0 && <span className="block text-xs font-semibold text-orange-700">{p.discountPercent}% off</span>}
                     </td>
                     <td className="px-4 py-4 text-xs">
-                      <span className={`rounded-full px-2 py-0.5 font-bold whitespace-nowrap ring-1 ${expired ? "bg-slate-100 text-slate-600 ring-slate-200" : p.downloadedAt ? "bg-emerald-50 text-emerald-700 ring-emerald-200" : "bg-amber-50 text-amber-700 ring-amber-200"}`}>
-                        {expired ? "Expired" : p.downloadedAt ? "Downloaded" : "Draft"}
+                      <span className={`rounded-full px-2 py-0.5 font-bold whitespace-nowrap ring-1 ${expired ? "bg-slate-100 text-slate-600 ring-slate-200" : p.emails?.length ? "bg-sky-50 text-sky-800 ring-sky-200" : p.downloadedAt ? "bg-emerald-50 text-emerald-700 ring-emerald-200" : "bg-amber-50 text-amber-700 ring-amber-200"}`}>
+                        {expired ? "Expired" : p.emails?.length ? "Emailed" : p.downloadedAt ? "Downloaded" : "Draft"}
                       </span>
                       <p className="mt-1.5 text-slate-500">Dated {fmtDate(p.issuedOn)}</p>
                       <p className="text-slate-400">Valid until {fmtDate(p.validUntil)}</p>
