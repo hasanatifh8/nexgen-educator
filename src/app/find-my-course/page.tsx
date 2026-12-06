@@ -6,7 +6,7 @@ import CourseFinder from "@/components/CourseFinder";
 import Footer from "@/components/Footer";
 import { IconBadge, IconBook, IconPhone, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
-import { audienceOf, toCourseOutline } from "@/lib/catalog";
+import { toCourseOutline } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { FINDER_PATH, parseFinderAnswers } from "@/lib/courseFinder";
 import { getCurrentUser } from "@/lib/dal";
@@ -14,20 +14,20 @@ import { getCurrentUser } from "@/lib/dal";
 export const metadata: Metadata = {
   title: "Find the right course for you",
   description:
-    "Answer three quick questions and get the teacher training courses that fit your role, your goal and your experience — free and paid courses with a certificate.",
+    "Teachers, school students, college students and developers: answer four quick questions and get the AI courses that fit who you are, your goal and your experience — with a verifiable certificate.",
   alternates: { canonical: FINDER_PATH },
 };
 
 async function Finder({ searchParams }: { searchParams: PageProps<"/find-my-course">["searchParams"] }) {
   await connection(); // catalog changes from the admin portal must show immediately
   const [sp, { courses }, user] = await Promise.all([searchParams, getPublicCatalog(), getCurrentUser()]);
-  // The finder’s questions are for teachers; students have their own page.
-  return <CourseFinder courses={courses.filter((c) => audienceOf(c.category) === "teachers").map(toCourseOutline)} initial={parseFinderAnswers(sp)} signedIn={!!user} />;
+  // One finder for everyone: the first answer decides which questions and courses apply.
+  return <CourseFinder courses={courses.map(toCourseOutline)} initial={parseFinderAnswers(sp)} signedIn={!!user} />;
 }
 
 const after = [
-  { icon: IconSparkles, title: "Register free", body: "Your picked courses are saved to your account automatically." },
-  { icon: IconShield, title: "Complete your profile", body: "A one-time step with your ID and CV, so your certificate is trusted." },
+  { icon: IconSparkles, title: "Register free", body: "One sign-up for teachers, students and developers — it takes a minute." },
+  { icon: IconShield, title: "Complete your profile", body: "Teachers add ID and CV; students and developers just a few details." },
   { icon: IconPhone, title: "We help you start", body: "Our team unlocks your courses — and calls you first for paid ones." },
   { icon: IconBook, title: "Learn at your pace", body: "Short lessons on your phone, whenever you have a free moment." },
   { icon: IconBadge, title: "Get certified", body: "Pass the online exam and download your certificate the same day." },
@@ -47,7 +47,7 @@ export default function FindMyCoursePage({ searchParams }: PageProps<"/find-my-c
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow">After you choose</span>
               <h2 className="section-title mt-4">What happens next is simple</h2>
-              <p className="section-lede">No technical skills needed. We guide you at every step.</p>
+              <p className="section-lede">Whoever you are, we guide you at every step.</p>
             </div>
             <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {after.map(({ icon: Icon, title, body }, i) => (

@@ -1,14 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { CATEGORIES, launchLabel, priceShort, type Category, type CourseSummary, type PublicProgram } from "@/lib/catalog";
+import { useDeferredValue, useEffect, useState } from "react";
+import { AUDIENCE_LABEL, CATEGORIES, audienceOf, launchLabel, priceShort, type Audience, type Category, type CourseSummary, type PublicProgram } from "@/lib/catalog";
 import { CATEGORY_ACCENT, LEVEL_STYLES } from "@/lib/styles";
 import { notifyMeAction, requestAccessAction } from "@/app/courses/actions";
-import { IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconClock, IconLock, IconSignal } from "./Icons";
+import { IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconClock, IconLock, IconSearch, IconSignal, IconX } from "./Icons";
 
-const TABS = ["All", ...CATEGORIES] as const;
-type Tab = "All" | Category;
+/** Who a course is for — the first and simplest filter. */
+const AUDIENCES: { key: Audience | "all"; label: string }[] = [
+  { key: "all", label: "Everyone" },
+  { key: "teachers", label: "Teachers" },
+  { key: "school", label: "School students" },
+  { key: "college", label: "College students" },
+  { key: "engineers", label: "Engineers & developers" },
+];
 type Access = "all" | "free" | "premium" | "soon";
 
 /** Who is browsing: null for visitors. */
@@ -23,7 +29,21 @@ export type CatalogViewer = {
   completed: Record<string, number>;
 } | null;
 
-type Props = { courses: CourseSummary[]; programs: PublicProgram[]; viewer: CatalogViewer };
+type Props = {
+  courses: CourseSummary[];
+  programs: PublicProgram[];
+  viewer: CatalogViewer;
+  /** courseId → outcomes, module and lesson titles, so a search for “RAG” or “rubrics” finds the course that teaches it. */
+  syllabusText?: Record<string, string>;
+  /** Pre-filled from the link: /courses?q=…&for=… */
+  initialQuery?: string;
+  initialAudience?: Audience | "all";
+};
+
+const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+/** Words only, each preceded by a space, so “rag” matches “RAG” but not “paragraph”. */
+const words = (s: string) => ` ${norm(s).replace(/[^a-z0-9.+#]+/g, " ")}`;
+const hits = (text: string, term: string) => text.includes(` ${term}`);
 
 function NotifyButton({ course, on }: { course: CourseSummary; on: boolean }) {
   return (
@@ -75,18 +95,40 @@ function CourseAction({ course, viewer, percent, done }: { course: CourseSummary
   );
 }
 
-export default function CourseCatalog({ courses, programs, viewer }: Props) {
+export default function CourseCatalog({ courses, programs, viewer, syllabusText = {}, initialQuery = "", initialAudience = "all" }: Props) {
   const programById = Object.fromEntries(programs.map((p) => [p.id, p]));
-  const [active, setActive] = useState<Tab>("All");
+  const [audience, setAudience] = useState<Audience | "all">(initialAudience);
+  const [topic, setTopic] = useState<Category | "all">("all");
   const [access, setAccess] = useState<Access>("all");
+  const [query, setQuery] = useState(initialQuery);
+  const q = useDeferredValue(query);
+
+  // Keep the address shareable (and the back button sensible) without reloading the page.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (q.trim()) url.searchParams.set("q", q.trim());
+    else url.searchParams.delete("q");
+    if (audience !== "all") url.searchParams.set("for", audience);
+    else url.searchParams.delete("for");
+    window.history.replaceState(window.history.state, "", url);
+  }, [q, audience]);
 
   const listed = courses.filter((c) => programById[c.programId]);
+  const topics = CATEGORIES.filter((cat) => listed.some((c) => c.category === cat && (audience === "all" || audienceOf(cat) === audience)));
+  const terms = norm(q).replace(/[^a-z0-9.+#]+/g, " ").split(" ").filter(Boolean);
+  const haystack = (c: CourseSummary) => words([c.title, c.blurb, c.category, c.level, programById[c.programId]?.title ?? "", AUDIENCE_LABEL[audienceOf(c.category)], syllabusText[c.id] ?? ""].join(" "));
   const visible = listed
     .filter((c) => {
       const free = c.price === 0;
       const matchesAccess = access === "all" || (access === "soon" ? !!c.launch : !c.launch && (access === "free") === free);
-      return (active === "All" || c.category === active) && matchesAccess;
+      const matchesAudience = audience === "all" || audienceOf(c.category) === audience;
+      const matchesTopic = topic === "all" || c.category === topic;
+      const text = terms.length ? haystack(c) : "";
+      const matchesSearch = !terms.length || terms.every((t) => hits(text, t));
+      return matchesAudience && matchesTopic && matchesAccess && matchesSearch;
     })
+    // Title matches first when searching.
+    .sort((a, b) => (terms.length ? Number(terms.every((t) => hits(words(b.title), t))) - Number(terms.every((t) => hits(words(a.title), t))) : 0))
     // Courses you can join now come first; upcoming ones follow, soonest first.
     .sort((a, b) => (a.launch ? 1 : 0) - (b.launch ? 1 : 0) || (a.launch?.on ?? "9999").localeCompare(b.launch?.on ?? "9999"));
   const upcomingCount = listed.filter((c) => c.launch).length;
@@ -94,25 +136,51 @@ export default function CourseCatalog({ courses, programs, viewer }: Props) {
   return (
     <section id="courses" className="bg-slate-50 py-14 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="tablist" aria-label="Course categories" className="flex gap-2 overflow-x-auto pb-2">
-            {TABS.map((c) => (
-              <button
-                key={c}
-                role="tab"
-                aria-selected={active === c}
-                onClick={() => setActive(c)}
-                className={`min-h-10 shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all ${
-                  active === c
-                    ? "bg-navy-900 text-white shadow-md shadow-navy-900/20"
-                    : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-navy-900 hover:ring-slate-300"
-                }`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-          <div className="flex items-center gap-4">
+        <div className="relative">
+          <label htmlFor="course-search" className="sr-only">Search courses</label>
+          <IconSearch className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <input
+            id="course-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search a topic or tool — ChatGPT, rubrics, board exams, RAG…"
+            autoComplete="off"
+            enterKeyHint="search"
+            className="w-full rounded-2xl border border-slate-200 bg-white py-4 pr-12 pl-12 text-base text-navy-900 shadow-card outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-sky-100 [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query && (
+            <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute top-1/2 right-3 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-navy-900">
+              <IconX className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        <div role="tablist" aria-label="Who the course is for" className="mt-5 flex gap-2 overflow-x-auto pb-2">
+          {AUDIENCES.map((a) => (
+            <button
+              key={a.key}
+              role="tab"
+              aria-selected={audience === a.key}
+              onClick={() => { setAudience(a.key); setTopic("all"); }}
+              className={`min-h-10 shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap transition-all ${
+                audience === a.key ? "bg-navy-900 text-white shadow-md shadow-navy-900/20" : "bg-white text-slate-600 ring-1 ring-slate-200 hover:text-navy-900 hover:ring-slate-300"
+              }`}
+            >
+              {a.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <label className="flex items-center gap-2 text-sm text-slate-600">
+            <span className="shrink-0 font-semibold">Topic</span>
+            <select value={topic} onChange={(e) => setTopic(e.target.value as Category | "all")} className="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-navy-900 outline-none focus:border-brand focus:ring-4 focus:ring-sky-100 sm:w-auto">
+              <option value="all">All topics</option>
+              {topics.map((t) => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </label>
+          <div className="flex items-center justify-between gap-4">
             <div className="inline-flex rounded-lg bg-white p-1 ring-1 ring-slate-200" role="group" aria-label="Filter by access">
               {(["all", "free", "premium", ...(upcomingCount ? (["soon"] as const) : [])] as const).map((a) => (
                 <button
@@ -196,9 +264,12 @@ export default function CourseCatalog({ courses, programs, viewer }: Props) {
             );
           })}
           {visible.length === 0 && (
-            <p className="col-span-full rounded-xl border border-dashed border-slate-300 py-16 text-center text-slate-500">
-              No courses match these filters.
-            </p>
+            <div className="col-span-full rounded-xl border border-dashed border-slate-300 px-6 py-16 text-center">
+              <p className="font-semibold text-navy-900">{q.trim() ? `No courses match “${q.trim()}”.` : "No courses match these filters."}</p>
+              <p className="mt-1 text-sm text-slate-500">Try a shorter word, or clear the filters.</p>
+              <button type="button" onClick={() => { setQuery(""); setAudience("all"); setTopic("all"); setAccess("all"); }} className="btn-secondary mt-5">Clear search and filters</button>
+              <p className="mt-4 text-sm text-slate-500">Not sure what to pick? <Link href="/find-my-course" className="font-semibold text-brand-ink hover:underline">Find my course in 30 seconds</Link></p>
+            </div>
           )}
         </div>
       </div>

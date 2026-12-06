@@ -129,3 +129,6 @@ export const IconMail = (p: IconProps) => (
 export const IconCode = (p: IconProps) => (
   <svg {...base} {...p}><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
 );
+export const IconSearch = (p: IconProps) => (
+  <svg {...base} {...p}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+);

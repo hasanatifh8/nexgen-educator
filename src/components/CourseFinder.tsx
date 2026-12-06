@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { priceShort, type CourseOutline } from "@/lib/catalog";
-import { FINDER_GOALS, FINDER_LEVELS, FINDER_ROLES, recommendCourses, type FinderAnswers, type FinderGoal, type FinderLevel, type FinderRole } from "@/lib/courseFinder";
+import { FINDER_FLOWS, FINDER_WHO, finderComplete, recommendCourses, type FinderAnswers, type FinderWho } from "@/lib/courseFinder";
 import { LEVEL_STYLES } from "@/lib/styles";
 import EnquiryDialog from "./EnquiryDialog";
-import { IconArrowRight, IconCheck, IconClock, IconRefresh, IconShield, IconSparkles } from "./Icons";
+import { IconArrowRight, IconBadge, IconBook, IconCheck, IconClock, IconCode, IconRefresh, IconShield, IconSparkles } from "./Icons";
 
 const keys = <T extends string>(o: Record<T, unknown>) => Object.keys(o) as T[];
 
@@ -26,15 +26,23 @@ type Props = {
   signedIn?: boolean;
 };
 
+const WHO_ICON: Record<FinderWho, typeof IconBook> = { teacher: IconBook, school: IconSparkles, college: IconBadge, developer: IconCode };
+
 export default function CourseFinder({ courses, initial = {}, signedIn = false }: Props) {
   const [a, setA] = useState<FinderAnswers>(initial);
-  const done = a.role !== undefined && a.goal !== undefined && a.level !== undefined;
-  const picks = done ? recommendCourses(courses, a as Required<FinderAnswers>) : [];
-  const registerHref = `/register?courses=${picks.map((p) => p.c.id).join(",")}`;
+  const done = finderComplete(a);
+  const picks = done ? recommendCourses(courses, a) : [];
+  const flow = a.who ? FINDER_FLOWS[a.who] : null;
+  const answered = [a.who, ...(flow ? flow.questions.map((q) => a[q.key]) : [undefined, undefined, undefined])].filter((x) => x !== undefined).length;
+  // Teachers’ picks travel to the teacher sign-up; everyone else signs up and lands on their best match.
+  const registerHref =
+    a.who === "teacher" || !a.who
+      ? `/register?courses=${picks.map((p) => p.c.id).join(",")}`
+      : `/register?as=${FINDER_WHO[a.who].signup}${picks[0] ? `&next=${encodeURIComponent(`/courses/${picks[0].c.id}`)}` : ""}`;
   const resultsRef = useRef<HTMLDivElement>(null);
   const pickKey = picks.map((p) => p.c.id).join(",");
 
-  // On phones the results sit below the questions: bring them into view once all three are answered.
+  // On phones the results sit below the questions: bring them into view once all are answered.
   useEffect(() => {
     const el = resultsRef.current;
     if (!pickKey || !el || el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
@@ -51,32 +59,42 @@ export default function CourseFinder({ courses, initial = {}, signedIn = false }
             <IconSparkles className="h-4 w-4 text-accent" /> 30-second course finder
           </span>
           <h1 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Which course is right for you?</h1>
-          <p className="mt-4 text-lg text-slate-300">Answer three quick questions and we’ll match you with the best place to start.</p>
+          <p className="mt-4 text-lg text-slate-300">Teachers, school students, college students and developers — answer four quick questions and we’ll match you with the best place to start.</p>
 
           <div className="mt-8 space-y-6">
             <div>
               <p className="text-sm font-semibold text-slate-200">1. I am a…</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                {keys(FINDER_ROLES).map((r: FinderRole) => <Choice key={r} selected={a.role === r} onClick={() => setA((s) => ({ ...s, role: r }))}>{FINDER_ROLES[r]}</Choice>)}
+                {keys(FINDER_WHO).map((w: FinderWho) => {
+                  const Icon = WHO_ICON[w];
+                  return (
+                    <Choice key={w} selected={a.who === w} onClick={() => setA((s) => (s.who === w ? s : { who: w }))}>
+                      <span className="flex items-center gap-2 font-semibold"><Icon className="h-4 w-4 shrink-0 text-brand-teal" /> {FINDER_WHO[w].label}</span>
+                      <span className="text-xs text-slate-400">{FINDER_WHO[w].hint}</span>
+                    </Choice>
+                  );
+                })}
               </div>
             </div>
-            <div>
-              <p className="text-sm font-semibold text-slate-200">2. I want to…</p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                {keys(FINDER_GOALS).map((g: FinderGoal) => (
-                  <Choice key={g} selected={a.goal === g} onClick={() => setA((s) => ({ ...s, goal: g }))}>
-                    <span className="block font-semibold">{FINDER_GOALS[g].label}</span>
-                    <span className="text-xs text-slate-400">{FINDER_GOALS[g].hint}</span>
-                  </Choice>
-                ))}
+            {flow?.questions.map((q, i) => (
+              <div key={`${a.who}-${q.key}`} className="animate-fade-up">
+                <p className="text-sm font-semibold text-slate-200">{i + 2}. {q.title}</p>
+                <div className={`mt-2 grid gap-2 ${q.cols === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
+                  {Object.entries(q.options).map(([k, o]) => (
+                    <Choice key={k} selected={a[q.key] === k} onClick={() => setA((s) => ({ ...s, [q.key]: k }))}>
+                      {o.hint ? (
+                        <>
+                          <span className="block font-semibold">{o.label}</span>
+                          <span className="text-xs text-slate-400">{o.hint}</span>
+                        </>
+                      ) : (
+                        o.label
+                      )}
+                    </Choice>
+                  ))}
+                </div>
               </div>
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-slate-200">3. My experience with it…</p>
-              <div className="mt-2 grid grid-cols-3 gap-2">
-                {keys(FINDER_LEVELS).map((l: FinderLevel) => <Choice key={l} selected={a.level === l} onClick={() => setA((s) => ({ ...s, level: l }))}>{FINDER_LEVELS[l].label}</Choice>)}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 
@@ -86,7 +104,7 @@ export default function CourseFinder({ courses, initial = {}, signedIn = false }
               <div>
                 <IconSparkles className="mx-auto h-10 w-10 text-brand-teal" />
                 <p className="mt-4 font-display text-xl font-semibold">Your recommendations appear here</p>
-                <p className="mt-1 text-sm text-slate-400">{3 - [a.role, a.goal, a.level].filter((x) => x !== undefined).length} question(s) to go</p>
+                <p className="mt-1 text-sm text-slate-400">{4 - answered} question{4 - answered === 1 ? "" : "s"} to go</p>
               </div>
             </div>
           ) : (
@@ -123,8 +141,16 @@ export default function CourseFinder({ courses, initial = {}, signedIn = false }
                 );
               })}
 
+              {picks.length === 0 && (
+                <div className="rounded-2xl bg-white/5 p-6 text-center ring-1 ring-white/15">
+                  <p className="font-display text-lg font-semibold">New courses for you are on the way</p>
+                  <p className="mt-1 text-sm text-slate-300">Nothing matches all your answers yet. Browse everything we offer, or change an answer above.</p>
+                  <Link href="/courses" className="btn-primary mt-4">Browse all courses <IconArrowRight className="h-4 w-4" /></Link>
+                </div>
+              )}
+
               {/* Next step, right under the picks: enroll in exactly these courses */}
-              <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-white/10 to-white/5 p-5 ring-1 ring-brand-teal/20 backdrop-blur">
+              {picks.length > 0 && <div className="rounded-2xl border border-white/15 bg-gradient-to-br from-white/10 to-white/5 p-5 ring-1 ring-brand-teal/20 backdrop-blur">
                 {signedIn ? (
                   <>
                     <p className="font-display text-lg font-semibold">Ready to start?</p>
@@ -136,7 +162,9 @@ export default function CourseFinder({ courses, initial = {}, signedIn = false }
                 ) : (
                   <>
                     <p className="font-display text-lg font-semibold">Love these picks? Enroll in {picks.length === 1 ? "it" : `all ${picks.length}`} today.</p>
-                    <p className="mt-1 text-sm text-slate-300">Create your free account — we’ll save these courses to your profile so you can start right away.</p>
+                    <p className="mt-1 text-sm text-slate-300">
+                      {a.who === "teacher" ? "Create your free account — we’ll save these courses to your profile so you can start right away." : "Create your free account — it takes a minute, and we’ll bring you straight back to your best match."}
+                    </p>
                     <Link href={registerHref} className="btn-primary mt-4 w-full py-3.5 text-base">
                       Register free &amp; enroll <IconArrowRight className="h-4 w-4" />
                     </Link>
@@ -151,7 +179,10 @@ export default function CourseFinder({ courses, initial = {}, signedIn = false }
                     </p>
                   </>
                 )}
-              </div>
+              </div>}
+              <p className="text-center text-sm text-slate-400">
+                Want to see everything? <Link href="/courses" className="font-semibold text-white underline-offset-2 hover:underline">Browse all courses</Link>
+              </p>
             </div>
           )}
         </div>

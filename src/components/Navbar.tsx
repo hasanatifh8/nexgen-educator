@@ -5,17 +5,18 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { logout } from "@/app/actions/auth";
 import Logo from "./Logo";
-import { IconLogout, IconMenu, IconShield, IconSparkles, IconX } from "./Icons";
+import { IconLogout, IconMenu, IconSearch, IconShield, IconSparkles, IconX } from "./Icons";
 
 const FINDER = "/find-my-course";
 
 const links = [
   { label: "Find my course", href: FINDER },
-  { label: "Courses", href: "/courses" },
   { label: "For Teachers", href: "/teachers" },
   { label: "For Students", href: "/students" },
   { label: "For Engineers", href: "/engineering" },
   { label: "For Schools", href: "/teachers#institutions" },
+  // Last on purpose: the place anyone can search every course.
+  { label: "All courses", href: "/courses" },
 ];
 
 export type NavUser = { firstName: string; lastName: string; plan: "free" | "pro"; isAdmin?: boolean } | null;
@@ -77,6 +78,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
                     pathname === l.href ? "bg-sky-50 text-brand-ink" : "text-slate-600"
                   }`}
                 >
+                  {l.href === "/courses" && <IconSearch className="h-4 w-4" />}
                   {l.label}
                 </Link>
               )}
@@ -153,6 +155,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
                   }`}
                 >
                   {l.href === FINDER && <IconSparkles className="h-5 w-5" />}
+                  {l.href === "/courses" && <IconSearch className="h-5 w-5" />}
                   {l.label}
                   {l.href === FINDER && <span className="ml-auto rounded-full bg-orange-50 px-2 py-0.5 text-xs font-semibold text-accent-strong ring-1 ring-orange-200">30 sec</span>}
                 </Link>

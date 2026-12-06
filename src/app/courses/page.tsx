@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import PageHeader, { GridSkeleton } from "@/components/PageHeader";
 import { IconArrowRight, IconBadge, IconClock, IconShield } from "@/components/Icons";
 import { connection } from "next/server";
-import { toCourseSummary, toPublicProgram } from "@/lib/catalog";
+import { toCourseSummary, toPublicProgram, type Audience } from "@/lib/catalog";
 import { canAccessCourse } from "@/lib/access";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import JsonLd from "@/components/JsonLd";
@@ -17,28 +17,35 @@ import { getCurrentUser } from "@/lib/dal";
 import { courseProgress } from "@/components/learn/progress";
 
 export const metadata: Metadata = {
-  title: "Courses",
+  title: "All courses — search AI courses for teachers, students and developers",
   description:
-    "Browse online courses for teachers in India: AI tools for teachers, assessment design, classroom management, early years and primary, and CBSE/ICSE subject teaching. Free and paid courses, each with a certificate.",
+    "Search every NextGen Educator course: AI for teachers, school students (Classes 6–12), college students, and production AI engineering for B.Tech students and developers. Free and paid courses, each with a verifiable certificate.",
   alternates: { canonical: "/courses" },
 };
 
 const highlights = [
-  { icon: IconClock, label: "Self-paced, 3–8 hour courses" },
+  { icon: IconClock, label: "Self-paced, learn on any phone" },
   { icon: IconShield, label: "Timed, scenario-based final exam" },
   { icon: IconBadge, label: "Verifiable digital credential" },
 ];
 
-/** Public catalog: anyone can browse; buttons adapt to the viewer’s profile and assignments. */
-async function Catalog() {
+const FOR: (Audience | "all")[] = ["all", "teachers", "school", "college", "engineers"];
+
+/** Public catalog: anyone can browse and search; buttons adapt to the viewer’s profile and assignments. */
+async function Catalog({ searchParams }: { searchParams: PageProps<"/courses">["searchParams"] }) {
   await connection(); // catalog changes from the admin portal must show immediately
-  const [user, { programs, courses }, interest] = await Promise.all([getCurrentUser(), getPublicCatalog(), getLaunchInterest()]);
+  const [sp, user, { programs, courses }, interest] = await Promise.all([searchParams, getCurrentUser(), getPublicCatalog(), getLaunchInterest()]);
+  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+  const forParam = one(sp.for) as Audience | "all";
   return (
     <>
       <JsonLd data={[courseListLd(courses), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }])]} />
       <CourseCatalog
         courses={courses.map(toCourseSummary)}
         programs={programs.map(toPublicProgram)}
+        syllabusText={Object.fromEntries(courses.map((c) => [c.id, [...c.outcomes, ...c.modules.flatMap((m) => [m.title, ...m.lessons.map((l) => l.title)])].join(" ")]))}
+        initialQuery={one(sp.q).slice(0, 80)}
+        initialAudience={FOR.includes(forParam) ? forParam : "all"}
         viewer={
           user && {
             profileComplete: user.profileComplete,
@@ -53,14 +60,14 @@ async function Catalog() {
   );
 }
 
-export default function CoursesPage() {
+export default function CoursesPage({ searchParams }: PageProps<"/courses">) {
   return (
     <>
       <SiteHeader />
       <main className="flex-1">
-        <PageHeader crumb="Courses" title="Certification-ready courses">
+        <PageHeader crumb="Courses" title="All courses">
           <p className="mt-4 max-w-2xl text-lg text-slate-300">
-            Browse every course and its full syllabus. Register, complete your profile, and our team assigns your courses — then finish them to unlock the certification exam.
+            Every course for teachers, school students, college students and developers in one place. Search by topic or tool, filter by who it’s for, and open any course to see its full syllabus.
           </p>
           <ul className="mt-8 flex flex-wrap gap-3">
             {highlights.map(({ icon: Icon, label }) => (
@@ -72,15 +79,15 @@ export default function CoursesPage() {
         </PageHeader>
 
         <Suspense fallback={<GridSkeleton />}>
-          <Catalog />
+          <Catalog searchParams={searchParams} />
         </Suspense>
 
         <section className="py-16">
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 px-4 text-center sm:px-6">
             <h2 className="section-title">Not sure where to start?</h2>
-            <p className="text-lg text-slate-600">Take the free 5-minute diagnostic and we’ll show you where you stand.</p>
-            <Link href="/teachers#practice-tests" className="btn-primary px-6 py-3">
-              Take Diagnostic Quiz <IconArrowRight className="h-4 w-4" />
+            <p className="text-lg text-slate-600">Answer four quick questions and we’ll match you with the right course — for teachers, students and developers.</p>
+            <Link href="/find-my-course" className="btn-primary px-6 py-3">
+              Find my course <IconArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </section>

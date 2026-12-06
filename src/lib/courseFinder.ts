@@ -1,8 +1,8 @@
 /**
- * The 30-second course finder: questions, the matching logic and shareable links that pre-fill answers
- * (e.g. /find-my-course?role=primary&goal=early). Client-safe.
+ * The 30-second course finder: who you are, three questions written for you, the matching logic and
+ * shareable links that pre-fill answers (e.g. /find-my-course?role=primary&goal=early or ?who=college). Client-safe.
  */
-import { courseSubject, type Category, type CourseOutline, type Level, type Subject } from "./catalog";
+import { audienceOf, courseSubject, type Audience, type Category, type CourseOutline, type Level, type Subject } from "./catalog";
 
 export const FINDER_PATH = "/find-my-course";
 
@@ -41,7 +41,92 @@ export const FINDER_LEVELS = {
 } as const satisfies Record<string, { label: string; level: Level }>;
 export type FinderLevel = keyof typeof FINDER_LEVELS;
 
-export type FinderAnswers = { role?: FinderRole; goal?: FinderGoal; level?: FinderLevel };
+/** Step 1 — who is looking. Teachers keep the original three questions; everyone else gets their own. */
+export const FINDER_WHO = {
+  teacher: { label: "Teacher or educator", hint: "Schools, coaching, tutors", signup: "teacher" },
+  school: { label: "School student", hint: "Classes 6–12", signup: "school" },
+  college: { label: "College student", hint: "Any degree", signup: "college" },
+  developer: { label: "Engineer or developer", hint: "B.Tech, BCA, MCA, working devs", signup: "developer" },
+} as const;
+export type FinderWho = keyof typeof FINDER_WHO;
+
+type Option = { label: string; hint?: string; level?: Level; keywords?: string[]; band?: [number, number] };
+export type FinderQuestion = { key: "role" | "goal" | "level"; title: string; cols: 2 | 3; options: Record<string, Option> };
+
+const LEVEL_OPTIONS: Record<string, Option> = Object.fromEntries(Object.entries(FINDER_LEVELS).map(([k, v]) => [k, { label: v.label, level: v.level }]));
+
+/** The three questions each kind of learner answers after step 1. Keys stay role / goal / level so links are short. */
+export const FINDER_FLOWS: Record<FinderWho, { questions: FinderQuestion[]; audiences: (a: FinderAnswers) => Audience[] }> = {
+  teacher: {
+    audiences: () => ["teachers"],
+    questions: [
+      { key: "role", title: "I teach…", cols: 2, options: Object.fromEntries(Object.entries(FINDER_ROLES).map(([k, v]) => [k, { label: v }])) },
+      { key: "goal", title: "I want to…", cols: 2, options: Object.fromEntries(Object.entries(FINDER_GOALS).map(([k, v]) => [k, { label: v.label, hint: v.hint }])) },
+      { key: "level", title: "My experience with it…", cols: 3, options: LEVEL_OPTIONS },
+    ],
+  },
+  school: {
+    audiences: () => ["school"],
+    questions: [
+      { key: "role", title: "I’m in…", cols: 3, options: { c68: { label: "Class 6–8", band: [6, 8] }, c910: { label: "Class 9–10", band: [9, 10] }, c1112: { label: "Class 11–12", band: [11, 12] } } },
+      {
+        key: "goal", title: "I want to…", cols: 2,
+        options: {
+          study: { label: "Study smarter with AI", hint: "Revise, practise, clear doubts", keywords: ["study", "learn smarter", "revision"] },
+          exams: { label: "Do better in board exams", hint: "Practice and revision plans", keywords: ["exam", "board"] },
+          safe: { label: "Stay safe and honest online", hint: "Fakes, privacy, no copying", keywords: ["safe", "honest"] },
+          explore: { label: "Explore AI and future careers", hint: "What AI is and where it’s going", keywords: ["explore", "explorer", "career"] },
+        },
+      },
+      { key: "level", title: "Have you used AI tools before?", cols: 2, options: { new: { label: "Not yet / a little", level: "Beginner" }, basics: { label: "Yes, quite often", level: "Intermediate" } } },
+    ],
+  },
+  college: {
+    // Engineering and job-focused students also see the production AI course.
+    audiences: (a) => (a.role === "cs" || a.goal === "ship" || a.goal === "build" ? ["college", "engineers"] : ["college"]),
+    questions: [
+      { key: "role", title: "I study…", cols: 2, options: { cs: { label: "Engineering / CS / IT" }, science: { label: "Science" }, commerce: { label: "Commerce / management" }, arts: { label: "Arts / humanities" }, other: { label: "Something else" } } },
+      {
+        key: "goal", title: "I want to…", cols: 2,
+        options: {
+          study: { label: "Use AI for studies and research", hint: "Notes, papers, assignments — honestly", keywords: ["research", "study", "prompt"] },
+          build: { label: "Build AI projects for my portfolio", hint: "APIs, RAG, small apps", keywords: ["project", "portfolio", "api", "build"] },
+          job: { label: "Get job-ready with AI skills", hint: "Internships and placements", keywords: ["career", "portfolio", "job", "production"] },
+          ship: { label: "Ship production AI systems", hint: "FastAPI, RAG, agents, evals", keywords: ["production", "shipping", "rag", "agents"] },
+        },
+      },
+      { key: "level", title: "My AI experience…", cols: 3, options: LEVEL_OPTIONS },
+    ],
+  },
+  developer: {
+    audiences: () => ["engineers", "college"],
+    questions: [
+      { key: "role", title: "Where I am in my career…", cols: 2, options: { final: { label: "Final-year student" }, fresher: { label: "Fresher (0–1 year)" }, junior: { label: "Developer (1–3 years)" }, senior: { label: "Experienced developer (3+ years)" } } },
+      {
+        key: "goal", title: "I want to…", cols: 2,
+        options: {
+          basics: { label: "Understand LLMs and prompting", hint: "Tokens, context, APIs", keywords: ["prompt", "tokens", "large language models"] },
+          rag: { label: "Build RAG and chat features", hint: "Search, citations, grounding", keywords: ["rag", "retrieval"] },
+          agents: { label: "Build agents and tool calling", hint: "LangGraph, MCP", keywords: ["agents", "tool", "mcp"] },
+          ship: { label: "Take AI to production", hint: "Evals, guardrails, Docker, cost", keywords: ["production", "shipping", "deployment"] },
+          interview: { label: "Prepare for AI engineering interviews", hint: "System design, portfolio", keywords: ["interview", "system design", "portfolio"] },
+        },
+      },
+      { key: "level", title: "My AI experience…", cols: 3, options: LEVEL_OPTIONS },
+    ],
+  },
+};
+
+export type FinderAnswers = { who?: FinderWho; role?: string; goal?: string; level?: string };
+
+/** All four answers given and valid for that kind of learner. */
+export function finderComplete(a: FinderAnswers): a is Required<FinderAnswers> {
+  if (!a.who) return false;
+  return FINDER_FLOWS[a.who].questions.every((q) => {
+    const v = a[q.key];
+    return v !== undefined && Object.prototype.hasOwnProperty.call(q.options, v);
+  });
+}
 
 const pick = <T extends string>(obj: Record<T, unknown>, v: unknown): T | undefined =>
   typeof v === "string" && Object.prototype.hasOwnProperty.call(obj, v) ? (v as T) : undefined;
@@ -50,7 +135,17 @@ const pick = <T extends string>(obj: Record<T, unknown>, v: unknown): T | undefi
 export function parseFinderAnswers(sp: Record<string, string | string[] | undefined>): FinderAnswers {
   const one = (k: string) => (typeof sp[k] === "string" ? sp[k] : undefined);
   const role = one("role");
-  return { role: pick(FINDER_ROLES, role) ?? (role ? ROLE_ALIASES[role] : undefined), goal: pick(FINDER_GOALS, one("goal")), level: pick(FINDER_LEVELS, one("level")) };
+  // Older links have no “who”: they were always for teachers.
+  const who = pick(FINDER_WHO, one("who")) ?? (role || one("goal") || one("level") ? "teacher" : undefined);
+  if (!who) return {};
+  const [qRole, qGoal, qLevel] = FINDER_FLOWS[who].questions;
+  const valid = (q: FinderQuestion, v: string | undefined) => (v !== undefined && Object.prototype.hasOwnProperty.call(q.options, v) ? v : undefined);
+  return {
+    who,
+    role: valid(qRole, role) ?? (who === "teacher" && role ? ROLE_ALIASES[role] : undefined),
+    goal: valid(qGoal, one("goal")),
+    level: valid(qLevel, one("level")),
+  };
 }
 
 export function finderHref(a: FinderAnswers = {}) {
@@ -62,14 +157,77 @@ const RANK: Record<Level, number> = { Beginner: 0, Intermediate: 1, Advanced: 2 
 
 export type Recommendation<C> = { c: C; score: number; reasons: string[] };
 
+type Rec = Pick<CourseOutline, "category" | "level" | "price" | "lessonCount" | "launch" | "subject" | "title" | "blurb">;
+
 /** Top three courses people can join today for these answers. */
-export function recommendCourses<C extends Pick<CourseOutline, "category" | "level" | "price" | "lessonCount" | "launch" | "subject" | "title" | "blurb">>(
-  courses: C[],
-  a: Required<FinderAnswers>,
-): Recommendation<C>[] {
-  const goal = FINDER_GOALS[a.goal];
-  const level = FINDER_LEVELS[a.level].level;
-  const mySubject = ROLE_SUBJECT[a.role];
+export function recommendCourses<C extends Rec>(courses: C[], a: Required<FinderAnswers>): Recommendation<C>[] {
+  return a.who === "teacher" ? recommendForTeachers(courses.filter((c) => audienceOf(c.category) === "teachers"), a) : recommendForLearners(courses, a);
+}
+
+/** “Classes 6–8” in a title → [6, 8]. */
+const classBand = (title: string): [number, number] | null => {
+  const m = title.match(/Class(?:es)?\s*(\d{1,2})\s*[–-]\s*(\d{1,2})/i);
+  return m ? [Number(m[1]), Number(m[2])] : null;
+};
+
+const AUDIENCE_FIT: Record<Exclude<FinderWho, "teacher">, Audience> = { school: "school", college: "college", developer: "engineers" };
+const AUDIENCE_REASON: Record<Audience, string> = { teachers: "Made for teachers", school: "Made for school students", college: "Made for college students", engineers: "Made for engineers & developers" };
+
+function recommendForLearners<C extends Rec>(courses: C[], a: Required<FinderAnswers>): Recommendation<C>[] {
+  const who = a.who as Exclude<FinderWho, "teacher">;
+  const flow = FINDER_FLOWS[who];
+  const [qRole, qGoal, qLevel] = flow.questions;
+  const allowed = flow.audiences(a);
+  const role = qRole.options[a.role];
+  const goal = qGoal.options[a.goal];
+  const level = qLevel.options[a.level].level ?? "Beginner";
+  return courses
+    .filter((c) => !c.launch && allowed.includes(audienceOf(c.category)))
+    .map((c) => {
+      const reasons: string[] = [];
+      let score = 0;
+      const aud = audienceOf(c.category);
+      if (aud === AUDIENCE_FIT[who]) {
+        score += 5;
+        reasons.push(AUDIENCE_REASON[aud]);
+      } else {
+        score += 1;
+      }
+      const band = classBand(c.title);
+      if (role.band && band) {
+        if (band[0] <= role.band[1] && role.band[0] <= band[1]) {
+          score += 6;
+          reasons.push(`For Classes ${band[0]}–${band[1]}`);
+        } else score = -Infinity; // a Classes 9–12 course is no use to a Class 7 student
+      }
+      const text = `${c.title} ${c.blurb} ${c.category}`.toLowerCase();
+      if (goal.keywords?.some((k) => text.includes(k))) {
+        score += 4;
+        reasons.push("Matches your goal");
+      }
+      // Engineering students and developers who want to build get the production course first.
+      if (aud === "engineers" && ["ship", "rag", "agents", "interview"].includes(a.goal)) score += 6;
+      else if (aud === "engineers" && (a.role === "cs" || who === "developer") && ["build", "job"].includes(a.goal)) score += 3;
+      if (aud === "college" && who === "developer" && a.goal === "basics") score += 3;
+      const gap = Math.abs(RANK[c.level] - RANK[level]);
+      score += gap === 0 ? 3 : gap === 1 ? 1 : -1;
+      if (gap === 0) reasons.push("Right level for you");
+      if (c.price === 0) {
+        score += 0.5;
+        reasons.push("Free");
+      }
+      if (c.lessonCount > 0) score += 0.5;
+      return { c, score, reasons };
+    })
+    .filter((r) => r.score > 0)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, 3);
+}
+
+function recommendForTeachers<C extends Rec>(courses: C[], a: Required<FinderAnswers>): Recommendation<C>[] {
+  const goal = FINDER_GOALS[a.goal as FinderGoal];
+  const level = FINDER_LEVELS[a.level as FinderLevel].level;
+  const mySubject = ROLE_SUBJECT[a.role as FinderRole];
   return courses
     .filter((c) => !c.launch)
     // Subject courses only go to teachers of that subject (a science course is no use to an English teacher).
