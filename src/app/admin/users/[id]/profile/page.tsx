@@ -33,7 +33,7 @@ async function AdminProfile({ params }: { params: P["params"] }) {
           action={adminSaveProfileAction}
           hidden={{ userId: user.id }}
           learnerName={user.firstName}
-          existing={p ? { phone: p.phone, city: p.city, state: p.state, qualification: p.qualification, experienceYears: p.experienceYears, idType: p.idType, idName: p.idDocument.originalName, cvName: p.cv.originalName } : null}
+          existing={p ? { phone: p.phone, city: p.city, state: p.state, qualification: p.qualification, experienceYears: p.experienceYears, idType: p.idType, idName: p.idDocument.originalName, cvName: p.cv.originalName, hasPhoto: !!p.photo } : null}
         />
       </section>
     </>

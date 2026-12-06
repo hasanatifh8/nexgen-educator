@@ -126,3 +126,6 @@ export const IconEyeOff = (p: IconProps) => (
 export const IconMail = (p: IconProps) => (
   <svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>
 );
+export const IconCode = (p: IconProps) => (
+  <svg {...base} {...p}><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></svg>
+);

@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { safeNextPath } from "@/lib/sessionToken";
 import { isMinor, type Guardian, type StudentProfile } from "@/lib/accounts";
 import { studentWelcomeEmail } from "@/lib/emails";
 import { emailBrand, sendMail } from "@/lib/mailer";
@@ -22,7 +23,9 @@ export async function registerStudent(_prev: StudentState, fd: FormData): Promis
   const student: StudentProfile =
     f.track === "school"
       ? { dob: f.dob, school: f.school, className: f.className, board: f.board, ...(f.phone ? { phone: normalisePhone(f.phone) } : {}), completedAt: now }
-      : { dob: f.dob, college: f.college, programme: f.programme, year: f.year, phone: normalisePhone(f.phone), completedAt: now };
+      : f.track === "developer"
+        ? { dob: f.dob, organisation: f.organisation, jobRole: f.jobRole, experience: f.experience, phone: normalisePhone(f.phone), completedAt: now }
+        : { dob: f.dob, college: f.college, programme: f.programme, year: f.year, phone: normalisePhone(f.phone), completedAt: now };
   const guardian: Guardian | undefined = minor
     ? { name: f.guardianName, relation: f.guardianRelation, email: f.guardianEmail.toLowerCase(), phone: normalisePhone(f.guardianPhone), status: "pending", requestedAt: now }
     : undefined;
@@ -31,8 +34,8 @@ export async function registerStudent(_prev: StudentState, fd: FormData): Promis
     firstName: f.firstName,
     lastName: f.lastName,
     email: f.email,
-    role: f.track === "school" ? "School student" : "College student",
-    institution: f.track === "school" ? f.school : f.college,
+    role: f.track === "school" ? "School student" : f.track === "developer" ? f.jobRole : "College student",
+    institution: f.track === "school" ? f.school : f.track === "developer" ? f.organisation : f.college,
     // No marketing to children.
     newsletter: false,
     password: f.password,
@@ -47,7 +50,8 @@ export async function registerStudent(_prev: StudentState, fd: FormData): Promis
   if (guardian) await sendGuardianConsent(user.id);
   const brand = await emailBrand();
   if (brand) await sendMail({ to: user.email, ...studentWelcomeEmail(user.firstName, brand, !!guardian) });
-  redirect(`/login?registered=1${guardian ? "&consent=1" : "&as=student"}`);
+  const next = guardian ? null : safeNextPath(f.next);
+  redirect(`/login?registered=1${guardian ? "&consent=1" : "&as=student"}${next ? `&next=${encodeURIComponent(next)}` : ""}`);
 }
 
 /** The signed-in student asks us to email their parent the consent link again. */

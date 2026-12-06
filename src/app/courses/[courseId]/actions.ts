@@ -7,6 +7,8 @@ import { getCourse } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
 import { cleanProfile, type LearningProfile } from "@/lib/personalise";
 import { markLessonComplete, savePersonalisation } from "@/lib/users";
+import { MIN_READ_SECONDS, type ReadTicket } from "@/lib/readTime";
+import { verifyValue } from "@/lib/sessionToken";
 
 export async function completeLesson(fd: FormData) {
   const courseId = String(fd.get("courseId") ?? "");
@@ -21,6 +23,17 @@ export async function completeLesson(fd: FormData) {
   const lessons = allLessons(course);
   const i = lessons.findIndex((l) => l.id === lessonId);
   if (i === -1) redirect(`/courses/${course.id}`);
+
+  // Enforce the minimum reading time with the ticket signed when the lesson was shown.
+  const already = (user.progress[course.id] ?? []).includes(lessonId);
+  if (!already && !user.isAdmin) {
+    const t = verifyValue<ReadTicket>(String(fd.get("readTicket") ?? ""));
+    const fresh = t && t.uid === user.id && t.c === course.id && t.l === lessonId;
+    // 2-second grace for clock and network differences.
+    if (!fresh || Date.now() - t.t < Math.max(MIN_READ_SECONDS, t.s) * 1000 - 2000) {
+      redirect(`/courses/${course.id}/learn/${lessonId}?wait=1`);
+    }
+  }
 
   const done = new Set((await markLessonComplete(user.id, course.id, lessonId)) ?? []);
   // Continue with the next unfinished lesson after this one, then any earlier one that was skipped.

@@ -3,10 +3,11 @@ import type { Block } from "./catalog";
 const MAX_BLOCKS = 80;
 const s = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max + 1);
 
-/** Only absolute http(s) links — blocks javascript:, data: and other schemes. */
+/** Absolute http(s) links, or paths on this site (e.g. /courses/…/diagram.svg) — blocks javascript:, data: and other schemes. */
 export function safeUrl(v: unknown): string | null {
   const raw = String(v ?? "").trim();
   if (!raw) return "";
+  if (/^\/(?!\/)[\w\-./%]+$/.test(raw) && !raw.includes("..")) return raw;
   try {
     const u = new URL(raw);
     return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
@@ -85,6 +86,15 @@ export function validateBlocks(raw: unknown): { blocks: Block[] } | { error: str
           break;
         case "activity":
           blocks.push({ id, type: "activity", title: long("title", 120, "title"), body: long("body", 3000, "activity") });
+          break;
+        case "code":
+          blocks.push({
+            id,
+            type: "code",
+            title: long("title", 120, "file name", false),
+            language: long("language", 20, "language", false).toLowerCase().replace(/[^a-z0-9+#-]/g, ""),
+            body: long("body", 20000, "code"),
+          });
           break;
         case "resource":
           blocks.push({ id, type: "resource", title: long("title", 160, "title"), url: url(true), description: long("description", 400, "description", false) });

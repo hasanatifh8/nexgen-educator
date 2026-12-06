@@ -4,13 +4,13 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
-import { LEVEL_STYLES } from "@/lib/styles";
+import { COURSE_COVERS, LEVEL_STYLES } from "@/lib/styles";
 import RichText from "@/components/learn/RichText";
 import { courseProgress } from "@/components/learn/progress";
 import { IconArrowRight, IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconClock, IconLock, IconPlay, IconTimer } from "@/components/Icons";
 import { connection } from "next/server";
 import { canAccessCourse, examEligibility } from "@/lib/access";
-import { GST_RATE, formatINR, launchLabel, priceShort, priceWithGst } from "@/lib/catalog";
+import { GST_RATE, formatINR, launchLabel, priceShort, priceWithGst, signupAsFor } from "@/lib/catalog";
 import { getLaunchInterest } from "@/lib/launchInterest";
 import { getCatalog, getPublicCatalog } from "@/lib/catalogStore";
 import JsonLd from "@/components/JsonLd";
@@ -53,7 +53,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
 
   // The mandatory orientation has no sales page: go straight to the next lesson, or to its quiz when done.
   if (program.orientation) {
-    if (!user) redirect(`/register?next=${encodeURIComponent(`/courses/${course.id}`)}`);
+    if (!user) redirect(`/register?as=${signupAsFor(course.category)}&next=${encodeURIComponent(`/courses/${course.id}`)}`);
     const p = courseProgress(course, user.progress[course.id]);
     redirect(p.total > 0 && p.count === p.total ? `/certifications/${program.id}/exam` : `/courses/${course.id}/learn/${(p.next ?? p.lessons[0]).id}`);
   }
@@ -210,7 +210,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                         ? (razorpayEnabled() ? "Create a free account and complete your profile. Then pay securely online by UPI or card, and the course unlocks instantly." : "Create a free account and complete your profile. Then confirm your enrollment — there is nothing to pay online.")
                         : "Create a free account, complete your profile and our team will assign the course to you."}
                     </p>
-                    <Link href={`/register?next=${encodeURIComponent(enrollPath)}`} className="btn-primary mt-6 w-full py-3.5 text-base">Register to enroll</Link>
+                    <Link href={`/register?as=${signupAsFor(course.category)}&next=${encodeURIComponent(enrollPath)}`} className="btn-primary mt-6 w-full py-3.5 text-base">Register to enroll</Link>
                     <Link href={`/login?next=${encodeURIComponent(enrollPath)}`} className="btn-secondary mt-3 w-full">I already have an account</Link>
                   </>
                 ) : !user.profileComplete ? (
@@ -290,6 +290,10 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
           {course.overview && (
             <section>
               <h2 className="section-title !text-2xl">About this course</h2>
+              {COURSE_COVERS[course.id] && (
+                // eslint-disable-next-line @next/next/no-img-element -- static SVG illustration
+                <img src={COURSE_COVERS[course.id]} alt="" className="mt-5 w-full rounded-2xl border border-slate-200 bg-white" />
+              )}
               <RichText text={course.overview} className="mt-4" />
             </section>
           )}

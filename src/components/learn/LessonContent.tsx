@@ -1,10 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Block } from "@/lib/catalog";
+import type { Audience, Block } from "@/lib/catalog";
 import { videoEmbedUrl } from "@/lib/lessonTemplates";
 import { IconAlert, IconArrowRight, IconCheck, IconImage, IconInfo, IconLightbulb, IconLink, IconPencil, IconPlay, IconSparkles, IconX } from "../Icons";
 import RichText from "./RichText";
+
+/** Card labels written for each audience: “in class” suits teachers, not engineers. */
+const LABELS: Record<Audience, { scenario: string; activity: string }> = {
+  teachers: { scenario: "Classroom scenario", activity: "Try it in class" },
+  school: { scenario: "Real-life scenario", activity: "Try it yourself" },
+  college: { scenario: "Real-world scenario", activity: "Try it yourself" },
+  engineers: { scenario: "Real-world use case", activity: "Build it" },
+};
 
 const CALLOUT = {
   tip: { icon: IconLightbulb, box: "border-sky-200 bg-sky-50/70", iconBox: "bg-brand text-white", title: "text-sky-900" },
@@ -83,12 +91,53 @@ function PromptCard({ block }: { block: Extract<Block, { type: "prompt" }> }) {
         </button>
       </div>
       <p className="px-5 py-4 font-mono text-[0.9rem] leading-relaxed whitespace-pre-wrap text-slate-800">{block.body}</p>
-      <p className="border-t border-violet-100 bg-violet-50/60 px-5 py-2.5 text-xs text-violet-900">Paste into ChatGPT, Claude or Gemini. Change the details in it to match your class — and never add children’s names.</p>
+      <p className="border-t border-violet-100 bg-violet-50/60 px-5 py-2.5 text-xs text-violet-900">Paste into ChatGPT, Claude, Gemini or your coding assistant and adapt the details. Never paste personal or confidential data.</p>
     </div>
   );
 }
 
-function Activity({ block, storageKey }: { block: Extract<Block, { type: "activity" }>; storageKey?: string }) {
+const COMMENT = { python: "#", bash: "#", sh: "#", dockerfile: "#", yaml: "#", toml: "#", js: "//", ts: "//", javascript: "//", typescript: "//", json: "", mermaid: "%%", sql: "--" } as Record<string, string>;
+
+/** Source code: monospace, horizontally scrollable, with a Copy button; whole-line comments are dimmed. */
+function CodeCard({ block }: { block: Extract<Block, { type: "code" }> }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(block.body);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  const marker = COMMENT[block.language] ?? "#";
+  return (
+    <div className="overflow-hidden rounded-2xl bg-[#0b1220] shadow-card ring-1 ring-slate-800">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5">
+        <p className="flex min-w-0 items-center gap-2 font-mono text-xs text-slate-300">
+          <span className="flex gap-1.5" aria-hidden="true"><span className="h-2.5 w-2.5 rounded-full bg-red-400/80" /><span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" /><span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" /></span>
+          <span className="truncate">{block.title || "code"}</span>
+          {block.language && <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] tracking-wide text-slate-400 uppercase">{block.language}</span>}
+        </p>
+        <button type="button" onClick={copy} className="flex min-h-8 shrink-0 items-center gap-1.5 rounded-md bg-white/10 px-2.5 text-xs font-semibold text-slate-200 hover:bg-white/20" aria-live="polite">
+          {copied ? <><IconCheck className="h-3.5 w-3.5" /> Copied</> : "Copy"}
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-4 text-[13px] leading-6 [tab-size:4]">
+        <code className="font-mono text-slate-100">
+          {block.body.split("\n").map((line, i) => (
+            <span key={i} className={marker && line.trimStart().startsWith(marker) ? "text-slate-500 italic" : undefined}>
+              {line}
+              {"\n"}
+            </span>
+          ))}
+        </code>
+      </pre>
+    </div>
+  );
+}
+
+function Activity({ block, storageKey, label }: { block: Extract<Block, { type: "activity" }>; storageKey?: string; label: string }) {
   const [done, setDone] = useState(false);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time hydrate from browser storage
@@ -101,7 +150,7 @@ function Activity({ block, storageKey }: { block: Extract<Block, { type: "activi
   };
   return (
     <div className={`rounded-2xl border-2 p-6 transition-colors ${done ? "border-emerald-300 bg-emerald-50/60" : "border-amber-200 bg-amber-50/50"}`}>
-      <p className="text-xs font-bold tracking-[0.15em] text-amber-700 uppercase">Try it in class</p>
+      <p className="text-xs font-bold tracking-[0.15em] text-amber-700 uppercase">{label}</p>
       {block.title && <p className="mt-1 font-display text-lg font-semibold text-navy-900">{block.title}</p>}
       <RichText text={block.body} className="mt-2 !text-[0.95rem]" />
       <button type="button" onClick={toggle} aria-pressed={done} className={`btn mt-4 min-h-11 ${done ? "bg-emerald-600 text-white hover:bg-emerald-700" : "border border-amber-300 bg-white text-amber-900 hover:bg-amber-100"}`}>
@@ -137,7 +186,8 @@ function Reflection({ block, storageKey }: { block: Extract<Block, { type: "refl
   );
 }
 
-export function BlockView({ block, storagePrefix }: { block: Block; storagePrefix?: string }) {
+export function BlockView({ block, storagePrefix, audience = "teachers" }: { block: Block; storagePrefix?: string; audience?: Audience }) {
+  const labels = LABELS[audience];
   switch (block.type) {
     case "text":
       return block.body ? <RichText text={block.body} /> : <p className="text-sm text-slate-400 italic">Empty text block</p>;
@@ -207,7 +257,7 @@ export function BlockView({ block, storagePrefix }: { block: Block; storagePrefi
       return (
         <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
           <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-accent to-amber-400" />
-          <p className="text-xs font-bold tracking-[0.15em] text-accent-strong uppercase">Classroom scenario</p>
+          <p className="text-xs font-bold tracking-[0.15em] text-accent-strong uppercase">{labels.scenario}</p>
           {block.title && <p className="mt-1 font-display text-lg font-semibold text-navy-900">{block.title}</p>}
           <RichText text={block.body} className="mt-2 !text-[0.95rem]" />
         </div>
@@ -222,8 +272,11 @@ export function BlockView({ block, storagePrefix }: { block: Block; storagePrefi
     case "prompt":
       return <PromptCard block={block} />;
 
+    case "code":
+      return <CodeCard block={block} />;
+
     case "activity":
-      return <Activity block={block} storageKey={storagePrefix ? `${storagePrefix}:${block.id}` : undefined} />;
+      return <Activity block={block} storageKey={storagePrefix ? `${storagePrefix}:${block.id}` : undefined} label={labels.activity} />;
 
     case "resource":
       return (
@@ -239,11 +292,11 @@ export function BlockView({ block, storagePrefix }: { block: Block; storagePrefi
   }
 }
 
-export default function LessonContent({ blocks, storagePrefix }: { blocks: Block[]; storagePrefix?: string }) {
+export default function LessonContent({ blocks, storagePrefix, audience }: { blocks: Block[]; storagePrefix?: string; audience?: Audience }) {
   if (!blocks.length) return <p className="rounded-2xl border border-dashed border-slate-300 py-16 text-center text-slate-500">This lesson has no content yet.</p>;
   return (
     <div className="space-y-8">
-      {blocks.map((b) => <BlockView key={b.id} block={b} storagePrefix={storagePrefix} />)}
+      {blocks.map((b) => <BlockView key={b.id} block={b} storagePrefix={storagePrefix} audience={audience} />)}
     </div>
   );
 }

@@ -34,7 +34,7 @@ export default function BuiltForYou() {
         </ul>
 
         <div className="mt-12 flex flex-col items-center gap-3 text-center">
-          <Link href="/register" className="btn-primary px-7 py-3.5 text-base">
+          <Link href="/register?as=teacher" className="btn-primary px-7 py-3.5 text-base">
             Create my free account <IconArrowRight className="h-4 w-4" />
           </Link>
           <p className="text-sm text-slate-600">Takes less than a minute. No payment needed.</p>

@@ -114,6 +114,8 @@ export type LearnerProfile = {
   idType: "aadhaar" | "pan";
   idDocument: StoredFile;
   cv: StoredFile;
+  /** Passport-size photo (JPG/PNG), compared with the ID during verification. Absent on profiles from before it was asked. */
+  photo?: StoredFile;
   consentAt: string;
   completedAt: string;
   /** Email of the admin who filled this in for the learner; absent when the learner submitted it. */

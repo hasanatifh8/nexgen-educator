@@ -31,7 +31,7 @@ export default function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-slate-300">{HERO.lede}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/register" className="btn-primary px-6 py-3.5 text-base">
+            <Link href="/register?as=teacher" className="btn-primary px-6 py-3.5 text-base">
               Start learning free <IconArrowRight className="h-4 w-4" />
             </Link>
             <Link href="/find-my-course" className="btn-ghost-dark px-6 py-3.5 text-base"><IconSparkles className="h-4 w-4 text-accent" /> Which course suits me?</Link>

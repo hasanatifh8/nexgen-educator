@@ -1,3 +1,4 @@
+import type { AccountType } from "./accounts";
 import { activeCourses, coursesFor, type Course } from "./catalog";
 import { ORIENTATION_COURSE_ID, ORIENTATION_PROGRAM_ID, ORIENTATION_TITLE, hasPassedOrientation } from "./orientation";
 
@@ -14,7 +15,7 @@ export type AccessUser = {
   /** … or worked out from the exam attempts. */
   examAttempts?: { programId: string; passed?: boolean }[];
   /** Students’ identity rests on their details (and a parent’s consent if under 18), not on ID documents. */
-  accountType?: "teacher" | "school" | "college";
+  accountType?: AccountType;
 };
 
 const isStudentUser = (u: AccessUser) => !!u.accountType && u.accountType !== "teacher";

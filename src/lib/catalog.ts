@@ -2,14 +2,16 @@
  * Catalog types, seed data and pure helpers. Safe to import from client components.
  * The live catalog is read/written by `catalogStore.ts` (server only).
  */
-export const CATEGORIES = ["AI Tools for Teachers", "Assessment Design", "Classroom Management", "Early Years & Primary", "AI for School Students", "AI for College Students"] as const;
+export const CATEGORIES = ["AI Tools for Teachers", "Assessment Design", "Classroom Management", "Early Years & Primary", "AI for School Students", "AI for College Students", "AI Engineering"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 /** Who a course is for. It follows the programme’s category, so admins set it by choosing the category. */
-export type Audience = "teachers" | "school" | "college";
-export const AUDIENCE_LABEL: Record<Audience, string> = { teachers: "Teachers", school: "School students (Classes 6–12)", college: "College students" };
+export type Audience = "teachers" | "school" | "college" | "engineers";
+export const AUDIENCE_LABEL: Record<Audience, string> = { teachers: "Teachers", school: "School students (Classes 6–12)", college: "College students", engineers: "Engineering students & developers" };
 export const audienceOf = (category: string): Audience =>
-  category === "AI for School Students" ? "school" : category === "AI for College Students" ? "college" : "teachers";
+  category === "AI for School Students" ? "school" : category === "AI for College Students" ? "college" : category === "AI Engineering" ? "engineers" : "teachers";
+/** The sign-up form that fits a course’s audience (see /register?as=…). */
+export const signupAsFor = (category: string) => ({ teachers: "teacher", school: "school", college: "college", engineers: "developer" } as const)[audienceOf(category)];
 export const LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
 export type Level = (typeof LEVELS)[number];
 
@@ -79,7 +81,9 @@ export type Block =
   /** A ready-to-copy AI prompt, shown with a Copy button. */
   | { id: string; type: "prompt"; title: string; body: string }
   /** A hands-on task to try in class; learners can mark it as tried. */
-  | { id: string; type: "activity"; title: string; body: string };
+  | { id: string; type: "activity"; title: string; body: string }
+  /** Source code shown verbatim in a monospace panel with a Copy button. `title` is usually a file name. */
+  | { id: string; type: "code"; title: string; language: string; body: string };
 
 export type BlockType = Block["type"];
 export type Lesson = { id: string; title: string; minutes: number; blocks: Block[] };

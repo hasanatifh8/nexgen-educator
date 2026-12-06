@@ -9,7 +9,7 @@ import { isCourseComplete } from "@/lib/access";
 import { getCatalog } from "@/lib/catalogStore";
 import { isAdminEmail, requireAdmin } from "@/lib/dal";
 import { findUserById } from "@/lib/users";
-import { ageOn } from "@/lib/accounts";
+import { ACCOUNT_TYPES, ageOn } from "@/lib/accounts";
 import { WORK_STATUSES } from "@/app/register/validation";
 import { listNotes } from "@/lib/notes";
 import PickList from "../../notes/PickList";
@@ -184,13 +184,15 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
         <div className="space-y-6">
           {user.student && (
             <section className="card p-6">
-              <h2 className="font-display text-lg font-semibold text-navy-900">{user.accountType === "school" ? "School student" : "College student"}</h2>
+              <h2 className="font-display text-lg font-semibold text-navy-900">{ACCOUNT_TYPES[user.accountType ?? "college"].label}</h2>
               <dl className="mt-3 divide-y divide-slate-100">
                 <Row label="Date of birth">{fmtDate(user.student.dob)}{ageOn(user.student.dob) !== null ? ` (age ${ageOn(user.student.dob)})` : ""}</Row>
                 {user.student.className && <Row label="Class">Class {user.student.className} · {user.student.board}</Row>}
                 {user.student.school && <Row label="School">{user.student.school}</Row>}
                 {user.student.college && <Row label="College">{user.student.college}</Row>}
                 {user.student.programme && <Row label="Course">{user.student.programme} · {user.student.year}</Row>}
+                {user.student.organisation && <Row label="Company / college">{user.student.organisation}</Row>}
+                {user.student.jobRole && <Row label="Role">{user.student.jobRole} · {user.student.experience}</Row>}
                 {user.student.phone && <Row label="Mobile">+91 {user.student.phone}</Row>}
               </dl>
               {user.guardian && (
@@ -258,7 +260,12 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
             <section className="card p-6">
               <h2 className="font-display text-lg font-semibold text-navy-900">Documents</h2>
               <div className="mt-4 space-y-4">
-                {([["id", p.idType === "pan" ? "PAN card" : "Aadhaar (masked)", p.idDocument], ["cv", "CV", p.cv]] as const).map(([kind, label, f]) => (
+                {!p.photo && (
+                  <p className="rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ring-1 ring-amber-200">No passport photo yet — this profile was submitted before photos were required. It will be asked for if the learner resubmits.</p>
+                )}
+                {([["photo", "Passport-size photo", p.photo], ["id", p.idType === "pan" ? "PAN card" : "Aadhaar (masked)", p.idDocument], ["cv", "CV", p.cv]] as const)
+                  .flatMap(([kind, label, f]) => (f ? [[kind, label, f] as const] : []))
+                  .map(([kind, label, f]) => (
                   <div key={kind} className="rounded-xl border border-slate-200 p-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">

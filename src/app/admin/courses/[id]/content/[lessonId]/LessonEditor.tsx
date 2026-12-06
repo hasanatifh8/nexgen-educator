@@ -143,6 +143,22 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (b: Block) =
           </Field>
         </div>
       );
+    case "code":
+      return (
+        <div className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
+            <Field id={id("title")} label="File name">
+              <input id={id("title")} value={block.title} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. app/main.py" className={`${inputCls()} font-mono`} />
+            </Field>
+            <Field id={id("language")} label="Language">
+              <input id={id("language")} value={block.language} onChange={(e) => set({ language: e.target.value })} placeholder="python" className={`${inputCls()} font-mono`} />
+            </Field>
+          </div>
+          <Field id={id("body")} label="Code" hint="Shown exactly as written, with a Copy button.">
+            <textarea id={id("body")} rows={12} value={block.body} onChange={(e) => set({ body: e.target.value })} spellCheck={false} className={`${inputCls()} font-mono text-xs`} />
+          </Field>
+        </div>
+      );
     case "prompt":
     case "activity":
       return (

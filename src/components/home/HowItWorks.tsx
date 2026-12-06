@@ -32,7 +32,7 @@ export default function HowItWorks() {
           ))}
         </ol>
         <div className="mt-12 text-center">
-          <Link href="/register" className="btn-primary px-6 py-3">Start step 1 — it’s free</Link>
+          <Link href="/register?as=teacher" className="btn-primary px-6 py-3">Start step 1 — it’s free</Link>
         </div>
       </div>
     </section>

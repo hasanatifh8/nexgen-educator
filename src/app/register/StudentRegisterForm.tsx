@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useActionState, useState, type FormEvent, type ReactNode } from "react";
 import PasswordInput from "@/components/PasswordInput";
 import { IconArrowRight, IconCheck, IconShield } from "@/components/Icons";
-import { COLLEGE_YEARS, GUARDIAN_RELATIONS, SCHOOL_BOARDS, SCHOOL_CLASSES, ageOn } from "@/lib/accounts";
+import { COLLEGE_YEARS, DEV_EXPERIENCE, GUARDIAN_RELATIONS, SCHOOL_BOARDS, SCHOOL_CLASSES, ageOn } from "@/lib/accounts";
 import { registerStudent } from "./studentActions";
 import { readStudentForm, validateStudent, type StudentErrors, type StudentState, type StudentTrack } from "./studentValidation";
 import { PASSWORD_RULES } from "./validation";
@@ -27,12 +28,13 @@ function Field({ id, label, error, hint, children }: { id: string; label: ReactN
 const optional = <span className="font-normal text-slate-400">(optional)</span>;
 const today = () => new Date().toISOString().slice(0, 10);
 
-/** Sign-up for school and college students. Under-18s add a parent, who must approve by email. */
+/** Sign-up for school students, college students and developers. Under-18s add a parent, who must approve by email. */
 export default function StudentRegisterForm({ track }: { track: StudentTrack }) {
   const [state, action, pending] = useActionState<StudentState, FormData>(registerStudent, { status: "idle" });
   const [errors, setErrors] = useState<StudentErrors>({});
   const [seen, setSeen] = useState(state);
   const v = state.values ?? {};
+  const next = useSearchParams().get("next") ?? "";
   const [dob, setDob] = useState(v.dob ?? "");
   const [password, setPassword] = useState("");
   const age = ageOn(dob);
@@ -62,6 +64,7 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
   return (
     <form action={action} onSubmit={onSubmit} onInput={clear} noValidate className="space-y-5">
       <input type="hidden" name="track" value={track} />
+      <input type="hidden" name="next" value={next} />
       {state.status === "error" && state.message && (
         <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700 ring-1 ring-red-200">{state.message}</p>
       )}
@@ -103,6 +106,26 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
               </select>
             </Field>
             <Field id="phone" label={<>Your mobile {optional}</>} error={errors.phone}>
+              <input id="phone" name="phone" type="tel" inputMode="tel" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
+            </Field>
+          </div>
+        </>
+      ) : track === "developer" ? (
+        <>
+          <Field id="organisation" label="Company or college" error={errors.organisation} hint="Where you work now — or your college if you are in your final year.">
+            <input id="organisation" name="organisation" maxLength={120} defaultValue={v.organisation} placeholder="e.g. Infosys, a startup, or IIT Kanpur" className={cls(!!errors.organisation)} {...aria("organisation")} />
+          </Field>
+          <div className="grid gap-5 sm:grid-cols-3">
+            <Field id="jobRole" label="Your role" error={errors.jobRole}>
+              <input id="jobRole" name="jobRole" maxLength={80} defaultValue={v.jobRole} placeholder="e.g. Backend developer" className={cls(!!errors.jobRole)} {...aria("jobRole")} />
+            </Field>
+            <Field id="experience" label="Experience" error={errors.experience}>
+              <select id="experience" name="experience" defaultValue={v.experience ?? ""} className={cls(!!errors.experience)} {...aria("experience")}>
+                <option value="" disabled>Select…</option>
+                {DEV_EXPERIENCE.map((x) => <option key={x}>{x}</option>)}
+              </select>
+            </Field>
+            <Field id="phone" label="Mobile number" error={errors.phone}>
               <input id="phone" name="phone" type="tel" inputMode="tel" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
             </Field>
           </div>
@@ -176,10 +199,10 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
       {errors.terms && <p id="terms-error" className="-mt-3 pl-7 text-xs font-medium text-red-600">{errors.terms}</p>}
 
       <button type="submit" disabled={pending} className="btn-primary w-full py-3 text-base">
-        {pending ? "Creating your account…" : <>Create my student account <IconArrowRight className="h-4 w-4" /></>}
+        {pending ? "Creating your account…" : <>{track === "developer" ? "Create my account" : "Create my student account"} <IconArrowRight className="h-4 w-4" /></>}
       </button>
       <p className="text-center text-sm text-slate-600">
-        Already have an account? <Link href="/login" className="font-semibold text-brand-ink hover:underline">Log in</Link>
+        Already have an account? <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="font-semibold text-brand-ink hover:underline">Log in</Link>
       </p>
     </form>
   );

@@ -49,7 +49,7 @@ async function Checkout({ params, searchParams }: { params: P["params"]; searchP
         email: user.email,
         phone: p?.phone ?? st?.phone ?? "",
         location: p ? `${p.city}, ${p.state}` : (st?.college ?? st?.school ?? ""),
-        qualification: p?.qualification ?? (st?.programme || (st?.className ? `Class ${st.className}` : "Student")),
+        qualification: p?.qualification ?? (st?.programme || st?.jobRole || (st?.className ? `Class ${st.className}` : "Student")),
         experienceYears: p?.experienceYears ?? 0,
         verification: user.verification.status,
       }}

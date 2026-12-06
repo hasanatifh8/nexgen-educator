@@ -16,7 +16,7 @@ export default function FinalCta() {
           A year from now you’ll wish you had started today. Begin with one free lesson and see how simple it is.
         </p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/register" className="btn-primary px-7 py-3.5 text-base">
+          <Link href="/register?as=teacher" className="btn-primary px-7 py-3.5 text-base">
             Start learning free <IconArrowRight className="h-4 w-4" />
           </Link>
           <Link href="/courses" className="btn-ghost-dark px-7 py-3.5 text-base">See all courses</Link>

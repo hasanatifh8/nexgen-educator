@@ -13,4 +13,10 @@ export const CATEGORY_ACCENT: Record<Category, string> = {
   "Early Years & Primary": "from-pink-500 to-amber-400",
   "AI for School Students": "from-violet-500 to-fuchsia-400",
   "AI for College Students": "from-emerald-500 to-teal-400",
+  "AI Engineering": "from-slate-800 to-cyan-500",
+};
+
+/** Optional illustration shown above a course’s “About this course” text. */
+export const COURSE_COVERS: Record<string, string> = {
+  "ship-ai-zero-to-production": "/courses/ship-ai/cover.svg",
 };

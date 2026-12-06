@@ -14,6 +14,7 @@ export const BLOCK_TYPES: Record<BlockType, { label: string; description: string
   reflection: { label: "Reflection", description: "Prompt learners to apply it", create: () => ({ id: uid(), type: "reflection", prompt: "" }) },
   prompt: { label: "AI prompt", description: "Prompt learners can copy into an AI tool", create: () => ({ id: uid(), type: "prompt", title: "Prompt to copy", body: "" }) },
   activity: { label: "Try it in class", description: "Hands-on practice task", create: () => ({ id: uid(), type: "activity", title: "", body: "" }) },
+  code: { label: "Code", description: "Source code with a Copy button", create: () => ({ id: uid(), type: "code", title: "main.py", language: "python", body: "" }) },
   resource: { label: "Resource link", description: "Download or external reading", create: () => ({ id: uid(), type: "resource", title: "", url: "", description: "" }) },
 };
 

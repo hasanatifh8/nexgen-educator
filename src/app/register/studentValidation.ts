@@ -1,8 +1,9 @@
-import { COLLEGE_YEARS, GUARDIAN_RELATIONS, SCHOOL_BOARDS, SCHOOL_CLASSES, ageOn, isMinor } from "@/lib/accounts";
+import { COLLEGE_YEARS, DEV_EXPERIENCE, GUARDIAN_RELATIONS, SCHOOL_BOARDS, SCHOOL_CLASSES, ageOn, isMinor } from "@/lib/accounts";
 import { LIMITS, isEmail, nameError } from "@/lib/validation";
 import { PASSWORD_RULES } from "./validation";
 
-export type StudentTrack = "school" | "college";
+export type StudentTrack = "school" | "college" | "developer";
+export const isStudentTrack = (v: unknown): v is StudentTrack => v === "school" || v === "college" || v === "developer";
 
 export type StudentFields = {
   track: StudentTrack;
@@ -17,6 +18,10 @@ export type StudentFields = {
   college: string;
   programme: string;
   year: string;
+  organisation: string;
+  jobRole: string;
+  experience: string;
+  next: string;
   guardianName: string;
   guardianRelation: string;
   guardianEmail: string;
@@ -35,7 +40,7 @@ export const normalisePhone = (p: string) => p.replace(/[\s-]/g, "").replace(/^(
 export function readStudentForm(fd: FormData): StudentFields {
   const s = (k: string) => String(fd.get(k) ?? "").trim();
   return {
-    track: s("track") === "college" ? "college" : "school",
+    track: isStudentTrack(s("track")) ? (s("track") as StudentTrack) : "school",
     firstName: s("firstName"),
     lastName: s("lastName"),
     email: s("email"),
@@ -47,6 +52,10 @@ export function readStudentForm(fd: FormData): StudentFields {
     college: s("college"),
     programme: s("programme"),
     year: s("year"),
+    organisation: s("organisation"),
+    jobRole: s("jobRole"),
+    experience: s("experience"),
+    next: s("next"),
     guardianName: s("guardianName"),
     guardianRelation: s("guardianRelation"),
     guardianEmail: s("guardianEmail"),
@@ -72,6 +81,11 @@ export function validateStudent(f: StudentFields): StudentErrors {
     if (f.school.length < 2 || f.school.length > 120) e.school = "Enter your school’s name.";
     if (!(SCHOOL_CLASSES as readonly string[]).includes(f.className)) e.className = "Choose your class.";
     if (!(SCHOOL_BOARDS as readonly string[]).includes(f.board)) e.board = "Choose your board.";
+  } else if (f.track === "developer") {
+    if (f.organisation.length < 2 || f.organisation.length > 120) e.organisation = "Enter your company or college.";
+    if (f.jobRole.length < 2 || f.jobRole.length > 80) e.jobRole = "Enter your role, e.g. Backend developer or B.Tech CSE student.";
+    if (!(DEV_EXPERIENCE as readonly string[]).includes(f.experience)) e.experience = "Choose your experience.";
+    if (!phoneOk(f.phone)) e.phone = "Enter a valid 10-digit Indian mobile number.";
   } else {
     if (f.college.length < 2 || f.college.length > 120) e.college = "Enter your college or university.";
     if (f.programme.length < 2 || f.programme.length > 80) e.programme = "Enter your course, e.g. B.Tech Computer Science or B.Com.";

@@ -35,6 +35,7 @@ const DOORS = [
     sub: [
       ["School · Classes 6–12", "/students#school"],
       ["College · Advanced AI", "/students#college"],
+      ["B.Tech · Ship AI", "/engineering"],
     ],
   },
 ] as const;
@@ -89,6 +90,8 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <section className="relative overflow-hidden bg-navy-900 text-white">
+          {/* eslint-disable-next-line @next/next/no-img-element -- decorative background SVG */}
+          <img src="/brand/hero-vectors.svg" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40" />
           <div className="bg-grid absolute inset-0" aria-hidden="true" />
           <div className="absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-brand/25 blur-3xl" aria-hidden="true" />
           <div className="absolute -right-24 -bottom-48 h-[26rem] w-[26rem] rounded-full bg-violet-500/25 blur-3xl" aria-hidden="true" />
@@ -165,7 +168,7 @@ export default function Home() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow">Courses</span>
               <h2 className="section-title mt-4">Something for every classroom</h2>
-              <p className="section-lede">From a teacher’s first steps with AI to advanced projects for college students.</p>
+              <p className="section-lede">From a teacher’s first steps with AI to production AI engineering for B.Tech students.</p>
             </div>
             <Suspense fallback={<div className="mt-12 h-80 animate-pulse rounded-2xl bg-white" />}>
               <CourseGroups />
@@ -173,6 +176,26 @@ export default function Home() {
             <p className="mt-10 text-center">
               <Link href="/courses" className="btn-secondary px-6 py-3">Browse all courses <IconArrowRight className="h-4 w-4" /></Link>
             </p>
+          </div>
+        </section>
+
+        <section className="pt-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="relative grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-navy-900 to-cyan-950 p-6 text-white sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:p-12">
+              <div className="bg-grid absolute inset-0" aria-hidden="true" />
+              <div className="relative">
+                <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-cyan-300 uppercase"><IconSparkles className="h-4 w-4" /> New · For B.Tech, BCA, MCA &amp; junior developers</p>
+                <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Ship AI: Zero to Production</h2>
+                <p className="mt-2 font-display text-xl font-semibold text-cyan-200">Stop building demos. Start shipping AI.</p>
+                <p className="mt-3 max-w-xl text-slate-300">FastAPI, structured outputs, hybrid RAG, agents, MCP, evals, guardrails, Docker and cost engineering — 19 deep lessons, 70+ code files and three industry capstones.</p>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <Link href="/engineering" className="btn-primary px-6 py-3">Explore Ship AI <IconArrowRight className="h-4 w-4" /></Link>
+                  <Link href="/register?as=developer" className="btn-ghost-dark px-6 py-3">Sign up free</Link>
+                </div>
+              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustration */}
+              <img src="/courses/ship-ai/cover.svg" alt="" loading="lazy" className="relative w-full rounded-2xl bg-white ring-1 ring-white/20" />
+            </div>
           </div>
         </section>
 

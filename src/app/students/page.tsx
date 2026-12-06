@@ -125,6 +125,16 @@ export default function StudentsPage() {
                     {t.points.map((p) => <li key={p} className="flex items-center gap-2.5 text-slate-700"><IconCheck className="h-5 w-5 shrink-0 text-emerald-600" /> {p}</li>)}
                   </ul>
                   <Link href={t.href} className="btn-primary mt-8 px-6 py-3">{t.cta} <IconArrowRight className="h-4 w-4" /></Link>
+                  {t.id === "college" && (
+                    <Link href="/engineering" className="mt-6 flex items-center gap-3 rounded-2xl bg-gradient-to-br from-slate-950 to-cyan-950 p-4 text-white ring-1 ring-cyan-900 hover:ring-cyan-500">
+                      <IconSparkles className="h-6 w-6 shrink-0 text-cyan-300" />
+                      <span className="min-w-0 flex-1 text-sm">
+                        <strong className="block font-display text-base">B.Tech, BCA or MCA? Try Ship AI: Zero to Production</strong>
+                        Stop building demos. Start shipping AI.
+                      </span>
+                      <IconArrowRight className="h-4 w-4 shrink-0" />
+                    </Link>
+                  )}
                 </div>
                 <div>
                   <Suspense fallback={<div className="mt-8 h-64 animate-pulse rounded-2xl bg-slate-100" />}>

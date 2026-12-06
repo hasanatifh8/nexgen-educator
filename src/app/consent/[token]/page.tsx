@@ -41,7 +41,7 @@ async function Consent({ params }: { params: PageProps<"/consent/[token]">["para
       <h1 className="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">Approve {child}’s account</h1>
       <p className="mt-2 text-slate-600">
         {child}
-        {s?.className ? ` (Class ${s.className}, ${s.school})` : s?.college ? ` (${s.programme}, ${s.college})` : ""} wants to learn on NextGen Educator — short online courses on
+        {s?.className ? ` (Class ${s.className}, ${s.school})` : s?.college ? ` (${s.programme}, ${s.college})` : s?.organisation ? ` (${s.jobRole}, ${s.organisation})` : ""} wants to learn on NextGen Educator — short online courses on
         using AI safely and honestly for studying. Because they are under 18, the law asks us to get your consent first.
       </p>
 

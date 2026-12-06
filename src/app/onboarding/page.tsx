@@ -78,7 +78,7 @@ async function Onboarding({ searchParams }: { searchParams: PageProps<"/onboardi
         <div className="mt-8">
           <ProfileForm
             next={dest ?? ""}
-            existing={p ? { phone: p.phone, city: p.city, state: p.state, qualification: p.qualification, experienceYears: p.experienceYears, idType: p.idType, idName: p.idDocument.originalName, cvName: p.cv.originalName } : null}
+            existing={p ? { phone: p.phone, city: p.city, state: p.state, qualification: p.qualification, experienceYears: p.experienceYears, idType: p.idType, idName: p.idDocument.originalName, cvName: p.cv.originalName, hasPhoto: !!p.photo } : null}
           />
         </div>
       </section>

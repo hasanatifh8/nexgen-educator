@@ -4,17 +4,20 @@
  * Children (under 18) need verifiable consent from a parent or guardian before their account is active
  * (India’s Digital Personal Data Protection Act, 2023). Students are never asked for ID documents or a CV.
  */
-export type AccountType = "teacher" | "school" | "college";
+export type AccountType = "teacher" | "school" | "college" | "developer";
 
 export const ACCOUNT_TYPES: Record<AccountType, { label: string; short: string }> = {
   teacher: { label: "Teacher or educator", short: "Teacher" },
   school: { label: "School student (Classes 6–12)", short: "School student" },
   college: { label: "College student", short: "College student" },
+  developer: { label: "Engineer or developer", short: "Developer" },
 };
 
 export const SCHOOL_CLASSES = ["6", "7", "8", "9", "10", "11", "12"] as const;
 export const SCHOOL_BOARDS = ["CBSE", "ICSE / ISC", "State board", "IB / Cambridge", "Other"] as const;
 export const COLLEGE_YEARS = ["1st year", "2nd year", "3rd year", "4th year", "5th year", "Postgraduate", "Recently graduated"] as const;
+/** Experience levels offered to engineers and developers at sign-up. */
+export const DEV_EXPERIENCE = ["Final-year student", "Fresher (0–1 year)", "1–3 years", "3–5 years", "5+ years"] as const;
 export const GUARDIAN_RELATIONS = ["Mother", "Father", "Legal guardian"] as const;
 
 export type StudentProfile = {
@@ -28,6 +31,10 @@ export type StudentProfile = {
   /** e.g. "B.Tech Computer Science", "B.Com" */
   programme?: string;
   year?: string;
+  /** Engineers and developers: company or college, job title, years of experience. */
+  organisation?: string;
+  jobRole?: string;
+  experience?: string;
   completedAt: string;
 };
 

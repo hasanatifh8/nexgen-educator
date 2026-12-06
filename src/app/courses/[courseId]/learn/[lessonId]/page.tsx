@@ -6,12 +6,14 @@ import SiteHeader from "@/components/SiteHeader";
 import LessonContent from "@/components/learn/LessonContent";
 import { courseProgress } from "@/components/learn/progress";
 import { IconArrowRight, IconCheck, IconChevronDown, IconClock } from "@/components/Icons";
-import type { Course } from "@/lib/catalog";
+import { audienceOf, type Course } from "@/lib/catalog";
 import { canAccessCourse } from "@/lib/access";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireUser } from "@/lib/dal";
 import { ORIENTATION_COURSE_ID, ORIENTATION_PROGRAM_ID } from "@/lib/orientation";
 import { STAGES, TEACH_SUBJECTS, personaliseBlocks } from "@/lib/personalise";
+import { minReadSeconds } from "@/lib/readTime";
+import { issueReadTicket } from "@/lib/readTicket";
 import { completeLesson } from "../../actions";
 import CompleteButton from "./CompleteButton";
 
@@ -57,8 +59,9 @@ function Curriculum({ course, currentId, done }: { course: Course; currentId: st
   );
 }
 
-async function LessonView({ params }: { params: P["params"] }) {
+async function LessonView({ params, searchParams }: { params: P["params"]; searchParams: P["searchParams"] }) {
   const { courseId, lessonId } = await params;
+  const { wait } = await searchParams;
   const here = `/courses/${courseId}/learn/${lessonId}`;
   const user = await requireUser(here);
   // Only the orientation can be studied before the profile is complete.
@@ -81,6 +84,9 @@ async function LessonView({ params }: { params: P["params"] }) {
   const prev = prog.lessons[index - 1];
   const next = prog.lessons[index + 1];
   const isDone = prog.done.has(lesson.id);
+  // Minimum reading time before “Mark complete” unlocks (not for finished lessons or admins).
+  const readSeconds = isDone || user.isAdmin ? 0 : minReadSeconds(lesson.blocks);
+  const ticket = readSeconds ? issueReadTicket(user.id, course.id, lesson.id, readSeconds) : "";
 
   return (
     <>
@@ -132,9 +138,14 @@ async function LessonView({ params }: { params: P["params"] }) {
             </p>
 
             <div className="mt-10">
-              <LessonContent blocks={personaliseBlocks(lesson.blocks, profile, user.firstName)} storagePrefix={`nge:${user.id}:${course.id}:${lesson.id}`} />
+              <LessonContent blocks={personaliseBlocks(lesson.blocks, profile, user.firstName)} storagePrefix={`nge:${user.id}:${course.id}:${lesson.id}`} audience={audienceOf(course.category)} />
             </div>
 
+            {wait === "1" && !isDone && (
+              <p role="alert" className="mt-10 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+                Please spend a little more time on this lesson before marking it complete.
+              </p>
+            )}
             <div className="mt-14 flex flex-col-reverse gap-3 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
               {prev ? (
                 <Link href={`/courses/${course.id}/learn/${prev.id}`} className="btn-secondary">← Previous</Link>
@@ -155,7 +166,8 @@ async function LessonView({ params }: { params: P["params"] }) {
                 <form action={completeLesson}>
                   <input type="hidden" name="courseId" value={course.id} />
                   <input type="hidden" name="lessonId" value={lesson.id} />
-                  <CompleteButton label={next ? "Mark complete & continue" : program.id === ORIENTATION_PROGRAM_ID ? "Complete & take the quiz" : "Complete course"} />
+                  <input type="hidden" name="readTicket" value={ticket} />
+                  <CompleteButton seconds={readSeconds} label={next ? "Mark complete & continue" : program.id === ORIENTATION_PROGRAM_ID ? "Complete & take the quiz" : "Complete course"} />
                 </form>
               )}
             </div>
@@ -169,13 +181,13 @@ async function LessonView({ params }: { params: P["params"] }) {
   );
 }
 
-export default function LessonPage({ params }: P) {
+export default function LessonPage({ params, searchParams }: P) {
   return (
     <>
       <SiteHeader />
       <main className="flex-1 bg-slate-50">
         <Suspense fallback={<div className="mx-auto my-12 h-[32rem] max-w-3xl animate-pulse rounded-2xl bg-white ring-1 ring-slate-200" />}>
-          <LessonView params={params} />
+          <LessonView params={params} searchParams={searchParams} />
         </Suspense>
       </main>
     </>

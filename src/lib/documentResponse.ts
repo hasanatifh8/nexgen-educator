@@ -1,11 +1,11 @@
 import { readUpload } from "./uploads";
 import type { StoredUser } from "./users";
 
-export const DOCUMENT_KINDS = ["id", "cv", "resume"] as const;
+export const DOCUMENT_KINDS = ["id", "cv", "photo", "resume"] as const;
 export type DocumentKind = (typeof DOCUMENT_KINDS)[number];
 
 const pick = (user: StoredUser, kind: string) =>
-  kind === "id" ? user.profile?.idDocument : kind === "cv" ? user.profile?.cv : kind === "resume" ? user.resumeService?.file : undefined;
+  kind === "id" ? user.profile?.idDocument : kind === "cv" ? user.profile?.cv : kind === "photo" ? user.profile?.photo : kind === "resume" ? user.resumeService?.file : undefined;
 
 /** Streams one of a learner's private documents. Callers must have authorised the viewer first. */
 export async function documentResponse(user: StoredUser | undefined, kind: string, download = false) {

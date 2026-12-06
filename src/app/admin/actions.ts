@@ -568,7 +568,7 @@ export async function adminSaveProfileAction(_prev: ProfileState, fd: FormData):
   const user = await findUserById(userId);
   if (!user) redirect("/admin/users");
   const wasVerified = user.verification.status === "verified";
-  const newDocuments = ["idDocument", "cv"].some((k) => { const f = fd.get(k); return f instanceof File && f.size > 0; });
+  const newDocuments = ["idDocument", "cv", "photo"].some((k) => { const f = fd.get(k); return f instanceof File && f.size > 0; });
   const errors = await submitProfile(user, fd, admin.email);
   if (errors) return errors;
   // Saving resets review to pending. An admin's own correction of details keeps an already-verified profile verified;

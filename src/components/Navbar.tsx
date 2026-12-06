@@ -14,6 +14,7 @@ const links = [
   { label: "Courses", href: "/courses" },
   { label: "For Teachers", href: "/teachers" },
   { label: "For Students", href: "/students" },
+  { label: "For Engineers", href: "/engineering" },
   { label: "For Schools", href: "/teachers#institutions" },
 ];
 
