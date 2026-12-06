@@ -32,6 +32,8 @@ export type StoredUser = {
   certificates: EarnedCertificate[];
   /** courseId → completed lesson ids */
   progress: Record<string, string[]>;
+  /** courseId → when the learner last completed a lesson in it (ISO). Recorded from December 2026. */
+  lastActive?: Record<string, string>;
   profile?: LearnerProfile;
   /** Admin review of the uploaded identity document. */
   verification: { status: "pending" | "verified" | "rejected"; note?: string; reviewedAt?: string; reviewedBy?: string };
@@ -346,6 +348,7 @@ export async function markLessonComplete(userId: string, courseId: string, lesso
       const done = (user.progress[courseId] ??= []);
       if (!done.includes(lessonId)) {
         done.push(lessonId);
+        user.lastActive = { ...user.lastActive, [courseId]: new Date().toISOString() };
         await writeUsers(users);
       }
       return done;

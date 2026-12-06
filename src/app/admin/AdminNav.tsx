@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconBadge, IconBook, IconBuilding, IconFile, IconPencil, IconPhone, IconShield, IconSignal, IconTag, IconUsers } from "@/components/Icons";
+import { IconGrid, IconBadge, IconBook, IconBuilding, IconFile, IconPencil, IconPhone, IconShield, IconSignal, IconTag, IconUsers } from "@/components/Icons";
 
 const items = [
   { href: "/admin", label: "Dashboard", icon: IconSignal },
   { href: "/admin/enquiries", label: "Enquiries", icon: IconPhone },
   { href: "/admin/proposals", label: "School proposals", icon: IconBuilding },
   { href: "/admin/users", label: "Learners", icon: IconUsers },
+  { href: "/admin/progress", label: "Learner progress", icon: IconGrid },
   { href: "/admin/programs", label: "Programs & Exams", icon: IconBadge },
   { href: "/admin/courses", label: "Courses", icon: IconBook },
   { href: "/admin/notes", label: "PDF notes", icon: IconFile },
