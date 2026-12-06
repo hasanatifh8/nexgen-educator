@@ -27,6 +27,8 @@ type Props = {
   settings: SiteSettings;
   /** The mandatory orientation quiz: no certificate; passing unlocks every certification exam. */
   orientation?: boolean;
+  /** What the learner asked to be called (personalisation). */
+  callName?: string;
 };
 
 type Phase = "intro" | "exam" | "results";
@@ -50,7 +52,7 @@ function watermarkImage(name: string, id: string) {
 /** Stops copying, cutting, dragging and the right-click menu on exam content. */
 const block = (e: { preventDefault: () => void }) => e.preventDefault();
 
-export default function CertExam({ programId, title, minutes, passPercent, questionCount, userName, learnerId, settings, orientation = false }: Props) {
+export default function CertExam({ programId, title, minutes, passPercent, questionCount, userName, learnerId, settings, orientation = false, callName }: Props) {
   const certData = (c: EarnedCertificate) => ({
     name: c.holderName ?? userName,
     title: c.programTitle,
@@ -185,6 +187,11 @@ export default function CertExam({ programId, title, minutes, passPercent, quest
 
       {phase === "intro" && (
         <div className="p-6 sm:p-10">
+          {callName && (
+            <p className="mb-6 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-3 text-center font-display font-semibold text-navy-900 ring-1 ring-orange-100">
+              All the best, {callName}! Take a deep breath — you’ve prepared for this.
+            </p>
+          )}
           <dl className="grid grid-cols-3 gap-3 text-center">
             {[[String(questionCount), "Questions"], [`${minutes} min`, "Time limit"], [`${passPercent}%`, "To pass"]].map(([v, l]) => (
               <div key={l} className="rounded-xl bg-slate-50 py-4 ring-1 ring-slate-100">

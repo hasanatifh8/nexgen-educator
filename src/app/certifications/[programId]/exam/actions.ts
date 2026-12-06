@@ -4,6 +4,7 @@ import { randomBytes, randomInt } from "node:crypto";
 import { EXAM_ATTEMPT_POLICY as ATTEMPT_POLICY, examEligibility } from "@/lib/access";
 import { getCatalog } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
+import { addressByName, personaliseText, varsFor } from "@/lib/personalise";
 import { signValue, verifyValue } from "@/lib/sessionToken";
 import { finishExamAttempt, startExamAttempt, type EarnedCertificate } from "@/lib/users";
 
@@ -114,7 +115,17 @@ export async function startExam(programId: string): Promise<StartResult> {
     endsAt,
     attemptsLeft: opened.attemptsLeft,
     // Strip answers and explanations before sending to the browser.
-    questions: questions.map(({ id, prompt, scenario, options }) => ({ id, prompt, scenario, options: optionOrder[id].map((i) => options[i]) })),
+    // Personalised for the learner: “You …” questions are addressed by name, and {{name}}/{{class}} are filled in.
+    questions: (() => {
+      const v = varsFor(user.learningProfile, user.firstName);
+      const p = (s: string) => personaliseText(s, v);
+      return questions.map(({ id, prompt, scenario, options }) => ({
+        id,
+        prompt: scenario ? p(prompt) : addressByName(p(prompt), v.name),
+        scenario: scenario ? addressByName(p(scenario), v.name) : undefined,
+        options: optionOrder[id].map((i) => p(options[i])),
+      }));
+    })(),
   };
 }
 

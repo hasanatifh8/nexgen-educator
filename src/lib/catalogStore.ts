@@ -7,6 +7,7 @@ import { JOYFUL_COURSE, JOYFUL_PROGRAM } from "./seed/joyfulEarlyYears";
 import { SCIENCE_COURSE, SCIENCE_PROGRAM } from "./seed/scienceAiEducators";
 import { ENGLISH_COURSE, ENGLISH_PROGRAM } from "./seed/englishAiPedagogy";
 import { ORIENTATION_COURSE, ORIENTATION_PROGRAM } from "./seed/orientation";
+import { PERSONALISED_STORIES, type ContentEdit } from "./seed/personalisedStories";
 import { getJson, setJson, withLock } from "./store";
 
 /** Programs and courses, stored as one document (Postgres in production, data/catalog.json locally — see ./store). */
@@ -49,13 +50,30 @@ const PACKS: { id: string; programs: Program[]; courses: Course[] }[] = [
   { id: "orientation-2026-11", programs: [ORIENTATION_PROGRAM], courses: [ORIENTATION_COURSE] },
 ];
 
+/**
+ * One-time content updates to courses already in the stored catalog (same once-only bookkeeping as packs).
+ * Each edit only applies if the field still has its original text, so admin changes always win.
+ */
+const CONTENT_UPDATES: { id: string; edits: ContentEdit[] }[] = [{ id: "personalised-stories-2026-12", edits: PERSONALISED_STORIES }];
+
+function applyContentEdits(catalog: Catalog, edits: ContentEdit[]) {
+  for (const e of edits) {
+    const block = catalog.courses.find((c) => c.id === e.course)?.modules?.flatMap((m) => m.lessons).flatMap((l) => l.blocks).find((b) => b.id === e.block) as
+      | (Block & { title?: string; body?: string })
+      | undefined;
+    if (!block) continue;
+    if (e.title && block.title === e.title[0]) block.title = e.title[1];
+    if (e.body && block.body === e.body[0]) block.body = e.body[1];
+  }
+}
+
 /** Once a server instance has seen every pack installed, it stops checking. */
 let packsInstalled = false;
 
 async function installPacks(raw: Catalog): Promise<Catalog> {
   if (packsInstalled) return raw;
   const installed = (await getJson<string[]>(PACKS_KEY)) ?? [];
-  if (PACKS.every((p) => installed.includes(p.id))) {
+  if ([...PACKS, ...CONTENT_UPDATES].every((p) => installed.includes(p.id))) {
     packsInstalled = true;
     return raw;
   }
@@ -66,6 +84,10 @@ async function installPacks(raw: Catalog): Promise<Catalog> {
       for (const p of pack.programs) if (!catalog.programs.some((x) => x.id === p.id)) catalog.programs.push(structuredClone(p));
       for (const c of pack.courses) if (!catalog.courses.some((x) => x.id === c.id)) catalog.courses.push(structuredClone(c));
       done.push(pack.id);
+    }
+    for (const update of CONTENT_UPDATES.filter((u) => !done.includes(u.id))) {
+      applyContentEdits(catalog, update.edits);
+      done.push(update.id);
     }
     await setJson(CATALOG_KEY, catalog);
     await setJson(PACKS_KEY, done);

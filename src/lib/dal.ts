@@ -20,6 +20,8 @@ export type CurrentUser = {
   requests: StoredUser["requests"];
   /** The mandatory orientation quiz is passed; every other exam needs it. */
   orientationPassed: boolean;
+  learningProfile?: StoredUser["learningProfile"];
+  personalisedCourses: string[];
 };
 
 /** Power admins are configured by email in ADMIN_EMAILS (comma-separated). */
@@ -53,6 +55,8 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     assignedCourses: u.assignedCourses,
     requests: u.requests,
     orientationPassed: hasPassedOrientation(u.examAttempts),
+    learningProfile: u.learningProfile,
+    personalisedCourses: u.personalisedCourses ?? [],
   };
 });
 

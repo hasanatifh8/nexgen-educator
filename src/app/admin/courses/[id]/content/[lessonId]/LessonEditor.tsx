@@ -24,7 +24,7 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (b: Block) =
   switch (block.type) {
     case "text":
       return (
-        <Field id={id("body")} label="Text" hint="## Heading · ### Subheading · - bullet · 1. numbered · **bold** · *italic* · blank line = new paragraph">
+        <Field id={id("body")} label="Text" hint="## Heading · ### Subheading · - bullet · 1. numbered · **bold** · *italic* · blank line = new paragraph · {{name}} = learner’s name · {{class}} = their class">
           <textarea id={id("body")} rows={8} value={block.body} onChange={(e) => set({ body: e.target.value })} className={`${inputCls()} font-mono text-[13px] leading-relaxed`} />
         </Field>
       );
@@ -109,8 +109,8 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (b: Block) =
           <Field id={id("title")} label="Title">
             <input id={id("title")} value={block.title} onChange={(e) => set({ title: e.target.value })} placeholder="e.g. The silent screen" className={inputCls()} />
           </Field>
-          <Field id={id("body")} label="Scenario">
-            <textarea id={id("body")} rows={4} value={block.body} onChange={(e) => set({ body: e.target.value })} placeholder="Describe the classroom situation…" className={inputCls()} />
+          <Field id={id("body")} label="Scenario" hint="Personalise it: {{name}} becomes the learner’s name and {{class}} their class (e.g. “Class 7”). Write to the learner: “{{name}}, your {{class}} …”">
+            <textarea id={id("body")} rows={4} value={block.body} onChange={(e) => set({ body: e.target.value })} placeholder="{{name}}, your {{class}} has students reading at very different levels…" className={inputCls()} />
           </Field>
         </div>
       );

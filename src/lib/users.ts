@@ -1,3 +1,4 @@
+import type { LearningProfile } from "./personalise";
 import { createHash, randomBytes, randomUUID, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import type { AppliedPromo, CallPreference } from "./enrollment";
@@ -40,6 +41,10 @@ export type StoredUser = {
   requests: CourseRequest[];
   /** Courses picked in the course finder before registering — shown on My Learning and to admins. */
   interestedCourses?: string[];
+  /** Answers that personalise every course (name in stories, class, pace). */
+  learningProfile?: LearningProfile;
+  /** Courses already “prepared” for this learner (the personalisation screen is shown once per course). */
+  personalisedCourses?: string[];
   /** Every certification-exam attempt; each attempt can be submitted once. */
   examAttempts: ExamAttempt[];
   /** courseId → payment recorded by an admin (there is no online checkout yet). Older records are keyed by programId. */
@@ -400,6 +405,14 @@ export async function recordOnlinePayment(userId: string, courseId: string, reco
     if (promo) u.promos = { ...u.promos, [courseId]: promo };
   });
   return user && before ? { user, before: before as { assigned: boolean; paid: boolean } } : null;
+}
+
+/** Saves personalisation answers (when given) and marks the course as prepared for this learner. */
+export async function savePersonalisation(userId: string, courseId: string, profile: LearningProfile | null) {
+  return updateUser(userId, (u) => {
+    if (profile) u.learningProfile = { ...profile, updatedAt: new Date().toISOString() };
+    u.personalisedCourses = [...new Set([...(u.personalisedCourses ?? []), courseId])];
+  });
 }
 
 export async function setResumeService(userId: string, service: ResumeService) {

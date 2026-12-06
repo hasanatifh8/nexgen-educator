@@ -11,6 +11,7 @@ import { canAccessCourse } from "@/lib/access";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireUser } from "@/lib/dal";
 import { ORIENTATION_COURSE_ID, ORIENTATION_PROGRAM_ID } from "@/lib/orientation";
+import { STAGES, TEACH_SUBJECTS, personaliseBlocks } from "@/lib/personalise";
 import { completeLesson } from "../../actions";
 import CompleteButton from "./CompleteButton";
 
@@ -67,6 +68,11 @@ async function LessonView({ params }: { params: P["params"] }) {
   const program = course && programs.find((p) => p.id === course.programId);
   if (!course || !program) notFound();
   if (!canAccessCourse(user, course.id)) redirect(`/courses/${course.id}`);
+  // Each course is personalised once, before its first lesson.
+  if (!user.isAdmin && (!user.learningProfile || !user.personalisedCourses.includes(course.id))) {
+    redirect(`/courses/${course.id}/personalise?next=${encodeURIComponent(here)}`);
+  }
+  const profile = user.learningProfile;
 
   const prog = courseProgress(course, user.progress[course.id]);
   const index = prog.lessons.findIndex((l) => l.id === lessonId);
@@ -111,6 +117,14 @@ async function LessonView({ params }: { params: P["params"] }) {
 
             <p className="text-sm font-semibold text-brand-ink">{lesson.moduleTitle}</p>
             <h1 className="mt-2 font-display text-3xl leading-tight font-bold tracking-tight text-navy-900 sm:text-4xl">{lesson.title}</h1>
+            {profile && (
+              <p className="mt-3 inline-flex flex-wrap items-center gap-x-2 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 ring-1 ring-amber-200">
+                ✨ Personalised for {profile.name}
+                {profile.stage !== "none" && <span className="font-normal">· {STAGES[profile.stage].short}</span>}
+                {profile.subject !== "all" && profile.subject !== "other" && <span className="font-normal">· {TEACH_SUBJECTS[profile.subject]}</span>}
+                <Link href={`/courses/${course.id}/personalise?edit=1&next=${encodeURIComponent(here)}`} className="underline hover:text-amber-700">Change</Link>
+              </p>
+            )}
             <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
               <span>Lesson {index + 1} of {prog.total}</span>
               <span className="flex items-center gap-1.5"><IconClock className="h-4 w-4" /> {lesson.minutes} min</span>
@@ -118,7 +132,7 @@ async function LessonView({ params }: { params: P["params"] }) {
             </p>
 
             <div className="mt-10">
-              <LessonContent blocks={lesson.blocks} storagePrefix={`nge:${user.id}:${course.id}:${lesson.id}`} />
+              <LessonContent blocks={personaliseBlocks(lesson.blocks, profile, user.firstName)} storagePrefix={`nge:${user.id}:${course.id}:${lesson.id}`} />
             </div>
 
             <div className="mt-14 flex flex-col-reverse gap-3 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
