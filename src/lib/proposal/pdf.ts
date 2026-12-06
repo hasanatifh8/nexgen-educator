@@ -71,6 +71,8 @@ const CATEGORY_COLOR: Record<string, string> = {
   "Assessment Design": "#7c3aed",
   "Classroom Management": C.emerald,
   "Early Years & Primary": "#db2777",
+  "AI for School Students": "#9333ea",
+  "AI for College Students": "#0d9488",
 };
 
 const W = 210, H = 297, M = 18, CW = W - 2 * M, TOP = 30, BOTTOM = 276;

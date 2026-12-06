@@ -2,8 +2,14 @@
  * Catalog types, seed data and pure helpers. Safe to import from client components.
  * The live catalog is read/written by `catalogStore.ts` (server only).
  */
-export const CATEGORIES = ["AI Tools for Teachers", "Assessment Design", "Classroom Management", "Early Years & Primary"] as const;
+export const CATEGORIES = ["AI Tools for Teachers", "Assessment Design", "Classroom Management", "Early Years & Primary", "AI for School Students", "AI for College Students"] as const;
 export type Category = (typeof CATEGORIES)[number];
+
+/** Who a course is for. It follows the programme’s category, so admins set it by choosing the category. */
+export type Audience = "teachers" | "school" | "college";
+export const AUDIENCE_LABEL: Record<Audience, string> = { teachers: "Teachers", school: "School students (Classes 6–12)", college: "College students" };
+export const audienceOf = (category: string): Audience =>
+  category === "AI for School Students" ? "school" : category === "AI for College Students" ? "college" : "teachers";
 export const LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
 export type Level = (typeof LEVELS)[number];
 

@@ -5,8 +5,8 @@ import Link from "next/link";
 import Logo from "./Logo";
 
 const columns = [
-  { title: "Platform", links: [["Courses", "/courses"], ["Find my course", "/find-my-course"], ["Free AI courses", "/free-ai-learning"], ["How it works", "/#how-it-works"], ["Practice Tests", "/#practice-tests"], ["FAQ", "/#faq"]] },
-  { title: "Solutions", links: [["Create Account", "/register"], ["For Institutions", "/#institutions"], ["Verify a Certificate", "/verify"], ["Partner Program", "#"]] },
+  { title: "Platform", links: [["Courses", "/courses"], ["Find my course", "/find-my-course"], ["Free AI courses", "/free-ai-learning"], ["How it works", "/teachers#how-it-works"], ["Practice Tests", "/teachers#practice-tests"], ["FAQ", "/teachers#faq"]] },
+  { title: "Solutions", links: [["For Teachers", "/teachers"], ["For Students", "/students"], ["Create Account", "/register"], ["For Institutions", "/teachers#institutions"], ["Verify a Certificate", "/verify"], ["Partner Program", "#"]] },
   { title: "Company", links: [["About Us", "/about"], ["Careers", "#"], ["Blog", "#"], ["Contact", "#"]] },
 ];
 

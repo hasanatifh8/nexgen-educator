@@ -1,5 +1,7 @@
 "use server";
 
+import { isProfileComplete, isStudent } from "@/lib/accounts";
+
 import { redirect } from "next/navigation";
 import { hasPassedOrientation } from "@/lib/orientation";
 import { createSession, deleteSession } from "@/lib/session";
@@ -36,7 +38,9 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   const next = safeNextPath(formData.get("next"));
   if (isAdminEmail(user.email)) redirect(next ?? "/admin");
   // New learners start with the mandatory orientation (My Learning shows it as “Start here”), then the profile.
-  if (!user.profile?.completedAt) {
+  if (!isProfileComplete(user)) {
+    // Students without a parent’s consent see their waiting page; teachers start with the orientation.
+    if (isStudent(user)) redirect("/onboarding");
     if (!hasPassedOrientation(user.examAttempts) && (!next || next === "/my-learning")) redirect("/my-learning");
     redirect(onboardingPath(next));
   }

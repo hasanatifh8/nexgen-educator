@@ -7,6 +7,8 @@ import { JOYFUL_COURSE, JOYFUL_PROGRAM } from "./seed/joyfulEarlyYears";
 import { SCIENCE_COURSE, SCIENCE_PROGRAM } from "./seed/scienceAiEducators";
 import { ENGLISH_COURSE, ENGLISH_PROGRAM } from "./seed/englishAiPedagogy";
 import { ORIENTATION_COURSE, ORIENTATION_PROGRAM } from "./seed/orientation";
+import { JUNIOR_COURSE, JUNIOR_PROGRAM, SENIOR_COURSE, SENIOR_PROGRAM } from "./seed/studentSchool";
+import { COLLEGE_COURSE, COLLEGE_PROGRAM } from "./seed/studentCollege";
 import { PERSONALISED_STORIES, type ContentEdit } from "./seed/personalisedStories";
 import { getJson, setJson, withLock } from "./store";
 
@@ -48,6 +50,7 @@ const PACKS: { id: string; programs: Program[]; courses: Course[] }[] = [
   { id: "science-educators-2026-11", programs: [SCIENCE_PROGRAM], courses: [SCIENCE_COURSE] },
   { id: "english-educators-2026-11", programs: [ENGLISH_PROGRAM], courses: [ENGLISH_COURSE] },
   { id: "orientation-2026-11", programs: [ORIENTATION_PROGRAM], courses: [ORIENTATION_COURSE] },
+  { id: "students-2026-12", programs: [JUNIOR_PROGRAM, SENIOR_PROGRAM, COLLEGE_PROGRAM], courses: [JUNIOR_COURSE, SENIOR_COURSE, COLLEGE_COURSE] },
 ];
 
 /**

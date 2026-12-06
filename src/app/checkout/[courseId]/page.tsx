@@ -1,3 +1,4 @@
+import { isProfileComplete } from "@/lib/accounts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -29,12 +30,14 @@ async function Checkout({ params, searchParams }: { params: P["params"]; searchP
   if (session.isAdmin || course.price === 0 || course.launch || session.assignedCourses.includes(course.id)) redirect(`/courses/${course.id}`);
 
   const user = await findUserById(session.id);
-  if (!user?.profile?.completedAt) redirect(`/onboarding?next=${encodeURIComponent(here)}`);
+  if (!user || !isProfileComplete(user)) redirect(`/onboarding?next=${encodeURIComponent(here)}`);
   const request = user.requests.find((r) => r.courseId === course.id);
   // Already confirmed: show the confirmation, unless the learner came back to change their call preference.
   if (request?.call && edit !== "1") redirect(`/my-learning/requests/${encodeURIComponent(course.id)}`);
 
+  // Teachers have the full profile; students a lighter one.
   const p = user.profile;
+  const st = user.student;
   const lessons = allLessons(course);
   const minutes = lessons.reduce((n, l) => n + l.minutes, 0);
 
@@ -44,10 +47,10 @@ async function Checkout({ params, searchParams }: { params: P["params"]; searchP
       learner={{
         name: `${user.firstName} ${user.lastName}`,
         email: user.email,
-        phone: p.phone,
-        location: `${p.city}, ${p.state}`,
-        qualification: p.qualification,
-        experienceYears: p.experienceYears,
+        phone: p?.phone ?? st?.phone ?? "",
+        location: p ? `${p.city}, ${p.state}` : (st?.college ?? st?.school ?? ""),
+        qualification: p?.qualification ?? (st?.programme || (st?.className ? `Class ${st.className}` : "Student")),
+        experienceYears: p?.experienceYears ?? 0,
         verification: user.verification.status,
       }}
       course={{

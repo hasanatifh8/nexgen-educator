@@ -13,11 +13,11 @@ const poppins = Poppins({
 });
 
 const DESCRIPTION =
-  "Online teacher training in India: self-paced courses on AI for teachers, assessment design, classroom management, early years and CBSE/ICSE subject teaching — each with a certification exam and a verifiable certificate.";
+  "AI courses and certification in India for teachers and students: teacher training on AI, assessment and classroom practice, plus courses for school students (Classes 6–12) and college students — each with an online exam and a verifiable certificate.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "NextGen Educator — Teacher Training, AI Courses & Certification in India", template: "%s | NextGen Educator" },
+  title: { default: "NextGen Educator — AI Courses & Certification for Teachers and Students in India", template: "%s | NextGen Educator" },
   description: DESCRIPTION,
   applicationName: ORG.name,
   alternates: { canonical: "/" },
@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     siteName: ORG.name,
     locale: "en_IN",
     url: "/",
-    title: "NextGen Educator — Future-proof your teaching career",
+    title: "NextGen Educator — Learn AI the right way, whether you teach or you study",
     description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "NextGen Educator — Future-proof your teaching career", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "NextGen Educator — Learn AI the right way, whether you teach or you study", description: DESCRIPTION },
   // Add these in Vercel → Settings → Environment Variables once you register the site with Google / Bing.
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),

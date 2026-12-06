@@ -12,9 +12,9 @@ const FINDER = "/find-my-course";
 const links = [
   { label: "Find my course", href: FINDER },
   { label: "Courses", href: "/courses" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Practice Tests", href: "/#practice-tests" },
-  { label: "For Institutions", href: "/#institutions" },
+  { label: "For Teachers", href: "/teachers" },
+  { label: "For Students", href: "/students" },
+  { label: "For Schools", href: "/teachers#institutions" },
 ];
 
 export type NavUser = { firstName: string; lastName: string; plan: "free" | "pro"; isAdmin?: boolean } | null;
@@ -177,7 +177,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
                   <Link href="/login" onClick={() => setOpen(false)} className="btn-secondary">Log In</Link>
                   <Link href="/register" onClick={() => setOpen(false)} className="btn-primary">Register free</Link>
                 </div>
-                <Link href="/#practice-tests" onClick={() => setOpen(false)} className="btn bg-navy-900 text-white hover:bg-navy-800">Try a free practice test</Link>
+                <Link href="/teachers#practice-tests" onClick={() => setOpen(false)} className="btn bg-navy-900 text-white hover:bg-navy-800">Try a free practice test</Link>
               </>
             )}
           </div>

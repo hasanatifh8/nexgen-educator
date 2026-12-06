@@ -13,7 +13,11 @@ export type AccessUser = {
   orientationPassed?: boolean;
   /** … or worked out from the exam attempts. */
   examAttempts?: { programId: string; passed?: boolean }[];
+  /** Students’ identity rests on their details (and a parent’s consent if under 18), not on ID documents. */
+  accountType?: "teacher" | "school" | "college";
 };
+
+const isStudentUser = (u: AccessUser) => !!u.accountType && u.accountType !== "teacher";
 
 export const orientationPassed = (user: AccessUser) => user.isAdmin === true || (user.orientationPassed ?? hasPassedOrientation(user.examAttempts));
 
@@ -52,6 +56,8 @@ export function examEligibility(user: AccessUser, programId: string, courses: Co
   if (unfinished.length) return { ok: false, reason: "incomplete", remaining: unfinished.map(({ id, title }) => ({ id, title })) };
   // The orientation quiz has no certificate, so it needs no ID check; every other exam needs the orientation first.
   if (programId === ORIENTATION_PROGRAM_ID) return { ok: true };
+  // The teacher orientation and ID check apply to teachers; students sit exams once their coursework is done.
+  if (isStudentUser(user)) return { ok: true };
   if (!orientationPassed(user)) return { ok: false, reason: "orientation", remaining: [{ id: ORIENTATION_COURSE_ID, title: ORIENTATION_TITLE }] };
   if (user.verification.status !== "verified") return { ok: false, reason: "unverified", remaining: [] };
   return { ok: true };

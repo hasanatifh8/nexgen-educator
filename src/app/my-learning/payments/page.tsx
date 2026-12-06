@@ -1,3 +1,4 @@
+import { isProfileComplete } from "@/lib/accounts";
 import Link from "next/link";
 import { Suspense } from "react";
 import { IconCheck, IconClock, IconInfo, IconWallet } from "@/components/Icons";
@@ -15,7 +16,7 @@ const TONE: Record<PaymentStatus, Tone> = { pending: "amber", paid: "green", wai
 async function Payments() {
   const { record, catalog } = await loadLearner("/my-learning/payments");
   // Online payment needs a completed profile (the same rule as checkout).
-  const canPayOnline = razorpayEnabled() && !!record.profile?.completedAt;
+  const canPayOnline = razorpayEnabled() && isProfileComplete(record);
   const payNow = (r: PaymentRow) => <PayNow courseId={r.course.id} promoCode={r.promo?.code} label={`Pay ${formatINR(r.amountDue)} now`} />;
   const rows = paymentRows(record, catalog);
   const pending = rows.filter((r) => r.status === "pending");

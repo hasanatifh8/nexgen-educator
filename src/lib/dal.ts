@@ -1,3 +1,4 @@
+import { accountTypeOf, isProfileComplete, type AccountType } from "./accounts";
 import { hasPassedOrientation } from "./orientation";
 import { redirect } from "next/navigation";
 import { cache } from "react";
@@ -18,6 +19,7 @@ export type CurrentUser = {
   verification: StoredUser["verification"];
   assignedCourses: string[];
   requests: StoredUser["requests"];
+  accountType: AccountType;
   /** The mandatory orientation quiz is passed; every other exam needs it. */
   orientationPassed: boolean;
   learningProfile?: StoredUser["learningProfile"];
@@ -50,7 +52,8 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     certificates: u.certificates,
     progress: u.progress,
     isAdmin: isAdminEmail(u.email),
-    profileComplete: !!u.profile?.completedAt,
+    profileComplete: isProfileComplete(u),
+    accountType: accountTypeOf(u),
     verification: u.verification,
     assignedCourses: u.assignedCourses,
     requests: u.requests,

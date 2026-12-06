@@ -79,7 +79,7 @@ export default function CoursesPage() {
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-5 px-4 text-center sm:px-6">
             <h2 className="section-title">Not sure where to start?</h2>
             <p className="text-lg text-slate-600">Take the free 5-minute diagnostic and we’ll show you where you stand.</p>
-            <Link href="/#practice-tests" className="btn-primary px-6 py-3">
+            <Link href="/teachers#practice-tests" className="btn-primary px-6 py-3">
               Take Diagnostic Quiz <IconArrowRight className="h-4 w-4" />
             </Link>
           </div>

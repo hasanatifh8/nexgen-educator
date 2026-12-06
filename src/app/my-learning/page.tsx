@@ -41,24 +41,35 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/my-learnin
     .filter((c) => !!c && !user.assignedCourses.includes(c.id)) as typeof courses;
   const requestedIds = new Set(user.requests.map((r) => r.courseId));
 
-  const journey = [
-    { label: "Account created", done: true },
-    { label: "Orientation passed", done: user.orientationPassed, href: `/courses/${ORIENTATION_COURSE_ID}` },
-    { label: "Profile submitted", done: user.profileComplete, href: "/onboarding" },
-    { label: "Identity verified", done: v === "verified" },
-    { label: "Courses approved", done: mine.length > 0, href: "/courses" },
-    { label: "Course completed", done: completed.length > 0 },
-    { label: "Certified", done: user.certificates.length > 0 },
-    { label: "Resume upgraded", done: resume.label === "Ready", href: "/my-learning/resume" },
-  ];
+  const student = user.accountType !== "teacher";
+  const journey = student
+    ? [
+        { label: "Account created", done: true },
+        { label: user.accountType === "school" ? "Parent approved" : "Profile ready", done: user.profileComplete, href: "/onboarding" },
+        { label: "Courses approved", done: mine.length > 0, href: "/students" },
+        { label: "Course completed", done: completed.length > 0 },
+        { label: "Certified", done: user.certificates.length > 0 },
+      ]
+    : [
+        { label: "Account created", done: true },
+        { label: "Orientation passed", done: user.orientationPassed, href: `/courses/${ORIENTATION_COURSE_ID}` },
+        { label: "Profile submitted", done: user.profileComplete, href: "/onboarding" },
+        { label: "Identity verified", done: v === "verified" },
+        { label: "Courses approved", done: mine.length > 0, href: "/courses" },
+        { label: "Course completed", done: completed.length > 0 },
+        { label: "Certified", done: user.certificates.length > 0 },
+        { label: "Resume upgraded", done: resume.label === "Ready", href: "/my-learning/resume" },
+      ];
   const nextStep = journey.findIndex((s) => !s.done);
   const journeyPct = Math.round((journey.filter((s) => s.done).length / journey.length) * 100);
 
   // The single most useful thing to do next.
-  const action = !user.orientationPassed && !user.isAdmin
+  const action = !user.orientationPassed && !user.isAdmin && user.accountType === "teacher"
     ? { title: "Start here: complete your orientation", text: "A short, friendly course on AI basics and how NextGen works, with a 10-question quiz. It’s mandatory, and it unlocks every certification exam.", href: `/courses/${ORIENTATION_COURSE_ID}`, cta: user.progress[ORIENTATION_COURSE_ID]?.length ? "Continue orientation" : "Start orientation" }
     : !user.profileComplete
-    ? { title: "Complete your profile", text: "Upload your Aadhaar or PAN and your CV so our team can verify you and approve courses.", href: "/onboarding", cta: "Complete profile" }
+    ? student
+      ? { title: "Waiting for your parent’s approval", text: "We emailed your parent or guardian a link to approve your account. Once they approve, you can start learning.", href: "/onboarding", cta: "Check status" }
+      : { title: "Complete your profile", text: "Upload your Aadhaar or PAN and your CV so our team can verify you and approve courses.", href: "/onboarding", cta: "Complete profile" }
     : v === "rejected"
       ? { title: "Update your documents", text: user.verification.note || "Our team could not verify your documents.", href: "/onboarding", cta: "Update profile" }
       : readyExams.length
@@ -123,7 +134,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/my-learnin
       </div>
 
       <Panel title="Your journey" action={<span className="text-sm font-semibold text-slate-500">{journeyPct}% complete</span>}>
-        <ol className="grid gap-3 sm:grid-cols-4 xl:grid-cols-8">
+        <ol className={`grid gap-3 sm:grid-cols-4 ${journey.length > 5 ? "xl:grid-cols-8" : "xl:grid-cols-5"}`}>
           {journey.map((s, i) => {
             const isNext = i === nextStep;
             const inner = (

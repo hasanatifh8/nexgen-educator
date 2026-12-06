@@ -8,6 +8,8 @@ import { requireUser } from "@/lib/dal";
 import { safeNextPath } from "@/lib/sessionToken";
 import { findUserById } from "@/lib/users";
 import ProfileForm from "./ProfileForm";
+import StudentStatus from "./StudentStatus";
+import { isProfileComplete, isStudent } from "@/lib/accounts";
 
 export const metadata: Metadata = { title: "Complete your profile", robots: { index: false, follow: false } };
 
@@ -22,6 +24,13 @@ async function Onboarding({ searchParams }: { searchParams: PageProps<"/onboardi
   const session = await requireUser(dest ? `/onboarding?next=${encodeURIComponent(dest)}` : "/onboarding");
   if (session.isAdmin) redirect("/admin");
   const user = (await findUserById(session.id))!;
+  // Students have no ID/CV profile: show whether they are ready or waiting for a parent’s consent.
+  if (isStudent(user)) {
+    if (isProfileComplete(user) && dest) redirect(dest);
+    const g = user.guardian;
+    const masked = g?.email.replace(/^(.{2})[^@]*(@.*)$/, "$1••••$2");
+    return <StudentStatus firstName={user.firstName} status={isProfileComplete(user) ? "ready" : g?.status === "declined" ? "declined" : "pending"} parentEmail={masked} />;
+  }
   const p = user.profile;
   const v = user.verification;
 

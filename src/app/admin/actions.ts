@@ -25,6 +25,8 @@ import { getCatalog } from "@/lib/catalogStore";
 import { certificateIssuedEmail, courseApprovedEmail, courseOpenEmail, passwordResetEmail, notesSharedEmail, paymentReceivedEmail, resumeReadyEmail } from "@/lib/emails";
 import { emailBrand, sendMail } from "@/lib/mailer";
 import { ENQUIRY_STATUSES, updateEnquiry, type EnquiryStatus } from "@/lib/enquiries";
+import { sendGuardianConsent } from "@/lib/guardianConsent";
+import { setGuardianStatus } from "@/lib/users";
 
 export type FormState = { error?: string; fieldErrors?: Record<string, string> };
 
@@ -648,4 +650,23 @@ export async function adminPasswordResetAction(_prev: ResetLinkState, fd: FormDa
   const link = `${brand.base}/reset-password?token=${result.token}`;
   await sendMail({ to: user.email, ...passwordResetEmail(user.firstName, brand, link) });
   return { link, emailed: true };
+}
+
+// --- Students: parental consent ------------------------------------------------
+
+/** Admin records a parent’s consent received another way (signed form, call), or a refusal. */
+export async function recordGuardianConsentAction(fd: FormData) {
+  const admin = await assertAdmin();
+  const userId = str(fd, "userId");
+  const status = str(fd, "status") === "declined" ? "declined" : "granted";
+  await setGuardianStatus(userId, status, admin.email);
+  redirect(`/admin/users/${userId}?saved=consent`);
+}
+
+/** Emails the parent a fresh consent link. */
+export async function resendGuardianConsentAction(fd: FormData) {
+  await assertAdmin();
+  const userId = str(fd, "userId");
+  const sent = await sendGuardianConsent(userId);
+  redirect(`/admin/users/${userId}${sent ? "?saved=consent-email" : `?error=${encodeURIComponent("Email is not configured, so the consent link could not be sent.")}`}`);
 }

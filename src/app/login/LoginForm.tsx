@@ -28,7 +28,11 @@ export default function LoginForm() {
         <div role="status" className="mb-5 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800 ring-1 ring-emerald-200">
           <p className="font-semibold">Your account has been created successfully.</p>
           <p className="mt-1">
-            Please log in to complete your educator profile. Once our team verifies it, we will assign your courses. We have also sent a confirmation to your email.
+            {params.get("consent") === "1"
+              ? "We’ve emailed your parent or guardian a link to approve your account. Log in to check its status — you can start learning as soon as they approve."
+              : params.get("as") === "student"
+                ? "Log in to start learning. We have also sent a confirmation to your email."
+                : "Please log in to complete your educator profile. Once our team verifies it, we will assign your courses. We have also sent a confirmation to your email."}
           </p>
         </div>
       )}

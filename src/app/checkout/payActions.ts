@@ -1,5 +1,7 @@
 "use server";
 
+import { isProfileComplete } from "@/lib/accounts";
+
 import { getCourse } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
 import { normalizePromoCode, type AppliedPromo } from "@/lib/enrollment";
@@ -31,7 +33,7 @@ export async function startOnlinePaymentAction(courseId: string, promoCode: stri
   if (!hit(`pay:${session.id}`, 10, 10 * 60_000).ok) return { ok: false, error: "Too many attempts. Please wait a few minutes and try again." };
 
   const [user, course] = await Promise.all([findUserById(session.id), getCourse(String(courseId))]);
-  if (!user?.profile?.completedAt) return { ok: false, error: "Please complete your profile before paying." };
+  if (!user || !isProfileComplete(user)) return { ok: false, error: "Please complete your profile before paying." };
   if (!course || course.disabled || course.launch || course.price <= 0) return { ok: false, error: "This course is not available for online payment." };
   if (user.payments?.[course.id]?.status === "paid" || user.payments?.[course.id]?.status === "waived") {
     return { ok: false, error: "You have already paid for this course." };
@@ -62,7 +64,7 @@ export async function startOnlinePaymentAction(courseId: string, promoCode: stri
       amount: order.amount,
       business: settings.organizationName || "NextGen Educator",
       description: course.title.replace(/^[^A-Za-z0-9]+/, "").slice(0, 120),
-      prefill: { name: `${user.firstName} ${user.lastName}`, email: user.email, contact: user.profile.phone ? `+91${user.profile.phone}` : "" },
+      prefill: { name: `${user.firstName} ${user.lastName}`, email: user.email, contact: (user.profile?.phone ?? user.student?.phone) ? `+91${user.profile?.phone ?? user.student?.phone}` : "" },
       testMode: razorpayTestMode(),
     };
   } catch (e) {

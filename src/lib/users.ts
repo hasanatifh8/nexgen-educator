@@ -1,3 +1,4 @@
+import type { AccountType, Guardian, StudentProfile } from "./accounts";
 import type { LearningProfile } from "./personalise";
 import { createHash, randomBytes, randomUUID, scrypt as scryptCb, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
@@ -43,6 +44,10 @@ export type StoredUser = {
   requests: CourseRequest[];
   /** Courses picked in the course finder before registering — shown on My Learning and to admins. */
   interestedCourses?: string[];
+  /** Teacher (default) or student. Students have a light profile and, under 18, a parent’s consent. */
+  accountType?: AccountType;
+  student?: StudentProfile;
+  guardian?: Guardian;
   /** Answers that personalise every course (name in stories, class, pace). */
   learningProfile?: LearningProfile;
   /** Courses already “prepared” for this learner (the personalisation screen is shown once per course). */
@@ -415,6 +420,48 @@ export async function savePersonalisation(userId: string, courseId: string, prof
   return updateUser(userId, (u) => {
     if (profile) u.learningProfile = { ...profile, updatedAt: new Date().toISOString() };
     u.personalisedCourses = [...new Set([...(u.personalisedCourses ?? []), courseId])];
+  });
+}
+
+const GUARDIAN_LINK_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** New one-time consent link for a student’s parent (replaces any earlier one). Returns the raw token. */
+export async function createGuardianToken(userId: string) {
+  const token = randomBytes(32).toString("base64url");
+  const user = await updateUser(userId, (u) => {
+    if (!u.guardian) return;
+    u.guardian.tokenHash = sha256(token);
+    u.guardian.tokenExpires = Date.now() + GUARDIAN_LINK_TTL_MS;
+    u.guardian.requestedAt = new Date().toISOString();
+    if (u.guardian.status === "declined") u.guardian.status = "pending";
+  });
+  return user?.guardian ? { token, user } : null;
+}
+
+export async function findUserByGuardianToken(token: string) {
+  const hash = sha256(String(token));
+  const user = (await readUsers()).find((u) => u.guardian?.tokenHash === hash);
+  if (!user?.guardian?.tokenExpires || user.guardian.tokenExpires < Date.now()) return null;
+  return user;
+}
+
+/** Records the parent’s decision; the link can only be used once. */
+export async function decideGuardianConsent(token: string, granted: boolean, signedName: string) {
+  const hash = sha256(String(token));
+  return withUsersLock(async (users) => {
+    const u = users.find((x) => x.guardian?.tokenHash === hash);
+    if (!u?.guardian?.tokenExpires || u.guardian.tokenExpires < Date.now()) return null;
+    u.guardian = { ...u.guardian, status: granted ? "granted" : "declined", signedName, decidedAt: new Date().toISOString(), tokenHash: undefined, tokenExpires: undefined };
+    await writeUsers(users);
+    return u;
+  });
+}
+
+/** An admin records consent received another way (e.g. a signed form at school). */
+export async function setGuardianStatus(userId: string, status: "granted" | "declined", by: string) {
+  return updateUser(userId, (u) => {
+    if (!u.guardian) return;
+    u.guardian = { ...u.guardian, status, signedName: `Recorded by admin (${by})`, decidedAt: new Date().toISOString(), tokenHash: undefined, tokenExpires: undefined };
   });
 }
 

@@ -1,5 +1,11 @@
 import { connection } from "next/server";
-import { toCourseOutline, toPublicProgram } from "@/lib/catalog";
+import { audienceOf, toCourseOutline, toPublicProgram, type Catalog } from "@/lib/catalog";
+
+/** The teacher home page only shows teacher courses (students have their own page). */
+const forTeachers = ({ programs, courses }: Catalog): Catalog => ({
+  programs: programs.filter((p) => audienceOf(p.category) === "teachers"),
+  courses: courses.filter((c) => audienceOf(c.category) === "teachers"),
+});
 import { getPublicCatalog } from "@/lib/catalogStore";
 import CourseExplorer from "./CourseExplorer";
 import CredentialShowcase from "./CredentialShowcase";
@@ -10,14 +16,15 @@ import { getSettings } from "@/lib/settings";
 /** Live catalog sections for the home page — reflect admin changes without a rebuild. */
 export async function HomeExplorer() {
   await connection();
-  const { courses, programs } = await getPublicCatalog();
+  const { courses, programs } = forTeachers(await getPublicCatalog());
   return <CourseExplorer courses={courses.map(toCourseOutline)} programs={programs.map(toPublicProgram)} />;
 }
 
 /** Program cards with curriculum path, competencies and a live certificate preview. */
 export async function HomeCredentials() {
   await connection();
-  const [{ courses, programs }, settings] = await Promise.all([getPublicCatalog(), getSettings()]);
+  const [catalog, settings] = await Promise.all([getPublicCatalog(), getSettings()]);
+  const { courses, programs } = forTeachers(catalog);
   return <CredentialShowcase courses={courses.map(toCourseOutline)} programs={programs.map(toPublicProgram)} settings={settings} />;
 }
 

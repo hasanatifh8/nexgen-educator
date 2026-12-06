@@ -69,7 +69,7 @@ async function LessonView({ params }: { params: P["params"] }) {
   if (!course || !program) notFound();
   if (!canAccessCourse(user, course.id)) redirect(`/courses/${course.id}`);
   // Each course is personalised once, before its first lesson.
-  if (!user.isAdmin && (!user.learningProfile || !user.personalisedCourses.includes(course.id))) {
+  if (!user.isAdmin && user.accountType === "teacher" && (!user.learningProfile || !user.personalisedCourses.includes(course.id))) {
     redirect(`/courses/${course.id}/personalise?next=${encodeURIComponent(here)}`);
   }
   const profile = user.learningProfile;

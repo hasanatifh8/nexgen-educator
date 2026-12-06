@@ -231,3 +231,48 @@ export function proposalEmailHtml(message: string): string {
     .join("");
   return `<!doctype html><html><body style="margin:0;padding:24px 16px;background:#ffffff"><div style="max-width:620px;font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1e293b">${paragraphs}</div></body></html>`;
 }
+
+// ── Students ────────────────────────────────────────────────────────────────
+
+export function studentWelcomeEmail(firstName: string, brand: Brand, waitingForParent: boolean): Email {
+  const { base } = brand;
+  return render(`Welcome to ${BRAND}, ${firstName}!`, brand, {
+    greeting: `Hi ${firstName},`,
+    paragraphs: waitingForParent
+      ? [
+          `Thanks for joining ${BRAND}! Your account has been created.`,
+          "Because you are under 18, we have emailed your parent or guardian a link to approve your account. As soon as they approve it, you can start learning.",
+        ]
+      : [`Thanks for joining ${BRAND}! Your account is ready — log in to explore courses made for students.`],
+    button: { label: waitingForParent ? "Check my account status" : "Start learning", url: `${base}/login` },
+    footnote: `If you did not create an account with ${BRAND}, please ignore this email.`,
+  });
+}
+
+export function guardianConsentEmail(
+  brand: Brand,
+  c: { parentName: string; childName: string; details: string; link: string; expiresDays: number },
+): Email {
+  return render(`Please approve ${c.childName}’s ${BRAND} account`, brand, {
+    greeting: `Dear ${c.parentName},`,
+    paragraphs: [
+      `${c.childName} (${c.details}) has signed up for ${BRAND}, an online platform with short courses on using AI safely and honestly for learning.`,
+      "Because your child is under 18, we need your consent before their account becomes active. Here is exactly what we keep, and why:",
+      "• Your child’s name, email, date of birth and school or college details — to run their account.",
+      "• Their lesson progress and exam results — to show progress and issue certificates.",
+      "• Your name, email and phone number — to contact you about their account.",
+      "• We never ask children for ID documents, never show them advertising and never sell their data.",
+    ],
+    button: { label: "Review and give consent", url: c.link },
+    footnote: `This link works for ${c.expiresDays} days and can be used once. If you did not expect this email, you can ignore it — the account stays inactive without your consent. You can withdraw consent or ask us to delete the account at any time by replying to this email.`,
+  });
+}
+
+export function studentApprovedEmail(firstName: string, brand: Brand): Email {
+  const { base } = brand;
+  return render(`Your ${BRAND} account is approved!`, brand, {
+    greeting: `Hi ${firstName},`,
+    paragraphs: ["Great news — your parent or guardian has approved your account. You can now start learning."],
+    button: { label: "Start learning", url: `${base}/my-learning` },
+  });
+}

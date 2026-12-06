@@ -9,7 +9,7 @@ import { ORIENTATION_COURSE_ID, ORIENTATION_PROGRAM_ID } from "@/lib/orientation
 export default function OrientationCard({ user, catalog }: { user: CurrentUser; catalog: Catalog }) {
   const course = catalog.courses.find((c) => c.id === ORIENTATION_COURSE_ID);
   const program = catalog.programs.find((p) => p.id === ORIENTATION_PROGRAM_ID);
-  if (!course || !program || user.isAdmin) return null;
+  if (!course || !program || user.isAdmin || user.accountType !== "teacher") return null;
   const prog = courseProgress(course, user.progress[course.id]);
   const lessonsDone = prog.total > 0 && prog.count === prog.total;
 

@@ -6,7 +6,7 @@ import CourseFinder from "@/components/CourseFinder";
 import Footer from "@/components/Footer";
 import { IconBadge, IconBook, IconPhone, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
-import { toCourseOutline } from "@/lib/catalog";
+import { audienceOf, toCourseOutline } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { FINDER_PATH, parseFinderAnswers } from "@/lib/courseFinder";
 import { getCurrentUser } from "@/lib/dal";
@@ -21,7 +21,8 @@ export const metadata: Metadata = {
 async function Finder({ searchParams }: { searchParams: PageProps<"/find-my-course">["searchParams"] }) {
   await connection(); // catalog changes from the admin portal must show immediately
   const [sp, { courses }, user] = await Promise.all([searchParams, getPublicCatalog(), getCurrentUser()]);
-  return <CourseFinder courses={courses.map(toCourseOutline)} initial={parseFinderAnswers(sp)} signedIn={!!user} />;
+  // The finder’s questions are for teachers; students have their own page.
+  return <CourseFinder courses={courses.filter((c) => audienceOf(c.category) === "teachers").map(toCourseOutline)} initial={parseFinderAnswers(sp)} signedIn={!!user} />;
 }
 
 const after = [

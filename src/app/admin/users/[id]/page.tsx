@@ -9,10 +9,11 @@ import { isCourseComplete } from "@/lib/access";
 import { getCatalog } from "@/lib/catalogStore";
 import { isAdminEmail, requireAdmin } from "@/lib/dal";
 import { findUserById } from "@/lib/users";
+import { ageOn } from "@/lib/accounts";
 import { WORK_STATUSES } from "@/app/register/validation";
 import { listNotes } from "@/lib/notes";
 import PickList from "../../notes/PickList";
-import { assignUserNotesAction, awardCertificateAction, reviewProfileAction, revokeCertificateAction, savePaymentAction, saveResumeAction } from "../../actions";
+import { recordGuardianConsentAction, resendGuardianConsentAction, assignUserNotesAction, awardCertificateAction, reviewProfileAction, revokeCertificateAction, savePaymentAction, saveResumeAction } from "../../actions";
 import ConfirmDelete from "../../ConfirmDelete";
 import { AccessDenied, Flash, adminSkeleton, one } from "../../ui";
 import { ProfileBadge } from "../badges";
@@ -181,6 +182,32 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_1.1fr]">
         <div className="space-y-6">
+          {user.student && (
+            <section className="card p-6">
+              <h2 className="font-display text-lg font-semibold text-navy-900">{user.accountType === "school" ? "School student" : "College student"}</h2>
+              <dl className="mt-3 divide-y divide-slate-100">
+                <Row label="Date of birth">{fmtDate(user.student.dob)}{ageOn(user.student.dob) !== null ? ` (age ${ageOn(user.student.dob)})` : ""}</Row>
+                {user.student.className && <Row label="Class">Class {user.student.className} · {user.student.board}</Row>}
+                {user.student.school && <Row label="School">{user.student.school}</Row>}
+                {user.student.college && <Row label="College">{user.student.college}</Row>}
+                {user.student.programme && <Row label="Course">{user.student.programme} · {user.student.year}</Row>}
+                {user.student.phone && <Row label="Mobile">+91 {user.student.phone}</Row>}
+              </dl>
+              {user.guardian && (
+                <div className="mt-5 rounded-xl bg-violet-50/60 p-4 ring-1 ring-violet-100">
+                  <p className="text-sm font-semibold text-navy-900">Parent or guardian · {user.guardian.status === "granted" ? "consent given" : user.guardian.status === "declined" ? "declined" : "awaiting consent"}</p>
+                  <p className="mt-1 text-sm text-slate-600">{user.guardian.name} ({user.guardian.relation}) · {user.guardian.email} · +91 {user.guardian.phone}</p>
+                  {user.guardian.decidedAt && <p className="mt-1 text-xs text-slate-500">{user.guardian.status === "granted" ? "Consented" : "Decided"} {fmtDate(user.guardian.decidedAt)}{user.guardian.signedName ? ` · signed “${user.guardian.signedName}”` : ""}</p>}
+                  {user.guardian.status !== "granted" && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <form action={resendGuardianConsentAction}><input type="hidden" name="userId" value={user.id} /><button className="btn-secondary px-3 py-1.5 text-xs">Email the consent link again</button></form>
+                      <form action={recordGuardianConsentAction}><input type="hidden" name="userId" value={user.id} /><input type="hidden" name="status" value="granted" /><button className="btn px-3 py-1.5 text-xs bg-emerald-600 text-white hover:bg-emerald-700">Record consent received (signed form)</button></form>
+                    </div>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
           <section className="card p-6">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-lg font-semibold text-navy-900">Profile</h2>
@@ -197,6 +224,8 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
                 {user.institution && <Row label={user.workStatus ? WORK_STATUSES[user.workStatus].institution : "School"}>{user.institution}</Row>}
                 <Row label="Submitted">{fmtDate(p.completedAt)}{p.enteredBy ? ` · entered by admin (${p.enteredBy})` : ""}</Row>
               </dl>
+            ) : user.student ? (
+              <p className="mt-3 rounded-lg bg-slate-50 px-4 py-4 text-sm text-slate-500">Students don’t have an ID/CV profile — their details are in the student section above.</p>
             ) : (
               <div className="mt-3 rounded-lg bg-slate-50 px-4 py-6 text-center">
                 <p className="text-sm text-slate-500">This learner hasn’t completed their profile yet.</p>
