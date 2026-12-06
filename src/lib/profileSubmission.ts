@@ -2,7 +2,7 @@ import { QUALIFICATIONS, STATES, type ProfileState } from "@/app/onboarding/cons
 import { deleteUpload, saveUpload } from "./uploads";
 import { MAX_PHOTO_BYTES, MAX_PHOTO_LABEL } from "./uploadLimits";
 import { saveProfile, type StoredUser } from "./users";
-import { placeError } from "./validation";
+import { MOBILE_ERROR, normalizeMobile, placeError } from "./validation";
 
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 const fileOf = (fd: FormData, k: string) => {
@@ -17,7 +17,7 @@ const fileOf = (fd: FormData, k: string) => {
  */
 export async function submitProfile(user: StoredUser, fd: FormData, enteredBy?: string): Promise<ProfileState | null> {
   const existing = user.profile;
-  const phone = str(fd, "phone").replace(/[\s-]/g, "");
+  const phone = normalizeMobile(str(fd, "phone")) ?? "";
   const city = str(fd, "city");
   const state = str(fd, "state");
   const qualification = str(fd, "qualification");
@@ -26,7 +26,7 @@ export async function submitProfile(user: StoredUser, fd: FormData, enteredBy?: 
   const consent = fd.get("consent") === "on";
 
   const e: Record<string, string> = {};
-  if (!/^(\+91)?[6-9]\d{9}$/.test(phone)) e.phone = "Enter a valid 10-digit Indian mobile number.";
+  if (!phone) e.phone = MOBILE_ERROR;
   const cityErr = placeError(city, "city");
   if (cityErr) e.city = cityErr;
   if (!STATES.includes(state as (typeof STATES)[number])) e.state = "Select the state.";
@@ -77,7 +77,7 @@ export async function submitProfile(user: StoredUser, fd: FormData, enteredBy?: 
 
   const now = new Date().toISOString();
   await saveProfile(user.id, {
-    phone: phone.replace(/^\+91/, ""),
+    phone,
     city,
     state,
     qualification,

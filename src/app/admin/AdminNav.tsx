@@ -8,6 +8,7 @@ const items = [
   { href: "/admin", label: "Dashboard", icon: IconSignal },
   { href: "/admin/enquiries", label: "Enquiries", icon: IconPhone },
   { href: "/admin/proposals", label: "School proposals", icon: IconBuilding },
+  { href: "/admin/careers", label: "Job applications", icon: IconFile },
   { href: "/admin/users", label: "Learners", icon: IconUsers },
   { href: "/admin/progress", label: "Learner progress", icon: IconGrid },
   { href: "/admin/programs", label: "Programs & Exams", icon: IconBadge },

@@ -4,7 +4,7 @@ import { startTransition, useActionState, useRef, useState, type FormEvent } fro
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import { CALL_TIMES } from "@/lib/enquiryOptions";
 import { IconCheck, IconPhone, IconX } from "./Icons";
-import { LIMITS, isEmail, nameError } from "@/lib/validation";
+import { LIMITS, MOBILE_ERROR, emailError, nameError, normalizeMobile } from "@/lib/validation";
 
 type EnquiryCourse = { id: string; title: string };
 /** One course, or several (the course finder's recommendations), all in one enquiry. */
@@ -36,8 +36,9 @@ function EnquiryForm({ courses, source, onClose }: Omit<Props, "className" | "la
     const e: Record<string, string> = {};
     const nameErr = nameError(v.name, "name", { min: 2, max: LIMITS.fullName });
     if (nameErr) e.name = nameErr;
-    if (!/^(\+91)?[6-9]\d{9}$/.test(v.phone.replace(/[\s-]/g, ""))) e.phone = "Enter a valid 10-digit Indian mobile number.";
-    if (v.email && !isEmail(v.email.trim())) e.email = "Enter a valid email or leave it blank.";
+    if (!normalizeMobile(v.phone)) e.phone = MOBILE_ERROR;
+    const emailErr = emailError(v.email, { optional: true });
+    if (emailErr) e.email = emailErr;
     if (!v.consent) e.consent = "Please allow us to call you.";
     setErrors(e);
     if (Object.keys(e).length) return;
@@ -81,7 +82,7 @@ function EnquiryForm({ courses, source, onClose }: Omit<Props, "className" | "la
           <label htmlFor="enq-phone" className="block text-sm font-semibold text-navy-900">Mobile number</label>
           <div className="relative">
             <span className="absolute top-1/2 left-3.5 mt-0.75 -translate-y-1/2 text-sm text-slate-500">+91</span>
-            <input id="enq-phone" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="98765 43210" value={v.phone}
+            <input id="enq-phone" type="tel" inputMode="tel" autoComplete="tel-national" maxLength={20} placeholder="98765 43210" value={v.phone}
               onChange={(e) => set("phone", e.target.value)} className={`${inputCls(!!errors.phone)} pl-12`} />
           </div>
           {errors.phone && <p className="mt-1 text-xs font-medium text-red-600">{errors.phone}</p>}
@@ -95,7 +96,7 @@ function EnquiryForm({ courses, source, onClose }: Omit<Props, "className" | "la
       </div>
       <div>
         <label htmlFor="enq-email" className="block text-sm font-semibold text-navy-900">Email <span className="font-normal text-slate-400">(optional)</span></label>
-        <input id="enq-email" type="email" autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} className={inputCls(!!errors.email)} />
+        <input id="enq-email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} value={v.email} onChange={(e) => set("email", e.target.value)} className={inputCls(!!errors.email)} />
         {errors.email && <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>}
       </div>
       <div>

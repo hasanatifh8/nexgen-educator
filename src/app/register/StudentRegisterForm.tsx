@@ -33,6 +33,8 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
   const [state, action, pending] = useActionState<StudentState, FormData>(registerStudent, { status: "idle" });
   const [errors, setErrors] = useState<StudentErrors>({});
   const [seen, setSeen] = useState(state);
+  const [round, setRound] = useState(0);
+  const [confirm, setConfirm] = useState("");
   const v = state.values ?? {};
   const next = useSearchParams().get("next") ?? "";
   const [dob, setDob] = useState(v.dob ?? "");
@@ -44,6 +46,9 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
   if (state !== seen) {
     setSeen(state);
     setErrors(state.errors ?? {});
+    // React resets a form after its action returns, which wipes dropdowns back to “Select…”. Remounting the
+    // form (new key) rebuilds every field from the values the server echoed back instead.
+    setRound((r) => r + 1);
   }
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -62,7 +67,7 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
   const aria = (n: keyof StudentErrors) => ({ "aria-invalid": !!errors[n], "aria-describedby": errors[n] ? `${n}-error` : undefined });
 
   return (
-    <form action={action} onSubmit={onSubmit} onInput={clear} noValidate className="space-y-5">
+    <form key={round} action={action} onSubmit={onSubmit} onInput={clear} noValidate className="space-y-5">
       <input type="hidden" name="track" value={track} />
       <input type="hidden" name="next" value={next} />
       {state.status === "error" && state.message && (
@@ -80,7 +85,7 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="email" label="Your email" error={errors.email}>
-          <input id="email" name="email" type="email" autoComplete="email" maxLength={254} defaultValue={v.email} className={cls(!!errors.email)} {...aria("email")} />
+          <input id="email" name="email" type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="email" maxLength={254} defaultValue={v.email} className={cls(!!errors.email)} {...aria("email")} />
         </Field>
         <Field id="dob" label="Date of birth" error={errors.dob} hint={age !== null ? `You are ${age}.` : undefined}>
           <input id="dob" name="dob" type="date" max={today()} value={dob} onChange={(e) => setDob(e.target.value)} className={cls(!!errors.dob)} {...aria("dob")} />
@@ -106,7 +111,7 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
               </select>
             </Field>
             <Field id="phone" label={<>Your mobile {optional}</>} error={errors.phone}>
-              <input id="phone" name="phone" type="tel" inputMode="tel" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
+              <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" maxLength={20} placeholder="98765 43210" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
             </Field>
           </div>
         </>
@@ -126,7 +131,7 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
               </select>
             </Field>
             <Field id="phone" label="Mobile number" error={errors.phone}>
-              <input id="phone" name="phone" type="tel" inputMode="tel" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
+              <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" maxLength={20} placeholder="98765 43210" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
             </Field>
           </div>
         </>
@@ -146,7 +151,7 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
               </select>
             </Field>
             <Field id="phone" label="Mobile number" error={errors.phone}>
-              <input id="phone" name="phone" type="tel" inputMode="tel" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
+              <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel-national" maxLength={20} placeholder="98765 43210" defaultValue={v.phone} className={cls(!!errors.phone)} {...aria("phone")} />
             </Field>
           </div>
         </>
@@ -168,10 +173,10 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
               </select>
             </Field>
             <Field id="guardianEmail" label="Their email" error={errors.guardianEmail}>
-              <input id="guardianEmail" name="guardianEmail" type="email" maxLength={254} defaultValue={v.guardianEmail} className={cls(!!errors.guardianEmail)} {...aria("guardianEmail")} />
+              <input id="guardianEmail" name="guardianEmail" type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={254} defaultValue={v.guardianEmail} className={cls(!!errors.guardianEmail)} {...aria("guardianEmail")} />
             </Field>
             <Field id="guardianPhone" label="Their mobile" error={errors.guardianPhone}>
-              <input id="guardianPhone" name="guardianPhone" type="tel" inputMode="tel" defaultValue={v.guardianPhone} className={cls(!!errors.guardianPhone)} {...aria("guardianPhone")} />
+              <input id="guardianPhone" name="guardianPhone" type="tel" inputMode="tel" maxLength={20} placeholder="98765 43210" defaultValue={v.guardianPhone} className={cls(!!errors.guardianPhone)} {...aria("guardianPhone")} />
             </Field>
           </div>
         </fieldset>
@@ -186,11 +191,11 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
         ))}
       </ul>
       <Field id="confirmPassword" label="Confirm password" error={errors.confirmPassword}>
-        <PasswordInput id="confirmPassword" name="confirmPassword" maxLength={128} autoComplete="new-password" className={cls(!!errors.confirmPassword)} {...aria("confirmPassword")} />
+        <PasswordInput id="confirmPassword" name="confirmPassword" maxLength={128} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className={cls(!!errors.confirmPassword)} {...aria("confirmPassword")} />
       </Field>
 
       <label className="flex items-start gap-3 text-sm text-slate-600">
-        <input type="checkbox" name="terms" className="mt-0.5 h-4 w-4 accent-brand" {...aria("terms")} />
+        <input type="checkbox" name="terms" defaultChecked={v.terms} className="mt-0.5 h-4 w-4 accent-brand" {...aria("terms")} />
         <span>
           I agree to the <a href="#" className="font-semibold text-brand-ink hover:underline">Terms of Service</a> and <a href="#" className="font-semibold text-brand-ink hover:underline">Privacy Policy</a>
           {minor ? ", and I have my parent’s permission to sign up." : "."}

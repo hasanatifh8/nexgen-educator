@@ -1,4 +1,4 @@
-import { LIMITS, isEmail, nameError } from "@/lib/validation";
+import { LIMITS, emailError, nameError } from "@/lib/validation";
 
 export const ROLES = [
   "Classroom Teacher",
@@ -56,7 +56,8 @@ export function validateRegistration(f: RegisterFields): FieldErrors {
   if (first) e.firstName = first;
   const last = nameError(f.lastName, "last name");
   if (last) e.lastName = last;
-  if (!isEmail(f.email.trim())) e.email = "Enter a valid email address, like name@example.com.";
+  const emailErr = emailError(f.email);
+  if (emailErr) e.email = emailErr;
   if (!ROLES.includes(f.role as (typeof ROLES)[number])) e.role = "Select your role.";
   if (!isWorkStatus(f.workStatus)) e.workStatus = "Select what you are doing at the moment.";
   else if (!WORK_STATUSES[f.workStatus].optional && f.institution.length < 2) e.institution = "Enter the name of your school or institution.";

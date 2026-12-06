@@ -1,5 +1,5 @@
 import { COLLEGE_YEARS, DEV_EXPERIENCE, GUARDIAN_RELATIONS, SCHOOL_BOARDS, SCHOOL_CLASSES, ageOn, isMinor } from "@/lib/accounts";
-import { LIMITS, isEmail, nameError } from "@/lib/validation";
+import { LIMITS, MOBILE_ERROR, emailError, nameError, normalizeMobile } from "@/lib/validation";
 import { PASSWORD_RULES } from "./validation";
 
 export type StudentTrack = "school" | "college" | "developer";
@@ -34,8 +34,9 @@ export type StudentFields = {
 export type StudentErrors = Partial<Record<keyof StudentFields, string>>;
 export type StudentState = { status: "idle" | "error"; message?: string; errors?: StudentErrors; values?: Partial<Omit<StudentFields, "password" | "confirmPassword">> };
 
-const phoneOk = (p: string) => /^[6-9]\d{9}$/.test(p.replace(/[\s-]/g, "").replace(/^(\+91|0)/, ""));
-export const normalisePhone = (p: string) => p.replace(/[\s-]/g, "").replace(/^(\+91|0)/, "");
+const phoneOk = (p: string) => normalizeMobile(p) !== null;
+/** Only call on numbers that passed validation. */
+export const normalisePhone = (p: string) => normalizeMobile(p) ?? "";
 
 export function readStudentForm(fd: FormData): StudentFields {
   const s = (k: string) => String(fd.get(k) ?? "").trim();
@@ -73,7 +74,8 @@ export function validateStudent(f: StudentFields): StudentErrors {
   if (first) e.firstName = first;
   const last = nameError(f.lastName, "last name");
   if (last) e.lastName = last;
-  if (!isEmail(f.email)) e.email = "Enter a valid email address, like name@example.com.";
+  const emailErr = emailError(f.email);
+  if (emailErr) e.email = emailErr;
   const age = ageOn(f.dob);
   if (age === null) e.dob = "Enter your date of birth.";
   else if (age < 10 || age > 60) e.dob = "Check your date of birth.";
@@ -85,22 +87,24 @@ export function validateStudent(f: StudentFields): StudentErrors {
     if (f.organisation.length < 2 || f.organisation.length > 120) e.organisation = "Enter your company or college.";
     if (f.jobRole.length < 2 || f.jobRole.length > 80) e.jobRole = "Enter your role, e.g. Backend developer or B.Tech CSE student.";
     if (!(DEV_EXPERIENCE as readonly string[]).includes(f.experience)) e.experience = "Choose your experience.";
-    if (!phoneOk(f.phone)) e.phone = "Enter a valid 10-digit Indian mobile number.";
+    if (!phoneOk(f.phone)) e.phone = MOBILE_ERROR;
   } else {
     if (f.college.length < 2 || f.college.length > 120) e.college = "Enter your college or university.";
     if (f.programme.length < 2 || f.programme.length > 80) e.programme = "Enter your course, e.g. B.Tech Computer Science or B.Com.";
     if (!(COLLEGE_YEARS as readonly string[]).includes(f.year)) e.year = "Choose your year.";
-    if (!phoneOk(f.phone)) e.phone = "Enter a valid 10-digit Indian mobile number.";
+    if (!phoneOk(f.phone)) e.phone = MOBILE_ERROR;
   }
-  if (f.phone && !phoneOk(f.phone)) e.phone = "Enter a valid 10-digit Indian mobile number, or leave it blank.";
+  if (f.track === "school" && f.phone && !phoneOk(f.phone)) e.phone = "Enter a valid 10-digit Indian mobile number, or leave it blank.";
   // Under 18: a parent or guardian must consent.
   if (age !== null && isMinor(f.dob)) {
     const g = nameError(f.guardianName, "parent’s name", { min: 2, max: LIMITS.fullName });
     if (g) e.guardianName = g;
     if (!(GUARDIAN_RELATIONS as readonly string[]).includes(f.guardianRelation)) e.guardianRelation = "Choose who this is.";
-    if (!isEmail(f.guardianEmail)) e.guardianEmail = "Enter your parent’s email address.";
+    const gErr = emailError(f.guardianEmail);
+    if (gErr) e.guardianEmail = f.guardianEmail.trim() ? gErr : "Enter your parent’s email address.";
     else if (f.guardianEmail.toLowerCase() === f.email.toLowerCase()) e.guardianEmail = "Use your parent’s own email, not yours.";
     if (!phoneOk(f.guardianPhone)) e.guardianPhone = "Enter your parent’s 10-digit mobile number.";
+    else if (f.phone && normalizeMobile(f.phone) === normalizeMobile(f.guardianPhone)) e.guardianPhone = "Use your parent’s own number, not yours.";
   }
   const failed = PASSWORD_RULES.filter((r) => !r.test(f.password));
   if (failed.length) e.password = `Password needs: ${failed.map((r) => r.label.toLowerCase()).join(", ")}.`;

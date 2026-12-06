@@ -13,6 +13,7 @@ import { toggleLaunchInterest } from "@/lib/launchInterest";
 import { hit } from "@/lib/rateLimit";
 import { safeNextPath } from "@/lib/sessionToken";
 import { findUserById, requestCourse } from "@/lib/users";
+import { MOBILE_ERROR, normalizeMobile } from "@/lib/validation";
 
 type Learner = NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;
 
@@ -97,11 +98,11 @@ export async function confirmEnrollmentAction(_prev: CheckoutState, fd: FormData
   const { user, course } = await requestableCourse(courseId, `/checkout/${courseId}`);
   if (course.price === 0) return submitRequest(user, course);
 
-  const phone = String(fd.get("phone") ?? "").replace(/[\s-]/g, "").replace(/^(\+91|0)/, "");
+  const phone = normalizeMobile(String(fd.get("phone") ?? "").slice(0, 30)) ?? "";
   const slot = String(fd.get("slot") ?? "");
   const note = String(fd.get("note") ?? "").trim();
   const errors: CheckoutState["errors"] = {};
-  if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = "Enter a valid 10-digit Indian mobile number.";
+  if (!phone) errors.phone = MOBILE_ERROR;
   if (!(slot in CALL_SLOTS)) errors.slot = "Choose a time that suits you for the call.";
   if (note.length > 300) errors.note = "Keep your note under 300 characters.";
   if (fd.get("agree") !== "on") errors.agree = "Please confirm you understand how enrollment works.";

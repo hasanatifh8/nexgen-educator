@@ -18,13 +18,15 @@ type Layout = {
   list?: { label: string; url: string }[];
   button?: { label: string; url: string };
   footnote?: string;
+  /** Why this person got the email; defaults to having an account. */
+  reason?: string;
 };
 
 const NAVY = "#0f2a4a";
 const BLUE = "#0670ab";
 const ORANGE = "#f97316";
 
-function render(subject: string, brand: Brand, { greeting, paragraphs, list, button, footnote }: Layout): Email {
+function render(subject: string, brand: Brand, { greeting, paragraphs, list, button, footnote, reason }: Layout): Email {
   const org = brand.organizationName || BRAND;
   const site = brand.base.replace(/^https?:\/\//, "");
   const phoneHref = brand.supportPhone.replace(/[^\d+]/g, "");
@@ -75,7 +77,7 @@ ${footnote ? `<p style="margin:0 0 16px;color:#64748b;font-size:13px">${escapeHt
   </td>
 </tr></table>
 </td></tr></table>
-<p style="max-width:540px;color:#94a3b8;font-size:12px;line-height:1.5;margin:16px auto 0">You are receiving this email because you have an account with ${escapeHtml(org)}. This message was sent automatically${brand.supportEmail ? ` — for help, reply or write to ${escapeHtml(brand.supportEmail)}` : ""}.<br>© ${new Date().getFullYear()} ${escapeHtml(org)}. All rights reserved.</p>
+<p style="max-width:540px;color:#94a3b8;font-size:12px;line-height:1.5;margin:16px auto 0">${escapeHtml(reason ?? `You are receiving this email because you have an account with ${org}.`)} This message was sent automatically${brand.supportEmail ? ` — for help, reply or write to ${escapeHtml(brand.supportEmail)}` : ""}.<br>© ${new Date().getFullYear()} ${escapeHtml(org)}. All rights reserved.</p>
 </td></tr></table>
 </body></html>`;
 
@@ -274,5 +276,27 @@ export function studentApprovedEmail(firstName: string, brand: Brand): Email {
     greeting: `Hi ${firstName},`,
     paragraphs: ["Great news — your parent or guardian has approved your account. You can now start learning."],
     button: { label: "Start learning", url: `${base}/my-learning` },
+  });
+}
+
+export function applicationReceivedEmail(firstName: string, brand: Brand, job: { title: string; internship: boolean }): Email {
+  return render(`We’ve received your application — ${job.title}`, brand, {
+    greeting: `Dear ${firstName},`,
+    paragraphs: [
+      `Thank you for applying for the ${job.title} ${job.internship ? "internship" : "role"} at ${BRAND}. Your application and CV have reached our hiring team.`,
+      "We read every application. If your profile matches what we need, someone from our team will call or email you within 7 working days to arrange the next step.",
+      "Please note: we never ask candidates for money at any stage of hiring. If anyone does, it is not us — please report it to us.",
+    ],
+    button: { label: "See other open roles", url: `${brand.base}/careers` },
+    reason: `You are receiving this email because you applied for a role at ${brand.organizationName || BRAND}.`,
+  });
+}
+
+export function newApplicationEmail(brand: Brand, a: { id: string; name: string; jobTitle: string; email: string; phone: string; city: string }): Email {
+  return render(`New application: ${a.name} — ${a.jobTitle}`, brand, {
+    greeting: "Hello team,",
+    paragraphs: [`${a.name} (${a.city}) has applied for ${a.jobTitle}.`, `Email: ${a.email} · Mobile: +91 ${a.phone}`],
+    button: { label: "Review the application", url: `${brand.base}/admin/careers?open=${a.id}` },
+    reason: "You are receiving this because this address is the support inbox in Admin → Site & certificate.",
   });
 }

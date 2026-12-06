@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { connection } from "next/server";
+import { openJobs } from "@/lib/careers";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { SITE_URL } from "@/lib/organization";
 
@@ -18,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/free-ai-learning", 0.7, "monthly"),
     ...courses.map((c) => page(`/courses/${c.id}`, c.launch ? 0.6 : 0.8, "weekly")),
     page("/about", 0.6, "monthly"),
+    page("/careers", 0.7, "weekly"),
+    ...openJobs().map((j) => page(`/careers/${j.id}`, 0.6, "weekly")),
     page("/verify", 0.5, "yearly"),
     page("/register", 0.5, "yearly"),
     page("/login", 0.3, "yearly"),

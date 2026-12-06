@@ -241,11 +241,10 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
                     id="phone"
                     name="phone"
                     type="tel"
-                    inputMode="numeric"
+                    inputMode="tel"
                     autoComplete="tel-national"
                     required
-                    maxLength={10}
-                    pattern="[6-9][0-9]{9}"
+                    maxLength={20}
                     defaultValue={v.phone}
                     aria-invalid={!!errors.phone}
                     aria-describedby={errors.phone ? "phone-error" : undefined}

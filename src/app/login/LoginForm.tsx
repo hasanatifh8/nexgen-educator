@@ -50,7 +50,7 @@ export default function LoginForm() {
         )}
         <div>
           <label htmlFor="email" className="block text-sm font-semibold text-navy-900">Email</label>
-          <input id="email" name="email" type="email" autoComplete="email" required maxLength={254} defaultValue={state.email} placeholder="you@example.com" className={input} />
+          <input id="email" name="email" type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="email" required maxLength={254} defaultValue={state.email} placeholder="you@example.com" className={input} />
         </div>
         <div>
           <div className="flex items-center justify-between">

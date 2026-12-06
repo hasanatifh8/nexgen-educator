@@ -1,6 +1,7 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
+import { APPLICATION_STATUSES, updateApplication, type ApplicationStatus } from "@/lib/careers";
 import { redirect } from "next/navigation";
 import { CATEGORIES, LEVELS, isSubject, todayIST, type Category, type ExamQuestion, type Level, type Subject } from "@/lib/catalog";
 import { takeLaunchInterest } from "@/lib/launchInterest";
@@ -404,6 +405,17 @@ export async function updateEnquiryAction(fd: FormData) {
   if (!ENQUIRY_STATUSES.includes(status)) redirect("/admin/enquiries");
   await updateEnquiry(id, { status, adminNote: str(fd, "note").slice(0, 300) || undefined });
   redirect(back.startsWith("/admin/enquiries") ? back : "/admin/enquiries");
+}
+
+// --- Job applications -------------------------------------------------------------
+
+export async function updateApplicationAction(fd: FormData) {
+  await assertAdmin();
+  const status = str(fd, "status") as ApplicationStatus;
+  const back = str(fd, "back");
+  if (!APPLICATION_STATUSES.includes(status)) redirect("/admin/careers");
+  await updateApplication(str(fd, "id"), { status, adminNote: str(fd, "note").slice(0, 300) || undefined });
+  redirect(back.startsWith("/admin/careers") ? back : "/admin/careers");
 }
 
 // --- Site settings ---------------------------------------------------------------

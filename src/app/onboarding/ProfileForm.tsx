@@ -4,7 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Chan
 import { IconCheck, IconShield, IconX } from "@/components/Icons";
 import { MAX_UPLOAD_BYTES as MAX, MAX_UPLOAD_LABEL } from "@/lib/uploadLimits";
 import { saveProfileAction } from "./actions";
-import { placeError } from "@/lib/validation";
+import { MOBILE_ERROR, normalizeMobile, placeError } from "@/lib/validation";
 import { QUALIFICATIONS, STATES, type ProfileState } from "./constants";
 
 type Existing = {
@@ -258,8 +258,7 @@ export default function ProfileForm({ existing, next = "", mode = "learner", act
 
   const validate = (): Errors => {
     const e: Errors = {};
-    const phone = v.phone.replace(/[\s-]/g, "");
-    if (!/^(\+91)?[6-9]\d{9}$/.test(phone)) e.phone = "Enter a valid 10-digit Indian mobile number (starting 6–9).";
+    if (!normalizeMobile(v.phone)) e.phone = MOBILE_ERROR;
     const cityErr = placeError(v.city, "city");
     if (cityErr) e.city = cityErr;
     if (!v.state) e.state = "Select your state.";

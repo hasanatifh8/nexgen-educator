@@ -64,6 +64,7 @@ export default function RegisterForm({ picks = [] }: { picks?: PickedCourse[] })
   const [state, formAction, pending] = useActionState(register, initialState);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [seenState, setSeenState] = useState(state);
+  const [round, setRound] = useState(0);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [workStatus, setWorkStatus] = useState(state.values?.workStatus ?? "");
@@ -74,6 +75,9 @@ export default function RegisterForm({ picks = [] }: { picks?: PickedCourse[] })
   if (state !== seenState) {
     setSeenState(state);
     setErrors(state.errors ?? {});
+    // React resets a form after its action returns, which wipes dropdowns back to “Select…”. Remounting the
+    // form (new key) rebuilds every field from the values the server echoed back instead.
+    setRound((r) => r + 1);
   }
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -116,7 +120,7 @@ export default function RegisterForm({ picks = [] }: { picks?: PickedCourse[] })
   });
 
   return (
-    <form action={formAction} onSubmit={onSubmit} onInput={clearError} noValidate className="space-y-5">
+    <form key={round} action={formAction} onSubmit={onSubmit} onInput={clearError} noValidate className="space-y-5">
       <input type="hidden" name="next" value={next} />
       {picks.length > 0 && <PickedCourses picks={picks} chosen={chosen} toggle={toggle} />}
       {state.status === "error" && state.message && (
@@ -135,7 +139,7 @@ export default function RegisterForm({ picks = [] }: { picks?: PickedCourse[] })
       </div>
 
       <Field id="email" label="Email" error={errors.email}>
-        <input id="email" name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com" defaultValue={v.email} className={inputClass(!!errors.email)} {...aria("email")} />
+        <input id="email" name="email" type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="email" maxLength={254} placeholder="you@example.com" defaultValue={v.email} className={inputClass(!!errors.email)} {...aria("email")} />
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
