@@ -2,8 +2,9 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
-import { IconArrowRight, IconBadge, IconBook, IconCheck, IconShield, IconSparkles, IconTimer } from "@/components/Icons";
+import { IconArrowRight, IconBook, IconCheck, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
+import LearnTestCertify from "@/components/home/LearnTestCertify";
 import { audienceOf, priceShort, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 
@@ -39,12 +40,6 @@ const DOORS = [
     ],
   },
 ] as const;
-
-const STEPS = [
-  { icon: IconBook, title: "Learn", body: "Short, self-paced lessons with examples, activities and quick checks — on any phone." },
-  { icon: IconTimer, title: "Test", body: "A fair, timed online exam with shuffled questions when you finish a programme." },
-  { icon: IconBadge, title: "Get certified", body: "A certificate with a QR code and credential ID that anyone can verify." },
-];
 
 const GROUPS: { audience: Audience; title: string; href: string }[] = [
   { audience: "teachers", title: "Popular with teachers", href: "/teachers" },
@@ -141,27 +136,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-20 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="eyebrow">How it works</span>
-              <h2 className="section-title mt-4">Learn. Test. Get certified.</h2>
-              <p className="section-lede">The same simple path for teachers and students — with courses written for each.</p>
-            </div>
-            <ol className="mt-12 grid gap-6 md:grid-cols-3">
-              {STEPS.map(({ icon: Icon, title, body }, i) => (
-                <li key={title} className="card p-7">
-                  <span className="relative grid h-12 w-12 place-items-center rounded-xl bg-sky-50 text-brand-ink ring-1 ring-sky-100">
-                    <Icon className="h-6 w-6" />
-                    <span className="absolute -top-2 -right-2 grid h-6 w-6 place-items-center rounded-full bg-accent text-xs font-bold text-white">{i + 1}</span>
-                  </span>
-                  <p className="mt-4 font-display text-lg font-semibold text-navy-900">{title}</p>
-                  <p className="mt-1 text-slate-600">{body}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        <LearnTestCertify />
 
         <section className="bg-slate-50 py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
