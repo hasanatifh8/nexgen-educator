@@ -31,7 +31,7 @@ export type ProposalDocData = {
   org: ProposalOrg;
   stats: ProposalStats;
   attemptsPerDay: number;
-  /** Online payment (Razorpay) is switched on. */
+  /** Online payment (Cashfree or Razorpay) is switched on. */
   onlinePayments?: boolean;
 };
 export type FontKey = "regular" | "medium" | "semibold" | "bold" | "italic";

@@ -1,12 +1,12 @@
 import { IconChevronDown } from "../Icons";
 import JsonLd from "../JsonLd";
 import { faqLd } from "@/lib/structuredData";
-import { razorpayEnabled } from "@/lib/razorpay";
+import { onlinePaymentsEnabled } from "@/lib/paymentProvider";
 import { EXAM_ATTEMPT_POLICY } from "@/lib/access";
 
-/** FAQ entries. Payment answers follow whether online payment (Razorpay) is switched on. */
+/** FAQ entries. Payment answers follow whether online payment (Cashfree or Razorpay) is switched on. */
 export function faqs(): [question: string, answer: string][] {
-  const online = razorpayEnabled();
+  const online = onlinePaymentsEnabled();
   return [
   ["I am not good with computers. Can I really do this?", "Yes. The courses are made for teachers who are new to technology. Beginner courses start from the very basics in simple English, and if you can use WhatsApp on your phone, you can follow the lessons."],
   ["I teach full-time. How much time will it take?", "Most lessons take 10–15 minutes and courses are self-paced, so you can learn in a free period, on the way home or on a weekend. Your progress is saved, so you continue exactly where you stopped."],

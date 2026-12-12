@@ -70,13 +70,13 @@ export type PaymentRecord = {
   status: PaymentStatus;
   /** Amount received in rupees, including GST. */
   amount?: number;
-  /** UPI / bank transaction reference, or the Razorpay payment id for online payments. */
+  /** UPI / bank transaction reference, or the gateway's payment id for online payments. */
   reference?: string;
   paidAt?: string;
   updatedAt: string;
-  /** How it was paid: recorded by an admin (absent) or online through Razorpay. */
-  method?: "razorpay";
-  /** Razorpay order id, for online payments. */
+  /** How it was paid: recorded by an admin (absent) or online through a payment gateway. */
+  method?: "razorpay" | "cashfree";
+  /** The gateway order id, for online payments. */
   orderId?: string;
 };
 

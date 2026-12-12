@@ -7,7 +7,7 @@ import { IconArrowRight, IconBadge, IconBook, IconCheck, IconClock, IconPencil, 
 import { GST_RATE, formatINR, gstOn, priceWithGst, type Category, type Level } from "@/lib/catalog";
 import { CATEGORY_ACCENT } from "@/lib/styles";
 import { CALL_SLOTS, discountedFee, type AppliedPromo, type CallPreference, type CallSlot } from "@/lib/enrollment";
-import PayWithRazorpay from "@/components/PayWithRazorpay";
+import PayOnline from "@/components/PayOnline";
 
 type Props = {
   editing: boolean;
@@ -37,8 +37,8 @@ type Props = {
   call?: CallPreference;
   /** A code already applied to this enrollment (when coming back to change the call time). */
   promo?: AppliedPromo;
-  /** Razorpay is configured: pay online and get the course instantly (the call remains an option). */
-  online: { enabled: boolean; testMode: boolean };
+  /** A payment gateway is configured: pay online and get the course instantly (the call remains an option). */
+  online: { enabled: boolean; testMode: boolean; provider: "cashfree" | "razorpay" | null; providerName: string };
 };
 
 type Price = { list: number; promo: AppliedPromo | null; discount: number; fee: number; gst: number; total: number };
@@ -195,7 +195,8 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
                 <StepHeading ref={step === 2 ? headingRef : undefined} n={3} title="Pay securely and start learning" text="Pay by UPI, debit or credit card, or netbanking. Your course unlocks the moment your payment is confirmed." />
                 {online.testMode && (
                   <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
-                    <span className="font-semibold">Test mode:</span> no real money is charged. Use Razorpay’s test UPI ID or test cards.
+                    <span className="font-semibold">Test mode:</span> no real money is charged.{" "}
+                    {online.provider === "cashfree" ? "Use the test UPI ID testsuccess@gocash, or test card 4111 1111 1111 1111 (any future expiry, CVV 123)." : "Use Razorpay’s test UPI ID or test cards."}
                   </p>
                 )}
                 <div className="mt-6 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-100">
@@ -207,15 +208,16 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
                   ))}
                 </ul>
                 <div className="mt-6">
-                  <PayWithRazorpay
+                  <PayOnline
                     courseId={course.id}
                     promoCode={promo?.code ?? ""}
                     label={`Pay ${formatINR(price.total)} securely`}
+                    providerName={online.providerName}
                     onPaid={() => { setPaid(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}
                     onPromoError={() => setPromo(null)}
                   />
                   <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                    <IconShield className="h-3.5 w-3.5" /> Payments are processed by Razorpay. We never see or store your card or UPI details.
+                    <IconShield className="h-3.5 w-3.5" /> Payments are processed by {online.providerName}. We never see or store your card or UPI details.
                   </p>
                 </div>
                 <div className="mt-8 flex flex-col items-start gap-3 rounded-2xl border border-dashed border-slate-300 p-5 sm:flex-row sm:items-center sm:justify-between">
