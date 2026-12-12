@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import { IconArrowRight, IconBadge, IconBook, IconCheck, IconChevronDown, IconClock, IconGrid, IconShield, IconSparkles } from "@/components/Icons";
+import ShipAiHeroArt from "@/components/engineering/ShipAiHeroArt";
 import SiteHeader from "@/components/SiteHeader";
 import { priceShort, toCourseOutline } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
@@ -114,7 +115,7 @@ export default function EngineeringPage() {
           <div className="bg-grid absolute inset-0" aria-hidden="true" />
           <div className="absolute -top-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-cyan-500/25 blur-3xl" aria-hidden="true" />
           <div className="absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-violet-500/20 blur-3xl" aria-hidden="true" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8 lg:pt-24">
+          <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:px-8 lg:pt-24">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-cyan-200">
                 <IconSparkles className="h-4 w-4 text-accent" /> For B.Tech · BCA · MCA · junior developers
@@ -134,10 +135,7 @@ export default function EngineeringPage() {
                 <span className="flex items-center gap-1.5"><IconBook className="h-4 w-4 text-cyan-300" /> <Suspense fallback="…"><PriceTag /></Suspense></span>
               </p>
             </div>
-            <div className="relative">
-              {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustration */}
-              <img src="/courses/ship-ai/cover.svg" alt="Ship AI: Zero to Production — from notebook to a production AI system" className="w-full rounded-3xl bg-white shadow-2xl ring-1 ring-white/20" />
-            </div>
+            <ShipAiHeroArt />
           </div>
           <div className="relative border-t border-white/10 bg-white/5">
             <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-8 sm:px-6 md:grid-cols-4 lg:px-8">

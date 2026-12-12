@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import { IconArrowRight, IconBadge, IconBook, IconCheck, IconChevronDown, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
+import StudentHeroArt from "@/components/students/StudentHeroArt";
 import { audienceOf, priceShort, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { LEVEL_STYLES } from "@/lib/styles";
@@ -95,7 +96,7 @@ export default function StudentsPage() {
         <section className="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-900 to-violet-950 text-white">
           <div className="bg-grid absolute inset-0" aria-hidden="true" />
           <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-violet-500/30 blur-3xl" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 lg:px-8 lg:pt-24">
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8 lg:pt-24">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-violet-200">
                 <IconSparkles className="h-4 w-4 text-accent" /> For students
@@ -109,6 +110,9 @@ export default function StudentsPage() {
                 <a href="#school" className="btn-primary px-6 py-3.5 text-base">I’m in school (Classes 6–12) <IconArrowRight className="h-4 w-4" /></a>
                 <a href="#college" className="btn-ghost-dark px-6 py-3.5 text-base">I’m in college</a>
               </div>
+            </div>
+            <div className="hidden sm:block">
+              <StudentHeroArt />
             </div>
           </div>
         </section>
