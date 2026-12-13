@@ -32,7 +32,7 @@ export default function OrientationCard({ user, catalog }: { user: CurrentUser; 
           </p>
           <h2 className="mt-1 font-display text-xl font-bold text-navy-900">{course.title}</h2>
           <p className="mt-1 text-sm text-slate-600">
-            {prog.total} short lessons on AI basics and how NextGen works, then a {program.exam.questions.length}-question quiz ({program.exam.passPercent}% to pass).
+            {prog.total} short lessons on AI basics and how NextGen works, then the {program.exam.questions.length}-question quiz ({program.exam.passPercent}% to pass).
             No certificate — passing it unlocks every certification exam.
           </p>
           <div className="mt-3 flex max-w-sm items-center gap-3">

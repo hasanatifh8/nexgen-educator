@@ -545,26 +545,29 @@ export const SENIOR_PROGRAM: Program = {
   category: "AI for School Students",
   level: "Intermediate",
   price: 0,
-  description: "Study smarter for board exams with AI — revision, practice and doubt-solving done right — plus how AI works, deepfakes, careers and academic honesty.",
+  description: "Use AI as a personal 24/7 tutor for board exams and entrance prep: solve doubts step by step, build revision kits, practise competency-based questions with marking schemes — and stay honest, safe and future-ready.",
   exam: {
     minutes: 25,
     passPercent: 70,
     questions: [
-      q("ar01", "How do chatbots like ChatGPT or Gemini mainly produce answers?", ["By predicting likely next words from patterns in their training", "By looking up a verified encyclopedia every time", "A human types each reply", "By copying the first search result"], "Language models predict text. That makes them fluent — but not always correct."),
-      q("ar02", "An AI gives a confident but false fact. This is called a…", ["Hallucination", "Firewall", "Plug-in", "Cache"], "Always verify facts, dates, formulas and quotations."),
-      q("ar03", "Which prompt makes AI work as a tutor rather than an answer machine?", ["“Don’t give me the answer. Ask me one question at a time to help me solve it myself.”", "“Give me all the answers.”", "“Write my assignment.”", "“Solve quickly.”"], "A Socratic prompt makes you do the thinking — that is what builds exam skill."),
-      q("ar04", "You want practice for a Class 10 board exam chapter. The most useful request is…", ["Competency-based questions with a marking scheme, which you attempt before seeing answers", "A summary you copy into your notebook", "Only the final answers", "A long essay about the chapter"], "Attempting questions first and then checking against a marking scheme is how you improve."),
-      q("ar05", "AI explains a physics derivation, but one step looks odd. You should…", ["Check that step against your NCERT textbook or ask your teacher", "Memorise it anyway", "Assume your textbook is wrong", "Skip the topic"], "Your syllabus textbook is the reference for board exams."),
-      q("ar06", "Which use of AI for a school project is honest?", ["Using it to brainstorm and get feedback, then writing in your own words and saying how you used it", "Submitting AI’s report as your own work", "Asking AI to fake survey data", "Copying an AI essay and changing a few words"], "Be transparent; the thinking and writing must be yours."),
-      q("ar07", "What is a deepfake?", ["A realistic fake image, video or audio made with AI", "A very deep ocean photo", "A computer virus", "A type of exam"], "Deepfakes can make people appear to say or do things they never did."),
-      q("ar08", "A shocking video of a famous person goes viral. The smart response is…", ["Check trusted news sources before believing or sharing it", "Share it fast before it’s deleted", "Comment angrily", "Believe it because it looks real"], "Pause, verify and don’t spread unverified content."),
-      q("ar09", "Which detail is safe to include when you ask AI for feedback on an essay?", ["The essay text itself", "Your home address", "Your Aadhaar number", "Your account passwords"], "Share only what is needed for the task — never personal identifiers."),
-      q("ar10", "Why might AI-written notes still need your effort?", ["Writing and testing yourself is what builds memory and understanding", "AI notes are always wrong", "Teachers ban all notes", "Notes are useless"], "Active learning — summarising, recalling, practising — is what sticks."),
-      q("ar11", "A good way to use AI to improve your English writing is to…", ["Ask for specific feedback on grammar and structure, then revise it yourself", "Ask it to rewrite everything and submit that", "Translate a Hindi essay and submit it unchanged", "Avoid writing practice"], "Feedback plus your own revision builds real skill."),
-      q("ar12", "Which statement about AI and careers is most accurate?", ["Many careers now use AI tools, so knowing how to use them well is a useful skill", "AI will do every job, so studying is pointless", "Only computer engineers need to know about AI", "AI skills are only for adults"], "AI is becoming part of many fields — medicine, design, law, business and more."),
-      q("ar13", "Your school says AI tools are not allowed in a particular assignment. You should…", ["Follow the rule — it was set for a reason", "Use AI secretly", "Use AI but delete the history", "Ask a friend to use AI for you"], "Each teacher or board sets its own rules. Respect them."),
-      q("ar14", "What is the best way to use AI when you have a doubt in maths at night?", ["Ask for a step-by-step explanation, then solve a similar problem on your own", "Copy the full solution into your homework", "Ask it to do the whole exercise", "Ignore the doubt"], "Understanding the method is what you need in the exam."),
-      q("ar15", "Which is TRUE about AI tools and age?", ["Many AI tools have minimum age rules and need a parent’s permission for minors", "Anyone of any age can use any AI tool", "Age rules never apply to education", "Only teachers can use AI"], "Check the rules with a parent or teacher before using a new tool."),
+      q("ar01", "Why can an AI chatbot sometimes give you a wrong formula or a wrong historical date with complete confidence?", ["It predicts likely word patterns instead of checking facts like a human expert", "It deliberately tries to trick students before exams", "Its internet connection is slow", "It only works properly for English literature"], "Chatbots generate the most likely next words. That makes them fluent — but fluent is not the same as correct."),
+      q("ar02", "When an AI states something false as if it were a fact, this is called…", ["A hallucination", "A firewall", "A plug-in", "A cache"], "Always verify facts, dates, formulas and quotations — especially anything you will write in an exam."),
+      q("ar03", "You are stuck on a tricky Class 10 maths problem. Which prompt prepares you best for the board exam?", ["“Act as my maths tutor. Don’t give me the full solution — give me the first hint and wait for my next step.”", "“Give me the final answer immediately.”", "“Solve this and write it so I can copy it into my notebook.”", "“Tell me why maths is so hard.”"], "Hints keep you doing the thinking — and in the exam hall, your own brain has to know the steps."),
+      q("ar04", "Why does copy-pasting AI answers into your notebook hurt you on exam day?", ["You never practise recalling and applying the method yourself, so it isn’t in your memory", "Teachers can always see that AI was used", "AI answers are always wrong", "Notebooks are not checked in board exams"], "Memory gets stronger when you generate the answer yourself. Copying feels productive but leaves nothing behind."),
+      q("ar05", "AI explains a physics derivation, but one step doesn’t match your NCERT textbook. What should you do?", ["Treat the textbook as the reference and check the step with your teacher", "Memorise the AI’s version — it sounds more detailed", "Assume your textbook has a printing error", "Skip the derivation"], "For board exams, your NCERT or board textbook and your teacher are the reference."),
+      q("ar06", "You made a mistake in a long maths solution but can’t find it. What is the most useful thing to ask AI?", ["Paste your own working and ask which step the logic first goes wrong in — without solving it for you", "Ask for a fresh full solution and copy it", "Ask AI to grade it 10/10", "Ask for a different, easier question instead"], "Finding your exact mistake fixes the misunderstanding, so you don’t repeat it in the exam."),
+      q("ar07", "A Biology paragraph on the nephron is too dense to follow. Which request helps you understand it?", ["“Explain this paragraph with an everyday analogy, then list the key terms I must use in a board answer.”", "“Rewrite this paragraph in longer sentences.”", "“Translate it word for word.”", "“Summarise the whole Biology syllabus.”"], "An analogy helps you understand; the key terms are what examiners look for. Use both."),
+      q("ar08", "Which is the most effective way to revise a chapter with AI?", ["Ask AI for recall questions, answer them from memory, then revise what you got wrong", "Ask AI for a long summary and read it many times", "Highlight every line of AI-generated notes", "Ask AI to remember the chapter for you"], "Testing yourself (active recall) builds much stronger memory than re-reading."),
+      q("ar09", "How can you best use AI to practise competency-based questions for a Science chapter?", ["Ask for 5 case-study questions with a step-wise marking scheme, answer them yourself, then ask AI to grade your steps", "Ask AI to write a 2,000-word essay on the chapter", "Memorise the first paragraph AI generates", "Ask AI to predict the exact board paper"], "Attempt first, then check against a marking scheme. That’s exactly how board answers are marked."),
+      q("ar10", "In an assertion–reason question, both statements are true, but the reason does NOT explain the assertion. Which option do you choose?", ["Both A and R are true, but R is not the correct explanation of A", "Both A and R are true, and R is the correct explanation of A", "A is true, but R is false", "A is false, but R is true"], "First check if each statement is true. Then ask: does R actually explain why A happens?"),
+      q("ar11", "Assertion (A): Pasting your own written answer into AI and asking it to grade you against a board marking scheme can improve your exam performance. Reason (R): Board examiners award marks for specific keywords, diagrams and logical steps — not just the final line. Choose the correct option.", ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"], "Because marks are given step by step, practising against a marking scheme shows you exactly where marks are lost."),
+      q("ar12", "AI grades your answer 5/5, but your teacher gives it 3/5. What is the best conclusion?", ["AI marking is only a practice guide; the official marking scheme and your teacher decide", "Your teacher must be wrong", "AI is always stricter than teachers", "Marking schemes don’t matter"], "Use AI grading for practice, and compare it with official sample-paper marking schemes and your teacher’s feedback."),
+      q("ar13", "Which of these is an honest use of AI for a school holiday project?", ["Asking AI to suggest project angles and help organise an outline, then researching and writing it yourself", "Generating the whole report with AI and printing it under your name", "Copying AI-generated references without checking that the books exist", "Using AI to paraphrase a friend’s assignment"], "AI can help you start; the research, thinking and writing must be yours — and say how you used AI."),
+      q("ar14", "AI gives you three references for your project. Before using them, you should…", ["Check that each source really exists and says what AI claims", "Use them — AI always cites real books", "Add more references AI suggests to look thorough", "Remove the author names"], "AI can invent books, papers and links that look real. Never cite what you haven’t checked."),
+      q("ar15", "A forwarded video shows an official announcing that board exams are cancelled, but the lip movements look slightly blurry. What should you do first?", ["Treat it as a possible deepfake and check the official board website", "Forward it to all your classmates", "Stop studying for the exam", "Ask a chatbot whether the video is legally binding"], "Official announcements appear on the board’s own website (for CBSE, cbse.gov.in). Verify before you believe or share."),
+      q("ar16", "You get a call in your cousin’s voice asking you to urgently send money to a new UPI ID. What is the safest step?", ["Hang up and call your cousin back on their known number, and tell a parent", "Send the money quickly — it’s an emergency", "Share your UPI PIN so they can take it themselves", "Ask them to send a voice note to prove it’s them"], "AI can clone voices from short clips. Always verify through a number you already know."),
+      q("ar17", "Which detail is safe to include when you ask AI for feedback on an essay?", ["The essay text itself, with no personal details", "Your home address", "Your Aadhaar number", "Your account passwords"], "Share only what the task needs — never personal identifiers."),
+      q("ar18", "Which statement about AI and careers is most accurate?", ["AI is changing medicine, commerce, law, design and science, so people who use it well and think critically will stay ahead", "AI will do every job, so studying is pointless", "Only computer engineers need to understand AI", "AI skills only matter after you finish college"], "AI is becoming a tool in almost every field. Judgement, communication and subject knowledge still matter most."),
     ],
   },
 };
@@ -578,140 +581,424 @@ export const SENIOR_COURSE: Course = {
   subject: "all",
   hours: 4,
   level: "Intermediate",
-  blurb: "Use AI the right way for revision, practice questions and doubt-solving — and understand deepfakes, careers and academic honesty. For Classes 9–12.",
+  blurb: "Turn AI into a personal 24/7 tutor — master tough chapters, practise competency-based questions and score higher without taking shortcuts. For Classes 9–12.",
   overview: md(`
-    Board exams, entrance tests, projects — and AI everywhere. This course shows you how to use AI as a **tutor**, not an answer machine: building revision notes you actually remember, practising competency-based questions with marking schemes, and solving doubts step by step.
+    Board exams, competitive entrance tests and a heavy syllabus — while AI tools are everywhere. Most students use AI the wrong way: they copy homework answers and find they’ve learned nothing when exam day arrives.
 
-    You will also learn how generative AI works, how to spot deepfakes, where AI fits into future careers, and how to stay on the right side of academic honesty.
+    This course shows you how to flip that and use AI as a **personal study coach, not a shortcut machine**:
+
+    - **Solve doubts step by step** in Maths and Science — with hints, not ready-made answers
+    - **Decode tough textbook paragraphs** with everyday analogies, and find the exact step where your working went wrong
+    - **Turn any NCERT or board chapter** into a one-page blueprint, recall questions and flashcards
+    - **Practise competency-based and case-study questions**, then grade yourself like a strict board examiner
+    - **Spot deepfakes and fake exam circulars**, use AI honestly in projects, and see where AI fits into your future career
+
+    12 short lessons with hands-on activities and real exam situations. No coding needed.
   `),
   outcomes: [
-    "Explain how generative AI works and why it can be wrong",
-    "Use AI as a Socratic tutor for doubts in maths and science",
-    "Turn a chapter into active revision: summaries, recall questions and flashcards",
-    "Practise competency-based questions with a marking scheme",
-    "Recognise deepfakes and misinformation",
-    "Use AI honestly in projects and assignments",
+    "Explain how generative AI works — and why it sometimes invents wrong answers",
+    "Use AI as a patient tutor that guides you to the answer in Maths and Science instead of handing it over",
+    "Turn any textbook chapter into crisp summaries, rapid-fire recall questions and flashcards",
+    "Practise competency-based and case-study questions, and grade your answers against step-wise marking schemes",
+    "Identify deepfakes, AI-generated misinformation, fake exam circulars and unreliable sources",
+    "Use AI honestly in projects and assignments, and explore how AI is reshaping future careers",
   ],
   modules: [
-    k2.mod("ar-m1", "How generative AI works", [
-      k2.lesson("ar-l1", "Prediction machines", 6, [
+    k2.mod("ar-m1", "Inside the AI brain (and why it makes mistakes)", [
+      k2.lesson("ar-l1", "How generative AI actually works", 8, [
         k2.text(`
           ## What really happens when you ask a chatbot
+          {{name}}, tools like **ChatGPT, Gemini, Claude, Copilot** and **Meta AI** are called **large language models**. They were trained on an enormous amount of text — books, websites, articles — and learned one skill extremely well:
 
-          Tools like ChatGPT, Gemini, Claude and Copilot are **large language models**. They learned from huge amounts of text and work by **predicting the next likely words**.
+          **Predicting the next word.**
 
-          That is why they write so fluently — and why they can produce **confident nonsense** (a *hallucination*). They don’t look facts up unless they are connected to search, and even then they can misread sources.
+          When you ask a question, the model picks a likely next word, then the next, then the next, until an answer appears. It isn’t looking up your NCERT book. It isn’t “thinking” about your syllabus. It is matching patterns — very, very fast.
+
+          Play the game below to see it for yourself.
         `),
-        k2.tip("The golden rule", "For board exams, your **NCERT / board textbook** and your teacher are the reference. Use AI to understand and practise; check anything you will write in the exam."),
+        k2.demo("next-word"),
+        k2.text(`
+          ### Why this matters for your exams
+          - **Fluent ≠ correct.** A pattern-matcher can write a beautiful answer that is completely wrong.
+          - **It doesn’t know your syllabus.** Boards revise syllabi and marking patterns; a model may not know the latest changes.
+          - **It doesn’t understand like you do.** It can explain photosynthesis perfectly and still mix up a formula in the next line.
+        `),
+        k2.tip("The golden rule", "For board exams, your **NCERT / board textbook** and your **teacher** are the reference. Use AI to understand and practise — and check anything you will write in the exam."),
         k2.quiz("Why can a chatbot give a fluent answer that is wrong?", ["It predicts likely words rather than checking facts", "It is designed to trick students", "It only works in English", "It copies Wikipedia exactly"], "Fluent is not the same as correct."),
       ]),
-      k2.lesson("ar-l2", "What AI is good — and bad — at", 5, [
+      k2.lesson("ar-l2", "The “confident liar” trap: hallucinations", 9, [
         k2.text(`
-          ### Usually good at
-          - Explaining a concept in a new way, with examples
-          - Making practice questions and flashcards
-          - Giving feedback on structure, grammar and clarity
+          ## When AI makes things up
+          Because a chatbot predicts likely words, it sometimes produces something that **sounds perfect but is false** — a fake formula, a wrong date, a flawed maths step, even a book that doesn’t exist. This is called a **hallucination**.
 
-          ### Often weak at
-          - Exact numbers, dates, citations and quotations
-          - Multi-step maths without showing working
-          - Knowing your board’s latest syllabus and marking rules
+          It doesn’t mean the AI is lying on purpose. It simply has no built-in way of knowing what is true.
+
+          ### Catch it like a topper
+          1. **Surprised? Check.** Anything new or surprising gets checked in your textbook.
+          2. **Numbers, dates, formulas, names** — always verify. These are where hallucinations hide.
+          3. **Ask for the source**, then check the source really exists.
         `),
-        k2.scenario("The wrong formula", `
-          {{name}}, AI gives you revision notes for Class 11 kinematics. One equation of motion has a sign error. Because you checked it against your textbook, you caught it before the test.
+        k2.spot("The AI revision sheet", `
+          {{name}} asked a chatbot for a quick revision sheet mixing Physics, Chemistry and History. It looks great — but some lines are wrong. Tap every line you think is a mistake.
+        `, [
+          ["The first equation of motion is v = u − at.", "It is v = u + at. When a body slows down, the acceleration a is simply negative — the formula stays the same."],
+          "The SI unit of force is the newton (N).",
+          ["The SI unit of acceleration is m/s.", "It is m/s² (metres per second squared) — the change in velocity every second."],
+          "A solution with pH less than 7 is acidic.",
+          ["The Dandi March took place in 1942.", "The Dandi March (Salt Satyagraha) was in 1930. 1942 was the Quit India Movement."],
+          "The Constitution of India came into effect on 26 January 1950.",
+          ["Dr B. R. Ambedkar was India’s first Prime Minister.", "Jawaharlal Nehru was the first Prime Minister. Dr Ambedkar chaired the Drafting Committee of the Constitution."],
+        ]),
+        k2.sort("Can you trust AI with this?", "Which jobs is a chatbot usually good at, and which need extra checking?", ["👍 Usually good at", "⚠️ Check carefully"], [
+          ["Explaining a concept in a new way, with an example", 0, "Re-explaining ideas is one of AI’s strengths."],
+          ["Exact dates, numbers and statistics", 1, "Precise facts are where hallucinations hide. Check them."],
+          ["Making practice questions and flashcards", 0, "Great for revision — but check the answers against your book."],
+          ["Long multi-step maths without showing working", 1, "Small slips early on can ruin the whole answer. Ask it to show every step, and check them."],
+          ["Feedback on the structure and clarity of your writing", 0, "Helpful — as long as you do the rewriting yourself."],
+          ["Your board’s latest syllabus and marking rules", 1, "Syllabi change. Check the official board website and your teacher."],
+          ["Book titles, research papers and website links", 1, "AI can invent sources that look completely real."],
+        ]),
+        k2.quiz("Which of these should you ALWAYS verify before writing it in an exam?", ["Formulas, dates and numbers from AI", "Your own handwriting", "The question paper’s instructions", "Nothing — AI checks itself"], "Precise facts are exactly where AI slips. A quick textbook check saves marks."),
+      ]),
+      k2.lesson("ar-l9", "Tutor vs. shortcut machine", 8, [
+        k2.text(`
+          ## Why copying feels good and works badly
+          Copying an AI answer into your notebook *feels* like progress. The page is full; the homework is done. But on exam day there is no AI — only you, a pen and three hours.
+
+          Learning research is clear: your memory gets stronger when **you** pull out the answer — when you struggle a little, try, get it wrong and fix it. Reading a ready-made answer skips exactly the part that builds memory.
+
+          - 📄 **Shortcut machine:** “Give me the answer.” You read it. Feels fast. Gone by exam day.
+          - 🧠 **Personal tutor:** “Give me a hint.” You produce it. Feels harder. Still there in the exam hall.
         `),
-        k2.quiz("Which task is AI usually weakest at?", ["Exact numbers, dates and citations", "Explaining a concept with an example", "Making flashcards", "Suggesting a clearer sentence"], "Always verify precise facts."),
+        k2.sort("Builds marks or just looks done?", "Sort each way of using AI.", ["🧠 Builds real marks", "📄 Just looks done"], [
+          ["Asking for one hint at a time on a numerical", 0, "You still do the thinking — that’s what the exam tests."],
+          ["Pasting all of Exercise 5.3 and copying the solutions", 1, "The notebook is full, but your brain practised nothing."],
+          ["Answering AI’s recall questions from memory", 0, "Pulling answers out of memory is the strongest way to revise."],
+          ["Asking AI for “notes” and highlighting them", 1, "Highlighting someone else’s notes feels busy but builds very little."],
+          ["Writing your answer first, then asking AI to check it", 0, "Attempt first, then feedback — the topper’s method."],
+          ["Asking AI to write your lab record conclusions", 1, "You lose the chance to understand your own experiment — and it isn’t honest."],
+        ]),
+        k2.choices("The night before the test", `
+          {{name}}, it’s 10 pm and you have a Chemistry test tomorrow on *Chemical Reactions and Equations*. You haven’t revised. What do you do?
+        `, [
+          ["Ask AI to quiz me with 10 quick questions, answer from memory, then revise only what I got wrong", "best", "Smart — you’re practising recall and focusing your limited time on your weak spots."],
+          ["Read my textbook chapter once, carefully", "okay", "Better than nothing! But testing yourself afterwards would make it stick far better."],
+          ["Ask AI for a summary and read it three times", "risky", "Re-reading feels productive but fades fast — and you don’t know if the summary is accurate."],
+          ["Ask AI to write answers to likely questions and memorise them word for word", "risky", "Memorised answers break the moment the question is phrased differently — and board questions often are."],
+        ]),
+        k2.quiz("Why does producing the answer yourself help more than reading AI’s answer?", ["Pulling information out of memory makes it much stronger", "It is faster", "AI answers are always wrong", "Teachers prefer messy handwriting"], "Effortful recall is what builds lasting memory."),
       ]),
     ]),
-    k2.mod("ar-m2", "Study smarter with AI", [
-      k2.lesson("ar-l3", "Make AI your tutor, not your answer key", 6, [
+    k2.mod("ar-m2", "Your 24/7 step-by-step doubt solver", [
+      k2.lesson("ar-l3", "The “guide me, don’t tell me” method", 10, [
         k2.text(`
-          ## The Socratic prompt
+          ## Make AI coach you, not do it for you
+          Stuck on a Physics numerical or a Maths proof? Don’t ask for the answer. Ask AI to **guide** you — one hint at a time — so you reach the answer yourself. That’s the skill the board exam actually tests.
 
-          Instead of asking for the answer, ask AI to **guide** you. You do the thinking — which is exactly what the exam tests.
+          ### The coaching recipe
+          1. **Context** — your class, board and chapter
+          2. **The problem** — paste it exactly
+          3. **The rule** — “Don’t give me the solution”
+          4. **The pace** — “One hint at a time; wait for my reply”
+
+          Build your own coaching prompt below.
         `),
-        k2.prompt(`
-          I'm a Class 10 student preparing for CBSE boards. I'm stuck on this problem: [paste problem]. Don't give me the answer. Ask me one guiding question at a time, wait for my reply, and only give a hint if I'm stuck twice.
+        k2.builder("Build your coaching prompt", [
+          ["Context", ["I’m a Class 10 CBSE student studying Quadratic Equations.", "I’m a Class 12 student preparing for boards and JEE, studying Electrostatics.", "I’m a Class 11 student studying Laws of Motion for my school exam."]],
+          ["The problem", ["Here is the problem: [paste it exactly].", "Here is the proof I’m stuck on: [paste it].", "Here is the numerical with the given values: [paste it]."]],
+          ["The rule", ["Don’t give me the full solution.", "Don’t solve it for me — I want to work it out myself.", "Don’t show the final answer even if I ask once."]],
+          ["The pace", ["Give me one hint at a time and wait for my reply.", "Ask me one guiding question at a time, and only give a hint if I’m stuck twice.", "Tell me which concept or formula to start with, then wait."]],
+        ]),
+        k2.choices("The numerical at midnight", `
+          {{name}}, you’re stuck on a Class 11 numerical about a ball thrown upwards. You ask AI for a hint, it gives one, and you’re still stuck. What next?
+        `, [
+          ["Tell AI exactly what I tried and where I’m confused, and ask for the next hint", "best", "Perfect. Showing your attempt lets the hint target your real confusion — that’s how a good tutor works."],
+          ["Note the doubt and ask my teacher tomorrow", "okay", "Good habit! Teachers are the best tutors. Try one more targeted hint tonight so your question tomorrow is sharper."],
+          ["Say “just give me the answer”", "risky", "You’ll finish the question, but you won’t be able to solve the next one on your own — which is what the exam needs."],
+        ]),
+        k2.activity("Solve one real doubt (10 minutes)", `
+          Pick one doubt from this week’s homework. Use the prompt you built above.
+
+          When you finish, solve **one similar problem without AI** to prove you’ve really got it.
         `),
-        k2.activity("Solve one doubt the right way (10 minutes)", `
-          Pick one doubt from this week. Use the Socratic prompt. When you finish, solve **one similar problem** without AI to prove you’ve got it.
-        `),
-        k2.quiz("Why use a Socratic prompt?", ["It makes you do the thinking, which builds exam skill", "It is faster than reading the question", "AI refuses other prompts", "It gives the answer straight away"], "Learning happens when you think it through."),
+        k2.quiz("Why ask AI for hints instead of the full solution?", ["You do the thinking, so you can solve similar questions alone in the exam", "Hints are faster than solutions", "AI can’t write full solutions", "Teachers check your chat history"], "The exam tests whether you can do it — so practise doing it."),
       ]),
-      k2.lesson("ar-l4", "Revision that actually sticks", 6, [
+      k2.lesson("ar-l10", "Decoding tough textbook paragraphs", 9, [
         k2.text(`
-          ## Active recall beats re-reading
+          ## When a paragraph makes no sense
+          Some textbook paragraphs are dense: the nephron in Biology, opportunity cost in Economics, the causes of a revolution in History. AI is excellent at **re-explaining** — with an analogy, a flowchart or simpler words.
 
-          Re-reading feels productive but fades fast. **Testing yourself** and **spacing out revision** make memories last.
-
-          Use AI to turn a chapter into:
-          - 10 **recall questions** (answer them from memory)
-          - **Flashcards** for definitions and formulas
-          - A one-page **summary you write yourself**, which AI then checks for gaps
+          But remember: the exam still wants the **textbook terms**. So always ask for two things:
+          1. An explanation you **understand** (analogy, story, flowchart)
+          2. The **key terms** you must use in a board answer
         `),
         k2.prompt(`
-          I'm in Class 12 studying the chapter "Electrochemistry". Give me 10 short recall questions, one at a time. After each answer I give, tell me if I'm right and what I missed.
-        `),
-        k2.quiz("Which revision method helps memory most?", ["Testing yourself and spacing revision over days", "Re-reading the chapter many times in one night", "Highlighting everything", "Copying AI notes"], "Recall and spacing are proven study strategies."),
+          I'm a Class [9/10/11/12] student. Here is a paragraph from my [subject] textbook: [paste paragraph]. Explain it using an everyday analogy from Indian life. Then turn it into a simple step-by-step flowchart in text. Finally, list the 5 key terms I must use when I write about this in a board exam.
+        `, "Decode-a-paragraph prompt"),
+        k2.choices("The Economics chapter", `
+          {{name}}, your Class 11 Economics chapter explains **opportunity cost** in a long, technical paragraph. You ask AI to simplify it. It replies with a lovely story about choosing between a cricket match and a movie — but doesn’t use the textbook definition at all. What do you do?
+        `, [
+          ["Keep the story to understand it, then ask AI for the precise textbook definition and key terms to use in an answer", "best", "Exactly. The story builds understanding; the definition and key terms earn the marks."],
+          ["Write the cricket story in my exam answer", "risky", "The examiner is looking for the definition and the right terms. A story alone can lose most of the marks."],
+          ["Ignore AI and just memorise the textbook paragraph", "okay", "That can work for the definition — but understanding it first makes it far easier to remember and apply."],
+        ]),
+        k2.cards("Analogies that unlock concepts", [
+          ["Mitochondria", "Analogy: the cell’s power station. Exam terms: site of aerobic respiration; the energy released is stored as ATP."],
+          ["Opportunity cost", "Analogy: choosing the movie means losing the match. Exam terms: value of the next best alternative forgone."],
+          ["Electric current", "Analogy: water flowing through a pipe. Exam terms: rate of flow of charge; I = Q/t; unit ampere."],
+          ["Separation of powers", "Analogy: a cricket match’s players, umpires and rule-makers. Exam terms: legislature, executive and judiciary."],
+          ["Enzyme", "Analogy: a key that fits one lock. Exam terms: biological catalyst; specific to its substrate."],
+        ]),
+        k2.quiz("AI explains a concept with a great analogy. What should you add before writing it in an exam?", ["The precise textbook definition and key terms", "More analogies", "Nothing — analogies get full marks", "A drawing of the analogy"], "Analogies help you understand; board answers are marked on correct terms and steps."),
       ]),
-      k2.lesson("ar-l5", "Practise like the board exam", 6, [
+      k2.lesson("ar-l11", "Finding your exact mistake", 9, [
         k2.text(`
-          ## Competency-based questions
+          ## Don’t just get the right answer — find the wrong step
+          When your answer doesn’t match the answer key, the worst thing to do is copy the correct solution. You’ll make the **same mistake again** in the exam.
 
-          Boards increasingly test **application**: case studies, assertion–reason and real-life problems. AI can generate practice in this style — but **you** must attempt it before looking at answers.
+          Instead, paste **your own rough working** into AI and ask: *“Where does my logic first go wrong?”* Then fix that step yourself.
+
+          ### Try it: spot the broken step
+          A student solved this equation:
+
+          **Solve: 3(x − 2) = 2x + 5**
+
+          1. 3(x − 2) = 2x + 5
+          2. 3x − 2 = 2x + 5
+          3. 3x − 2x = 5 + 2
+          4. x = 7
+
+          They checked: 3(7 − 2) = 15, but 2(7) + 5 = 19. It doesn’t work! So where did it break?
         `),
+        k2.quiz("In which step does the logic FIRST go wrong?", ["Step 2 — the 3 must multiply both terms: 3x − 6, not 3x − 2", "Step 1 — the question was copied wrongly", "Step 3 — moving terms across the equals sign", "Step 4 — the subtraction"], "Steps 3 and 4 follow correctly from step 2 — the mistake is the bracket. Done right: 3x − 6 = 2x + 5, so x = 11. Check: 3(9) = 27 and 2(11) + 5 = 27. ✓"),
         k2.prompt(`
-          Create 3 competency-based questions for Class 10 Science, chapter "Life Processes": one case-study question, one assertion-reason question and one 3-mark application question. Give a marking scheme, but hide it until I reply with my answers.
+          I'm a Class [10] student. Here is my working for this question: [paste question]. My steps: [paste every step exactly as you wrote it]. Don't give me the correct solution. Tell me the number of the first step where my logic goes wrong, and give me a hint about why — then let me fix it myself.
+        `, "Find-my-mistake prompt"),
+        k2.tip("Keep a mistake log", "Make a page at the back of each notebook called **My Mistakes**. Every time you find a broken step, write the mistake and the fix in one line. Revise this page before every exam — it’s the most personal revision sheet you’ll ever have."),
+        k2.activity("Find one real mistake (10 minutes)", `
+          Take a question you got wrong in a recent test or homework.
+
+          1. Paste your **own** working into AI with the prompt above.
+          2. Fix the step yourself.
+          3. Add one line to your **My Mistakes** log.
         `),
-        k2.warn("Check the marking scheme", "AI marking schemes are a guide, not the official one. Compare with your board’s sample papers and ask your teacher when in doubt."),
-        k2.quiz("When practising with AI-made questions, you should…", ["Attempt them first, then check against the marking scheme", "Read the answers first", "Memorise the AI’s answers word for word", "Skip the hard ones"], "Attempt, then check — that is how you improve."),
       ]),
     ]),
-    k2.mod("ar-m3", "Truth, honesty and your future", [
-      k2.lesson("ar-l6", "Deepfakes and misinformation", 5, [
+    k2.mod("ar-m3", "Active revision & board exam mastery", [
+      k2.lesson("ar-l4", "One-page chapter blueprints", 9, [
         k2.text(`
-          ## Not everything you see is real
+          ## A whole chapter on one page
+          Before an exam you don’t have time to re-read 30 pages. A **chapter blueprint** fits everything that matters onto one page:
 
-          AI can create **realistic fake photos, videos and voices** — called *deepfakes*. They are used for jokes, but also for scams and lies.
+          - **Key definitions** (in textbook language)
+          - **Formulas, equations and diagrams** to know
+          - **Common exam traps** — where students usually lose marks
+          - **5 recall questions** to test yourself
+
+          AI can draft a blueprint in a minute. **You** check it against the textbook and fill the gaps — that checking *is* revision.
+        `),
+        k2.prompt(`
+          I'm a Class [10] CBSE student. Create a one-page blueprint of the NCERT chapter "[chapter name]". Include: key definitions in textbook language, all formulas or chemical equations, the diagrams I must know, 3 common exam traps where students lose marks, and 5 short recall questions without answers. Keep it to one page.
+        `, "Chapter-blueprint prompt"),
+        k2.cards("Sample blueprint: Acids, Bases and Salts (Class 10)", [
+          ["pH scale", "From 0 to 14. Below 7 is acidic, 7 is neutral, above 7 is basic."],
+          ["Neutralisation", "Acid + base → salt + water."],
+          ["Baking soda", "Sodium hydrogencarbonate, NaHCO₃."],
+          ["Plaster of Paris", "Calcium sulphate hemihydrate, CaSO₄·½H₂O."],
+          ["Bleaching powder", "CaOCl₂ — made by passing chlorine through dry slaked lime."],
+          ["Exam trap", "Diluting an acid: always add acid to water slowly, never water to acid — the reaction gives out a lot of heat."],
+        ]),
+        k2.sort("Active or passive revision?", "Which of these actually build memory?", ["⚡ Active", "😴 Passive"], [
+          ["Covering the blueprint and writing the formulas from memory", 0, "Recall from memory — the strongest revision there is."],
+          ["Reading the chapter again from the start", 1, "Feels safe, but fades fast."],
+          ["Answering 5 recall questions, then checking", 0, "Testing yourself shows what you really know."],
+          ["Colouring the headings neatly", 1, "Pretty notes, little learning."],
+          ["Explaining the chapter aloud to a friend without notes", 0, "Teaching forces you to recall and organise."],
+          ["Watching a summary video at 2× speed", 1, "Easy to watch, easy to forget — unless you test yourself after."],
+        ]),
+        k2.quiz("AI made your chapter blueprint. What’s the most important next step?", ["Check it against your textbook and fix anything wrong or missing", "Print it and frame it", "Trust it fully — AI read the whole chapter", "Memorise it without reading the chapter"], "Checking the blueprint against the book catches AI’s mistakes — and is itself great revision."),
+      ]),
+      k2.lesson("ar-l5", "Competency-based & case-study drills", 10, [
+        k2.text(`
+          ## The questions boards ask now
+          Board papers increasingly test **competency** — whether you can *apply* what you learned, not just repeat it. A large share of marks now comes from:
+
+          - **Case-based / source-based questions** — a passage, table or situation, followed by questions
+          - **Assertion–reason questions** — two statements; you judge each and the link between them
+          - **Application questions** — real-life problems that use the concept
+
+          AI can generate unlimited practice in these styles. The rule: **attempt first, check later.**
+        `),
+        k2.text(`
+          ### How to crack assertion–reason
+          1. Is the **Assertion (A)** true?
+          2. Is the **Reason (R)** true?
+          3. If both are true — does R **explain why** A happens?
+
+          Try one:
+
+          **Assertion (A):** Respiration is an exothermic process.
+          **Reason (R):** Energy is released during respiration.
+        `),
+        k2.quiz("Choose the correct option for the assertion–reason question above.", ["Both A and R are true, and R is the correct explanation of A", "Both A and R are true, but R is not the correct explanation of A", "A is true, but R is false", "A is false, but R is true"], "Respiration releases energy, and a process that releases heat energy is exothermic — so R explains A."),
+        k2.sort("Name that question type", "Sort each question into its board-exam type.", ["Assertion–reason", "Case / source-based", "Direct recall"], [
+          ["“A: Copper does not react with dilute HCl. R: Copper is less reactive than hydrogen.”", 0, "Two statements to judge, and the link between them."],
+          ["“Read the passage about a farmer’s soil test report and answer the questions that follow.”", 1, "A real-life situation followed by questions."],
+          ["“Define power. State its SI unit.”", 2, "Straight recall of a definition."],
+          ["“Study the table of rainfall data for four states and answer…”", 1, "Data to interpret — a source-based question."],
+          ["“State Ohm’s law.”", 2, "Recall of a law."],
+          ["“A: The Moon has no atmosphere. R: The Moon’s gravity is too weak to hold gases.”", 0, "Judge A, judge R, then check if R explains A."],
+        ]),
+        k2.prompt(`
+          Create 3 competency-based questions for Class [10] [Science], chapter "[chapter name]", in the latest CBSE style: one case-based question with 3 sub-parts, one assertion-reason question with the four standard options, and one 3-mark application question. Give a step-wise marking scheme, but hide it until I reply with my answers.
+        `, "Competency-drill prompt"),
+        k2.warn("Check against official papers", "AI questions are practice, not predictions — and AI can get answers wrong. Compare with your board’s **official sample papers and marking schemes** (CBSE publishes them on cbseacademic.nic.in), and ask your teacher when in doubt."),
+      ]),
+      k2.lesson("ar-l12", "Grading yourself with marking schemes", 9, [
+        k2.text(`
+          ## Think like the examiner
+          Board answers are marked **step by step**. Examiners look for specific things:
+
+          - The **key terms** from the textbook
+          - **Correct steps** and **units** in numericals
+          - **Labelled diagrams** where asked
+          - A **clear final answer**
+
+          You can lose half a mark for a missing unit, even with the right number. So practise like this: write your answer **on paper**, type it in (or describe your diagram), and ask AI to mark it like a strict examiner.
+        `),
+        k2.prompt(`
+          Act as a strict CBSE Class [10] [Science] board examiner. Here is the question: [paste question] ([3] marks). Here is my answer: [paste your answer]. Mark it step by step using a typical CBSE marking scheme. Tell me exactly where I lost marks — half marks too — and what keyword, step, unit or diagram label was missing. Don't rewrite the full answer for me.
+        `, "Strict-examiner prompt"),
+        k2.choices("The generous AI", `
+          {{name}}, you write a 3-mark answer on *why we need a separate double circulation in humans*. AI gives you **3/3** and says “Excellent!” — but you’re not sure you mentioned oxygenated and deoxygenated blood. What do you do?
+        `, [
+          ["Ask AI to mark again strictly against the marking scheme, list the expected points, and compare them with my answer myself", "best", "Exactly. AI can be too kind. Checking the expected points yourself shows where real examiners would cut marks."],
+          ["Show the answer to my teacher too", "okay", "Great idea — your teacher’s feedback is the real benchmark. Do it alongside your own check."],
+          ["Take the 3/3 and move on", "risky", "AI grading can be generous or simply wrong. If the key terms are missing, the board examiner won’t give 3/3."],
+        ]),
+        k2.activity("One answer, two drafts (15 minutes)", `
+          1. Pick a 3-mark question from a recent sample paper and write your answer on paper.
+          2. Get it marked with the strict-examiner prompt.
+          3. Rewrite it yourself, fixing only what was missing.
+          4. Compare your draft with the **official marking scheme** if one is available.
+        `),
+        k2.quiz("Why practise with step-wise marking?", ["Board examiners award marks for specific steps, keywords and units — not just the final answer", "It makes answers longer", "AI always marks exactly like the board", "Only the final answer is marked"], "Knowing where the marks are lets you make sure every one of them is on your paper."),
+      ]),
+    ]),
+    k2.mod("ar-m4", "Digital safety, academic honesty & future careers", [
+      k2.lesson("ar-l6", "Deepfakes & exam rumours", 9, [
+        k2.text(`
+          ## Not everything that looks official is real
+          AI can now create **realistic fake videos, cloned voices and official-looking documents**. Around exam season, fake circulars and “paper leak” messages spread fast in class WhatsApp groups.
 
           ### Before you believe or share
-          - **Pause** — strong emotions are a warning sign.
-          - **Check** trusted news sources.
-          - **Look** for odd details: blurry edges, strange hands, mismatched lip movements.
-          - **Don’t share** what you haven’t verified.
+          - **Pause** — panic, shock and urgency are warning signs.
+          - **Go to the source** — exam news appears on the board’s official website (for CBSE, **cbse.gov.in**; for ICSE/ISC, **cisce.org**) and your school.
+          - **Check fact-checkers** — the government’s **PIB Fact Check** regularly flags fake circulars.
+          - **Look closely** — blurry lip movements, odd hands, strange logos, spelling mistakes, wrong dates.
+          - **Don’t forward** what you haven’t verified.
         `),
-        k2.quiz("A shocking celebrity video goes viral. What should you do?", ["Check trusted news sources before believing or sharing", "Share it quickly", "Assume it is real because it looks real", "Send it to everyone in your class group"], "Verify first. Spreading fakes causes real harm."),
+        k2.sort("Red flag or reliable?", "Each card describes something you see during exam season.", ["🚩 Red flag", "✅ Reliable"], [
+          ["A “circular” shared as a forwarded image, with no link to the board’s website", 0, "Anyone can make an official-looking image. Check the board’s site."],
+          ["A notice listed on cbse.gov.in", 1, "The board’s own website is the official source."],
+          ["“Leaked paper — pay ₹499 on this UPI ID to get it tonight!”", 0, "Classic scam. Real papers are not sold — and buying a ‘leak’ can get you in serious trouble."],
+          ["A video of an official where the lips don’t quite match the words", 0, "A common sign of a deepfake."],
+          ["Your school’s principal announces the date change in assembly", 1, "An official announcement from your own school."],
+          ["“Forwarded many times — share with all students urgently!!”", 0, "Nobody knows where it came from, and urgency is a pressure tactic."],
+        ]),
+        k2.choices("The “exams cancelled” video", `
+          {{name}}, a video lands in your class group showing a famous official announcing that this year’s board exams are **cancelled**. The lip movements look slightly blurry. Everyone is celebrating. What do you do?
+        `, [
+          ["Treat it as a possible deepfake, check the official board website, and tell the group what I found", "best", "Exactly right. Checking the official source takes a minute — and you stop a rumour spreading."],
+          ["Keep studying and ignore it", "okay", "Smart to keep studying! But checking and sharing the truth could stop your classmates from losing study time."],
+          ["Forward it to other groups", "risky", "Forwarding an unverified video spreads panic and misinformation — even if you didn’t make it."],
+          ["Stop studying — exams are off!", "risky", "Never act on an unverified video. If it’s fake, you lose precious revision days."],
+        ]),
+        k2.choices("The cloned voice", `
+          Your phone rings. It sounds exactly like your cousin: *“I’m in trouble — please send ₹5,000 to this new UPI ID right now, and don’t tell anyone!”*
+        `, [
+          ["Hang up, call my cousin back on their known number, and tell a parent", "best", "Perfect. AI can clone a voice from a short clip online. Calling back on a known number beats any clone."],
+          ["Ask a personal question only my cousin would know", "okay", "A good instinct — but scammers can find a lot online. Calling back on a known number is safer."],
+          ["Send the money — it’s an emergency", "risky", "Urgency plus secrecy plus a new UPI ID is a classic scam pattern. If it happens, report it on 1930 or cybercrime.gov.in."],
+        ]),
+        k2.quiz("Where should you check if a board-exam notice is genuine?", ["The board’s official website and your school", "A forwarded WhatsApp image", "A chatbot", "The comments section of the video"], "Official announcements come from official sources."),
       ]),
-      k2.lesson("ar-l7", "Honest use in projects and assignments", 5, [
+      k2.lesson("ar-l7", "The golden rules of project honesty", 9, [
         k2.text(`
-          ## Use AI, stay honest
+          ## Brainstorm with AI. Build it yourself.
+          There’s a clear line between **using AI to think better** and **submitting AI’s work as your own**. Teachers set different rules, so always follow your teacher’s and your board’s guidelines first.
 
-          - Follow **your teacher’s and your board’s rules** for each task.
-          - Use AI to brainstorm, plan and get feedback — then **write in your own words**.
-          - **Never** fake data, sources or experiments.
-          - Be **transparent**: note how you used AI (“I used AI to suggest a structure and check grammar”).
+          ### The golden rules
+          1. **AI can help you start** — ideas, angles, an outline, feedback.
+          2. **You do the research, thinking and writing** — in your own words.
+          3. **Never fake** data, survey results, experiments or sources.
+          4. **Check every reference** — AI can invent books and links that look real.
+          5. **Declare it** — add a short note saying how you used AI.
         `),
-        k2.scenario("The project report", `
-          {{name}}, your project report is due tomorrow. A friend suggests letting AI write it. Instead, you ask AI for a clear structure and feedback on your draft, and you add a note saying how you used it. Your teacher appreciates your honesty — and you can explain every line in the viva.
+        k2.sort("Traffic light: project edition", "Sort each use of AI for a school project.", ["🟢 Go ahead", "🟡 Check with teacher", "🔴 Not okay"], [
+          ["Asking AI for 5 project angles on water conservation", 0, "Brainstorming is a great use — you still choose and develop the idea."],
+          ["Asking AI for feedback on the structure of my draft", 0, "Feedback on your own work helps you improve it."],
+          ["Using AI-generated images in my project file", 1, "Some teachers allow it — ask first, and label them as AI-generated."],
+          ["Asking AI to fix grammar in my final report", 1, "Rules differ. Check with your teacher, and mention it in your AI note."],
+          ["Asking AI to make up survey results because I ran out of time", 2, "Fabricating data is dishonest — and it can get the whole project rejected."],
+          ["Submitting an AI-written report under my name", 2, "That isn’t your work. It’s dishonest, and you won’t be able to answer viva questions on it."],
+          ["Copying AI’s references without checking them", 2, "AI often invents sources. Citing a book that doesn’t exist is a serious academic mistake."],
+        ]),
+        k2.choices("The deadline", `
+          {{name}}, your Social Science project on *Sustainable development* is due tomorrow. A friend says: “Just let AI write it — no one will know.” What do you do?
+        `, [
+          ["Use AI for an outline and feedback, write it myself tonight, and add an AI note", "best", "Honest and smart. You submit your own work, and you can explain every line in the viva."],
+          ["Ask my teacher for one extra day", "okay", "A reasonable option — many teachers prefer an honest request to a rushed or copied project."],
+          ["Let AI write it and change a few words", "risky", "It’s still not your work, and teachers increasingly ask questions that reveal it. You also lose the learning."],
+        ]),
+        k2.text(`
+          ### Write your AI note
+          *“I used AI to **suggest three possible project angles** and to **give feedback on the structure of my first draft**. All research, analysis and writing are my own. I checked every source myself.”*
         `),
-        k2.quiz("Which is an honest use of AI in a project?", ["Using AI for feedback, writing in your own words and saying how you used it", "Submitting AI’s report as your own", "Asking AI to invent survey results", "Copying an AI answer and changing a few words"], "Transparency and your own work are the rule."),
+        k2.quiz("Which is an honest use of AI for a project?", ["Using AI for ideas and feedback, writing it yourself and declaring how you used AI", "Submitting AI’s report as your own", "Asking AI to invent survey data", "Copying AI’s references without checking"], "Your work, your words — and be open about how AI helped."),
       ]),
-      k2.lesson("ar-l8", "AI and your career", 5, [
+      k2.lesson("ar-l8", "AI & your career path (beyond engineering)", 9, [
         k2.text(`
-          ## AI is part of almost every field now
+          ## AI is in almost every career now
+          AI isn’t only for coders. It is becoming a tool in nearly every field — and the people who use it **well, critically and responsibly** will stay ahead.
 
-          Doctors use AI to read scans, designers to sketch ideas, lawyers to search cases, farmers to predict weather. Knowing **how to use AI well and responsibly** is a skill for any career — not only computer science.
-
-          CBSE also offers **Artificial Intelligence** as a skill subject in some classes — ask your school whether it is available.
+          Flip through the cards to see how.
         `),
+        k2.cards("AI across careers", [
+          ["Medicine", "AI helps doctors spot patterns in X-rays and scans. The doctor still makes the diagnosis and talks to the patient."],
+          ["Commerce & finance", "AI flags unusual transactions to catch fraud and helps analyse markets. Humans still make the decisions and take responsibility."],
+          ["Law", "AI searches thousands of past judgments in seconds. Lawyers still build the argument and represent the client."],
+          ["Design & media", "AI drafts ideas, images and layouts quickly. Designers bring taste, originality and understanding of people."],
+          ["Agriculture", "AI apps can identify crop diseases from leaf photos and help with weather planning. Farmers combine it with local knowledge."],
+          ["Science & research", "AI helps analyse huge datasets and suggest experiments. Scientists still ask the questions and check the results."],
+        ]),
+        k2.text(`
+          ### The human skills that keep you ahead
+          - **Subject knowledge** — you can only check AI if you know the subject
+          - **Critical thinking** — spotting when AI is wrong
+          - **Communication** — explaining, persuading, listening
+          - **Ethics and judgement** — deciding what *should* be done
+          - **Curiosity** — asking better questions than anyone else
+
+          Interested in AI itself? CBSE offers **Artificial Intelligence** as a subject in many schools from Class 9 to 12 — ask your school if it’s available.
+        `),
+        k2.choices("The career worry", `
+          {{name}}, you want to become a doctor. A relative says: *“Why study so hard? AI will replace doctors anyway.”* What do you think?
+        `, [
+          ["Keep going — learn the subject deeply and learn to use AI as a tool, because doctors who use AI well will be in demand", "best", "Exactly. AI supports experts; it needs people who understand the subject to check it and take responsibility."],
+          ["Switch to computer science, just in case", "okay", "A fine career if it interests you — but don’t choose out of fear. AI is changing every field, including computer science."],
+          ["Stop studying — AI will do everything", "risky", "AI makes mistakes and can’t take responsibility for a patient. Deep knowledge matters more, not less."],
+        ]),
         k2.points([
-          "Chatbots predict text — verify facts against your textbook",
-          "Use Socratic prompts so you do the thinking",
-          "Active recall and spaced revision make learning stick",
-          "Attempt practice questions before checking answers",
-          "Verify before you share; be honest about how you used AI",
+          "Chatbots predict words — fluent is not the same as correct",
+          "Verify formulas, dates, numbers and sources against your textbook",
+          "Ask for hints, not answers — and find your exact mistake",
+          "Revise actively: blueprints, recall questions and flashcards",
+          "Attempt competency questions first, then grade yourself like an examiner",
+          "Verify before you share; never forward fake circulars",
+          "Brainstorm with AI, build it yourself, and declare how you used it",
         ], "Key takeaways"),
-        k2.reflect("Which career interests you, and how might AI be used in it?"),
+        k2.reflect("Which career interests you most, and what is one way AI is changing it?"),
       ]),
     ]),
   ],

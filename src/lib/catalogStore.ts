@@ -86,6 +86,13 @@ const COURSE_REWRITES: { id: string; course: Course; program: Program; was: { co
   // course form (e.g. to set a price), which turned its overview's line breaks into \r\n. Already-updated
   // courses and programs no longer match the old fingerprint, so this changes nothing for them.
   { id: "ai-explorers-interactive-2026-12-retry", course: JUNIOR_COURSE, program: JUNIOR_PROGRAM, was: AI_EXPLORERS_WAS },
+  // Classes 9–12: rebuilt as 12 hands-on lessons in 4 modules, with an 18-question exam.
+  {
+    id: "ai-smarter-studying-interactive-2026-12",
+    course: SENIOR_COURSE,
+    program: SENIOR_PROGRAM,
+    was: { course: "796435e59750d397235f612de729d9c6", program: "630224e411983be8bf74f5ae306974d3" },
+  },
 ];
 
 function applyCourseRewrite(catalog: Catalog, r: (typeof COURSE_REWRITES)[number]) {

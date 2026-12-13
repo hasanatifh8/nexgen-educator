@@ -384,7 +384,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
             <p className="mt-1 font-display text-lg font-semibold text-navy-900">{program.title}</p>
             <p className="mt-2 text-sm text-slate-600">
               {program.exam.questions.length
-                ? `Finish ${courses.filter((c) => c.programId === program.id && !c.disabled).length > 1 ? "every course in this program" : "this course"}, then pass a ${program.exam.questions.length}-question, ${program.exam.minutes}-minute exam to earn a QR-verified certificate.`
+                ? `Finish ${courses.filter((c) => c.programId === program.id && !c.disabled).length > 1 ? "every course in this program" : "this course"}, then pass the ${program.exam.questions.length}-question, ${program.exam.minutes}-minute exam to earn a QR-verified certificate.`
                 : "The certification exam for this program is coming soon."}
             </p>
             {certified ? (
