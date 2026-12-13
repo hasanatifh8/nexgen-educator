@@ -8,6 +8,7 @@ import type { Block, BlockType } from "@/lib/catalog";
 import { BLOCK_TYPES, uid, videoEmbedUrl } from "@/lib/lessonTemplates";
 import { saveLessonAction, type FormState } from "../../../../actions";
 import { Field, FormError, inputCls } from "../../../../fields";
+import InteractiveFields from "./InteractiveFields";
 
 type Props = { courseId: string; lessonId: string; initial: { title: string; minutes: number; blocks: Block[] } };
 
@@ -22,6 +23,13 @@ function BlockFields({ block, onChange }: { block: Block; onChange: (b: Block) =
   const id = (k: string) => `${block.id}-${k}`;
 
   switch (block.type) {
+    case "sort":
+    case "choices":
+    case "spotMistake":
+    case "promptBuilder":
+    case "flashcards":
+    case "demo":
+      return <InteractiveFields block={block} onChange={onChange} />;
     case "text":
       return (
         <Field id={id("body")} label="Text" hint="## Heading · ### Subheading · - bullet · 1. numbered · **bold** · *italic* · blank line = new paragraph · {{name}} = learner’s name · {{class}} = their class">

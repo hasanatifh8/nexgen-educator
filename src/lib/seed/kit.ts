@@ -1,4 +1,4 @@
-import type { Block, Course, Lesson, Module } from "../catalog";
+import type { Block, ChoiceTone, Course, DemoId, Lesson, Module } from "../catalog";
 
 /** Shared builders for seed course content. Type-only imports, so seed files stay free of runtime cycles. */
 export type Content = Pick<Course, "overview" | "outcomes" | "instructor" | "modules">;
@@ -41,5 +41,21 @@ export function kit() {
   };
   const prompt = (body: string, title = "Prompt to copy & paste"): B => ({ type: "prompt", title, body: md(body) });
   const activity = (title: string, body: string): B => ({ type: "activity", title, body: md(body) });
-  return { lesson, mod, text, tip, note, warn, points, scenario, reflect, resource, quiz, prompt, activity };
+  /** Cards are written as `[text, groupIndex, why]`. */
+  const sort = (title: string, prompt: string, groups: string[], items: [string, number, string][]): B => ({
+    type: "sort", title, prompt, groups, items: items.map(([text, group, why]) => ({ text, group, why })),
+  });
+  /** Options are written as `[text, tone, feedback]`. */
+  const choices = (title: string, situation: string, options: [string, ChoiceTone, string][]): B => ({
+    type: "choices", title, situation: md(situation), options: options.map(([text, tone, feedback]) => ({ text, tone, feedback })),
+  });
+  /** Sentences are plain strings (correct) or `[wrong sentence, correct fact]`. */
+  const spot = (title: string, intro: string, sentences: (string | [string, string])[]): B => ({
+    type: "spotMistake", title, intro: md(intro),
+    sentences: sentences.map((x) => (typeof x === "string" ? { text: x, wrong: false, fix: "" } : { text: x[0], wrong: true, fix: x[1] })),
+  });
+  const builder = (title: string, parts: [string, string[]][]): B => ({ type: "promptBuilder", title, parts: parts.map(([label, options]) => ({ label, options })) });
+  const cards = (title: string, list: [string, string][]): B => ({ type: "flashcards", title, cards: list.map(([front, back]) => ({ front, back })) });
+  const demo = (id: DemoId): B => ({ type: "demo", demo: id });
+  return { lesson, mod, text, tip, note, warn, points, scenario, reflect, resource, quiz, prompt, activity, sort, choices, spot, builder, cards, demo };
 }

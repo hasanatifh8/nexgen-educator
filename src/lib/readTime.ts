@@ -7,11 +7,14 @@ import type { Block } from "./catalog";
 export const MIN_READ_SECONDS = 40;
 export const MAX_READ_SECONDS = 60;
 
-const textOf = (b: Block): string =>
-  Object.entries(b)
-    .filter(([k]) => k !== "id" && k !== "type" && k !== "url" && k !== "tone")
-    .map(([, v]) => (Array.isArray(v) ? v.join(" ") : typeof v === "string" ? v : ""))
-    .join(" ");
+const SKIP = new Set(["id", "type", "url", "tone", "demo"]);
+
+/** Every readable string in a block, including those nested in interactive blocks (sort items, flashcards…). */
+const textOf = (v: unknown): string =>
+  typeof v === "string" ? v
+  : Array.isArray(v) ? v.map(textOf).join(" ")
+  : v && typeof v === "object" ? Object.entries(v).filter(([k]) => !SKIP.has(k)).map(([, x]) => textOf(x)).join(" ")
+  : "";
 
 export function minReadSeconds(blocks: Block[]) {
   const words = blocks.map(textOf).join(" ").split(/\s+/).filter(Boolean).length;

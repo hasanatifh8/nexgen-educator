@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
 import { SEED_CATALOG, todayIST, type Block, type Catalog, type Course, type Exam, type Module, type Program } from "./catalog";
 import { EMPTY_CONTENT, SEED_CONTENT } from "./seedContent";
@@ -61,6 +61,37 @@ const PACKS: { id: string; programs: Program[]; courses: Course[] }[] = [
  */
 const CONTENT_UPDATES: { id: string; edits: ContentEdit[] }[] = [{ id: "personalised-stories-2026-12", edits: PERSONALISED_STORIES }];
 
+/** Order-independent JSON (Postgres jsonb does not keep key order), hashed: tells whether stored content is unchanged. */
+const canonical = (v: unknown): string =>
+  Array.isArray(v) ? `[${v.map(canonical).join(",")}]`
+  : v && typeof v === "object"
+    ? `{${Object.entries(v).filter(([, x]) => x !== undefined).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, x]) => `${JSON.stringify(k)}:${canonical(x)}`).join(",")}}`
+    : JSON.stringify(v);
+const fingerprint = (v: unknown) => createHash("sha256").update(canonical(v)).digest("hex").slice(0, 32);
+const courseText = (c: Course) => ({ blurb: c.blurb, hours: c.hours, overview: c.overview, outcomes: c.outcomes, modules: c.modules });
+const programText = (p: Program) => ({ description: p.description, exam: p.exam });
+
+/**
+ * One-time rewrites of a whole course (and its program’s description and exam) already in the stored catalog.
+ * Each is replaced only if it still matches the fingerprint of the version it replaces, so admin edits always win.
+ * Lesson ids are kept where a lesson carries on, so learners’ progress is kept.
+ */
+const COURSE_REWRITES: { id: string; course: Course; program: Program; was: { course: string; program: string } }[] = [
+  {
+    id: "ai-explorers-interactive-2026-12",
+    course: JUNIOR_COURSE,
+    program: JUNIOR_PROGRAM,
+    was: { course: "3200f55766c7c2160015cfb343f40109", program: "049e5fb58dfd1fb48ea4bfa3636103ba" },
+  },
+];
+
+function applyCourseRewrite(catalog: Catalog, r: (typeof COURSE_REWRITES)[number]) {
+  const course = catalog.courses.find((c) => c.id === r.course.id);
+  if (course && fingerprint(courseText(course)) === r.was.course) Object.assign(course, structuredClone(courseText(r.course)));
+  const program = catalog.programs.find((p) => p.id === r.program.id);
+  if (program && fingerprint(programText(program)) === r.was.program) Object.assign(program, structuredClone(programText(r.program)));
+}
+
 function applyContentEdits(catalog: Catalog, edits: ContentEdit[]) {
   for (const e of edits) {
     const block = catalog.courses.find((c) => c.id === e.course)?.modules?.flatMap((m) => m.lessons).flatMap((l) => l.blocks).find((b) => b.id === e.block) as
@@ -78,7 +109,7 @@ let packsInstalled = false;
 async function installPacks(raw: Catalog): Promise<Catalog> {
   if (packsInstalled) return raw;
   const installed = (await getJson<string[]>(PACKS_KEY)) ?? [];
-  if ([...PACKS, ...CONTENT_UPDATES].every((p) => installed.includes(p.id))) {
+  if ([...PACKS, ...CONTENT_UPDATES, ...COURSE_REWRITES].every((p) => installed.includes(p.id))) {
     packsInstalled = true;
     return raw;
   }
@@ -93,6 +124,10 @@ async function installPacks(raw: Catalog): Promise<Catalog> {
     for (const update of CONTENT_UPDATES.filter((u) => !done.includes(u.id))) {
       applyContentEdits(catalog, update.edits);
       done.push(update.id);
+    }
+    for (const rewrite of COURSE_REWRITES.filter((r) => !done.includes(r.id))) {
+      applyCourseRewrite(catalog, rewrite);
+      done.push(rewrite.id);
     }
     await setJson(CATALOG_KEY, catalog);
     await setJson(PACKS_KEY, done);
@@ -120,7 +155,7 @@ async function readCatalog(): Promise<Catalog> {
     [structuredClone(INTRO_AI_COURSE), ...structuredClone(SEED_CATALOG.courses), ...PACKS.flatMap((p) => structuredClone(p.courses))],
   );
   await writeCatalog(seeded);
-  await setJson(PACKS_KEY, PACKS.map((p) => p.id));
+  await setJson(PACKS_KEY, [...PACKS.map((p) => p.id), ...COURSE_REWRITES.map((r) => r.id)]);
   return seeded;
 }
 

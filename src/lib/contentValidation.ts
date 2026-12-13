@@ -1,7 +1,15 @@
-import type { Block } from "./catalog";
+import { isDemoId, type Block, type ChoiceTone } from "./catalog";
 
 const MAX_BLOCKS = 80;
 const s = (v: unknown, max: number) => String(v ?? "").trim().slice(0, max + 1);
+const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+const obj = (v: unknown) => (v && typeof v === "object" ? v : {}) as Record<string, unknown>;
+/** An optional string field nested inside a block (e.g. a sorting card’s explanation). */
+const short = (v: unknown, max: number, label: string) => {
+  const x = s(v, max);
+  if (x.length > max) throw new Error(`${label} must be under ${max} characters.`);
+  return x;
+};
 
 /** Absolute http(s) links, or paths on this site (e.g. /courses/…/diagram.svg) — blocks javascript:, data: and other schemes. */
 export function safeUrl(v: unknown): string | null {
@@ -98,6 +106,76 @@ export function validateBlocks(raw: unknown): { blocks: Block[] } | { error: str
           break;
         case "resource":
           blocks.push({ id, type: "resource", title: long("title", 160, "title"), url: url(true), description: long("description", 400, "description", false) });
+          break;
+        case "sort": {
+          const groups = list(b.groups).map((x) => s(x, 60));
+          if (groups.length < 2 || groups.length > 4 || groups.some((g) => !g || g.length > 60)) throw new Error(`${n}: the sorting game needs 2–4 groups, each under 60 characters.`);
+          const items = list(b.items).map((raw, j) => {
+            const it = obj(raw);
+            const text = s(it.text, 200);
+            const group = Number(it.group);
+            if (!text || text.length > 200) throw new Error(`${n}: card ${j + 1} needs text under 200 characters.`);
+            if (!Number.isInteger(group) || group < 0 || group >= groups.length) throw new Error(`${n}: choose the right group for card ${j + 1}.`);
+            return { text, group, why: short(it.why, 500, `${n}: card ${j + 1}’s explanation`) };
+          });
+          if (items.length < 2 || items.length > 20) throw new Error(`${n}: the sorting game needs 2–20 cards.`);
+          blocks.push({ id, type: "sort", title: long("title", 120, "title"), prompt: long("prompt", 500, "instructions", false), groups, items });
+          break;
+        }
+        case "choices": {
+          const options = list(b.options).map((raw, j) => {
+            const o = obj(raw);
+            const text = s(o.text, 300);
+            if (!text || text.length > 300) throw new Error(`${n}: choice ${j + 1} needs text under 300 characters.`);
+            const tone: ChoiceTone = o.tone === "best" || o.tone === "okay" ? o.tone : "risky";
+            return { text, tone, feedback: short(o.feedback, 800, `${n}: choice ${j + 1}’s feedback`) };
+          });
+          if (options.length < 2 || options.length > 6) throw new Error(`${n}: add 2–6 choices.`);
+          if (!options.some((o) => o.tone === "best")) throw new Error(`${n}: mark at least one choice as the best one.`);
+          blocks.push({ id, type: "choices", title: long("title", 120, "title"), situation: long("situation", 2000, "situation"), options });
+          break;
+        }
+        case "spotMistake": {
+          const sentences = list(b.sentences).map((raw, j) => {
+            const x = obj(raw);
+            const text = s(x.text, 400);
+            if (!text || text.length > 400) throw new Error(`${n}: sentence ${j + 1} needs text under 400 characters.`);
+            const wrong = x.wrong === true;
+            return { text, wrong, fix: wrong ? short(x.fix, 500, `${n}: sentence ${j + 1}’s correction`) : "" };
+          });
+          if (sentences.length < 2 || sentences.length > 20) throw new Error(`${n}: add 2–20 sentences.`);
+          if (!sentences.some((x) => x.wrong)) throw new Error(`${n}: mark at least one sentence as wrong.`);
+          blocks.push({ id, type: "spotMistake", title: long("title", 120, "title"), intro: long("intro", 1000, "introduction", false), sentences });
+          break;
+        }
+        case "promptBuilder": {
+          const parts = list(b.parts).map((raw, j) => {
+            const p = obj(raw);
+            const label = s(p.label, 80);
+            const options = list(p.options).map((o) => s(o, 300)).filter(Boolean);
+            if (!label || label.length > 80) throw new Error(`${n}: row ${j + 1} needs a label under 80 characters.`);
+            if (options.length < 1 || options.length > 8 || options.some((o) => o.length > 300)) throw new Error(`${n}: row ${j + 1} needs 1–8 options, each under 300 characters.`);
+            return { label, options };
+          });
+          if (parts.length < 1 || parts.length > 8) throw new Error(`${n}: the prompt builder needs 1–8 rows.`);
+          blocks.push({ id, type: "promptBuilder", title: long("title", 120, "title"), parts });
+          break;
+        }
+        case "flashcards": {
+          const cards = list(b.cards).map((raw, j) => {
+            const c = obj(raw);
+            const front = s(c.front, 200);
+            const back = s(c.back, 600);
+            if (!front || front.length > 200 || !back || back.length > 600) throw new Error(`${n}: card ${j + 1} needs a front (under 200 characters) and a back (under 600).`);
+            return { front, back };
+          });
+          if (cards.length < 1 || cards.length > 30) throw new Error(`${n}: add 1–30 flashcards.`);
+          blocks.push({ id, type: "flashcards", title: long("title", 120, "title"), cards });
+          break;
+        }
+        case "demo":
+          if (!isDemoId(b.demo)) throw new Error(`${n}: choose a demo.`);
+          blocks.push({ id, type: "demo", demo: b.demo });
           break;
         default:
           return { error: `${n}: unknown block type.` };

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import type { Audience, Block } from "@/lib/catalog";
 import { videoEmbedUrl } from "@/lib/lessonTemplates";
 import { IconAlert, IconArrowRight, IconCheck, IconImage, IconInfo, IconLightbulb, IconLink, IconPencil, IconPlay, IconSparkles, IconX } from "../Icons";
+import Demo from "./Demos";
+import { Choices, Flashcards, PromptBuilder, SortGame, SpotMistake } from "./Interactive";
 import RichText from "./RichText";
 
 /** Card labels written for each audience: “in class” suits teachers, not engineers. */
@@ -277,6 +279,24 @@ export function BlockView({ block, storagePrefix, audience = "teachers" }: { blo
 
     case "activity":
       return <Activity block={block} storageKey={storagePrefix ? `${storagePrefix}:${block.id}` : undefined} label={labels.activity} />;
+
+    case "sort":
+      return <SortGame block={block} />;
+
+    case "choices":
+      return <Choices block={block} />;
+
+    case "spotMistake":
+      return <SpotMistake block={block} />;
+
+    case "promptBuilder":
+      return <PromptBuilder block={block} />;
+
+    case "flashcards":
+      return <Flashcards block={block} />;
+
+    case "demo":
+      return <Demo demo={block.demo} />;
 
     case "resource":
       return (

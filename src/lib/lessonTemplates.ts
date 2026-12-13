@@ -16,6 +16,28 @@ export const BLOCK_TYPES: Record<BlockType, { label: string; description: string
   activity: { label: "Try it in class", description: "Hands-on practice task", create: () => ({ id: uid(), type: "activity", title: "", body: "" }) },
   code: { label: "Code", description: "Source code with a Copy button", create: () => ({ id: uid(), type: "code", title: "main.py", language: "python", body: "" }) },
   resource: { label: "Resource link", description: "Download or external reading", create: () => ({ id: uid(), type: "resource", title: "", url: "", description: "" }) },
+  sort: {
+    label: "Sorting game",
+    description: "Learners sort cards into groups, with feedback",
+    create: () => ({ id: uid(), type: "sort", title: "", prompt: "", groups: ["", ""], items: [{ text: "", group: 0, why: "" }, { text: "", group: 1, why: "" }] }),
+  },
+  choices: {
+    label: "What would you do?",
+    description: "A situation with choices that each give feedback",
+    create: () => ({ id: uid(), type: "choices", title: "", situation: "", options: [{ text: "", tone: "best", feedback: "" }, { text: "", tone: "risky", feedback: "" }] }),
+  },
+  spotMistake: {
+    label: "Spot the mistake",
+    description: "An AI answer with wrong sentences to find",
+    create: () => ({ id: uid(), type: "spotMistake", title: "", intro: "", sentences: [{ text: "", wrong: false, fix: "" }, { text: "", wrong: true, fix: "" }] }),
+  },
+  promptBuilder: {
+    label: "Prompt builder",
+    description: "Learners assemble a prompt from pieces",
+    create: () => ({ id: uid(), type: "promptBuilder", title: "", parts: [{ label: "Who I am", options: [""] }] }),
+  },
+  flashcards: { label: "Flashcards", description: "Flip cards for key words", create: () => ({ id: uid(), type: "flashcards", title: "", cards: [{ front: "", back: "" }] }) },
+  demo: { label: "Interactive demo", description: "A built-in hands-on demonstration", create: () => ({ id: uid(), type: "demo", demo: "train-robot" }) },
 };
 
 export type LessonTemplate = { id: string; name: string; description: string; minutes: number; blocks: () => Block[] };

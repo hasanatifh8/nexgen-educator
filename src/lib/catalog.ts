@@ -83,7 +83,34 @@ export type Block =
   /** A hands-on task to try in class; learners can mark it as tried. */
   | { id: string; type: "activity"; title: string; body: string }
   /** Source code shown verbatim in a monospace panel with a Copy button. `title` is usually a file name. */
-  | { id: string; type: "code"; title: string; language: string; body: string };
+  | { id: string; type: "code"; title: string; language: string; body: string }
+  /** A card-sorting game: each item belongs in one group (`group` is its index); learners get feedback card by card. */
+  | { id: string; type: "sort"; title: string; prompt: string; groups: string[]; items: SortItem[] }
+  /** “What would you do?” — every option has its own feedback; `tone` says how good a choice it is. */
+  | { id: string; type: "choices"; title: string; situation: string; options: ChoiceOption[] }
+  /** An AI answer split into sentences; learners tap the ones they think are wrong, then check. */
+  | { id: string; type: "spotMistake"; title: string; intro: string; sentences: MistakeSentence[] }
+  /** Learners pick one option per part to assemble a prompt, then copy it. */
+  | { id: string; type: "promptBuilder"; title: string; parts: PromptPart[] }
+  /** Flip cards: a word or question on the front, its meaning or answer on the back. */
+  | { id: string; type: "flashcards"; title: string; cards: Flashcard[] }
+  /** One of the built-in interactive demonstrations listed in DEMOS. */
+  | { id: string; type: "demo"; demo: DemoId };
+
+export type SortItem = { text: string; group: number; why: string };
+export type ChoiceTone = "best" | "okay" | "risky";
+export type ChoiceOption = { text: string; tone: ChoiceTone; feedback: string };
+export type MistakeSentence = { text: string; wrong: boolean; fix: string };
+export type PromptPart = { label: string; options: string[] };
+export type Flashcard = { front: string; back: string };
+
+/** Built-in interactive demonstrations an author can drop into any lesson. */
+export const DEMOS = {
+  "train-robot": { label: "Teach a robot to spot mangoes", description: "Learners train a tiny AI with examples and watch it get things wrong — and better." },
+  "next-word": { label: "Guess the next word", description: "Learners see how a chatbot picks the most likely next word — and why that can be confidently wrong." },
+} as const;
+export type DemoId = keyof typeof DEMOS;
+export const isDemoId = (v: unknown): v is DemoId => typeof v === "string" && Object.prototype.hasOwnProperty.call(DEMOS, v);
 
 export type BlockType = Block["type"];
 export type Lesson = { id: string; title: string; minutes: number; blocks: Block[] };
