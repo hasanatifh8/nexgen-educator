@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition, type ReactNode } from "react";
+import { useDeferredValue, useState, useTransition, type ReactNode } from "react";
 import { IconCheck, IconMail, IconTag } from "@/components/Icons";
 import { formatINR } from "@/lib/catalog";
 import { discountedFee } from "@/lib/enrollment";
+import { outreachEmailHtml, type OutreachBrand } from "@/lib/outreach/emailHtml";
 import { PLACEHOLDERS, fillTemplate, suggestCode, type OutreachEmail, type OutreachErrors, type OutreachInput } from "@/lib/outreach/types";
 import { Field, FormError, inputCls } from "../fields";
 import { saveOutreachAction, sendOutreachAction } from "./actions";
@@ -11,15 +12,22 @@ import type { OutreachCourse } from "./data";
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 
-/** Turns web links in the preview into links, like the sent email. */
-function Linked({ text }: { text: string }) {
-  const parts = text.split(/(https?:\/\/[^\s)]+)/g);
+/** The real email HTML in a frame, sized to its content. Links open in a new tab. */
+function EmailFrame({ html }: { html: string }) {
+  const [height, setHeight] = useState(900);
+  const doc = html.replace("<head>", '<head><base target="_blank">');
   return (
-    <>
-      {parts.map((p, i) =>
-        /^https?:\/\//.test(p) ? <a key={i} href={p.replace(/[.,;:!?]+$/, "")} target="_blank" rel="noreferrer" className="text-sky-700 underline">{p}</a> : <span key={i}>{p}</span>,
-      )}
-    </>
+    <iframe
+      title="Email preview"
+      srcDoc={doc}
+      sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      onLoad={(e) => {
+        const d = e.currentTarget.contentDocument;
+        if (d) setHeight(d.documentElement.scrollHeight);
+      }}
+      style={{ height }}
+      className="block w-full border-0"
+    />
   );
 }
 
@@ -31,8 +39,9 @@ function Notice({ tone, children }: { tone: "ok" | "info"; children: ReactNode }
   );
 }
 
-export default function OutreachEditor({ initial, savedId, courses, emails: initialEmails = [], codeUses }: {
+export default function OutreachEditor({ initial, savedId, courses, brand, emails: initialEmails = [], codeUses }: {
   initial: OutreachInput;
+  brand: OutreachBrand;
   savedId?: string;
   courses: OutreachCourse[];
   emails?: OutreachEmail[];
@@ -61,6 +70,8 @@ export default function OutreachEditor({ initial, savedId, courses, emails: init
   const vars = { college: v.college || "{college}", short: v.shortName || "{short}", city: v.city || "{city}", percent: v.percent, code: v.promoCode || "{code}", link: course?.link ?? "{link}" };
   const subject = fillTemplate(v.subject, vars);
   const body = fillTemplate(v.message, vars);
+  // Typing stays smooth: the frame re-renders a beat behind the form.
+  const previewHtml = useDeferredValue(outreachEmailHtml({ message: body, subject, brand, courseId: v.courseId, courseLink: course?.link ?? "" }));
 
   const save = async () => {
     setError(undefined);
@@ -203,8 +214,8 @@ export default function OutreachEditor({ initial, savedId, courses, emails: init
             <p className="mt-1 font-semibold text-navy-900">{subject}</p>
             <p className="text-xs text-slate-500">To: {v.to || "—"}{v.cc ? ` · CC: ${v.cc}` : ""}</p>
           </div>
-          <div className="max-h-[70vh] overflow-y-auto px-5 py-4 text-sm leading-relaxed whitespace-pre-wrap text-slate-800">
-            <Linked text={body} />
+          <div className="max-h-[75vh] overflow-y-auto bg-slate-100">
+            <EmailFrame html={previewHtml} />
           </div>
         </div>
 

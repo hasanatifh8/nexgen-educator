@@ -10,14 +10,14 @@ import ConfirmDelete from "../../ConfirmDelete";
 import { AccessDenied, adminSkeleton } from "../../ui";
 import OutreachEditor from "../OutreachEditor";
 import { deleteOutreachAction } from "../actions";
-import { outreachCourses } from "../data";
+import { outreachBrand, outreachCourses } from "../data";
 
 type P = PageProps<"/admin/outreach/[id]">;
 
 async function EditOutreach({ params }: { params: P["params"] }) {
   const { id } = await params;
   if (!(await requireAdmin(`/admin/outreach/${id}`))) return <AccessDenied />;
-  const [o, catalog] = await Promise.all([getOutreach(id), getCatalog()]);
+  const [o, catalog, brand] = await Promise.all([getOutreach(id), getCatalog(), outreachBrand()]);
   if (!o) notFound();
   const promo = await getPromoCode(o.promoCode);
   const { emails, createdAt, to, cc, college, shortName, city, courseId, percent, promoCode, codeExpiresOn, maxUses, subject, message } = o;
@@ -39,6 +39,7 @@ async function EditOutreach({ params }: { params: P["params"] }) {
           savedId={o.id}
           initial={{ ...rest, to: to.join(", "), cc: cc.join(", ") }}
           courses={outreachCourses(catalog)}
+          brand={brand}
           emails={emails}
           codeUses={promo ? { uses: promo.uses, maxUses: promo.maxUses } : undefined}
         />

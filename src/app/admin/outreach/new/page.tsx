@@ -5,11 +5,12 @@ import { requireAdmin } from "@/lib/dal";
 import { DEFAULT_MESSAGE, DEFAULT_SUBJECT, type OutreachInput } from "@/lib/outreach/types";
 import { AccessDenied, AdminTitle, adminSkeleton } from "../../ui";
 import OutreachEditor from "../OutreachEditor";
-import { DEFAULT_OUTREACH_COURSE, outreachCourses } from "../data";
+import { DEFAULT_OUTREACH_COURSE, outreachBrand, outreachCourses } from "../data";
 
 async function NewOutreach() {
   if (!(await requireAdmin("/admin/outreach/new"))) return <AccessDenied />;
-  const courses = outreachCourses(await getCatalog());
+  const [catalog, brand] = await Promise.all([getCatalog(), outreachBrand()]);
+  const courses = outreachCourses(catalog);
   const initial: OutreachInput = {
     college: "",
     shortName: "",
@@ -31,7 +32,7 @@ async function NewOutreach() {
         <AdminTitle title="Email a college" subtitle="Type the college’s details. The promo code, subject and email fill in as you type. The code is created when you send, and works only for the chosen course." />
       </div>
       <div className="mt-6">
-        <OutreachEditor initial={initial} courses={courses} />
+        <OutreachEditor initial={initial} courses={courses} brand={brand} />
       </div>
     </>
   );

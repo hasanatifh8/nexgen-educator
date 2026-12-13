@@ -3,13 +3,13 @@
 import { redirect } from "next/navigation";
 import { getCatalog } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
-import { outreachEmailHtml } from "@/lib/emails";
 import { sendMail } from "@/lib/mailer";
+import { outreachEmailHtml, outreachTextFooter } from "@/lib/outreach/emailHtml";
 import { deleteOutreach, getOutreach, recordOutreachEmail, saveOutreach } from "@/lib/outreach/store";
 import { cleanOutreach, validateOutreach, type OutreachEmail, type OutreachErrors, type OutreachInput } from "@/lib/outreach/types";
 import { createPromoCode, getPromoCode, type PromoCode } from "@/lib/promo";
 import { getSettings } from "@/lib/settings";
-import { outreachCourses, renderOutreach } from "./data";
+import { courseLink, outreachBrand, outreachCourses, renderOutreach } from "./data";
 
 async function assertAdmin() {
   const user = await getCurrentUser();
@@ -73,8 +73,9 @@ export async function sendOutreachAction(id: string): Promise<SendOutreachResult
   }
 
   const { subject, text } = renderOutreach(o);
-  const { supportEmail } = await getSettings();
-  const result = await sendMail({ to: o.to, cc: o.cc, subject, text, html: outreachEmailHtml(text), replyTo: supportEmail || admin.email });
+  const [{ supportEmail }, brand] = await Promise.all([getSettings(), outreachBrand()]);
+  const html = outreachEmailHtml({ message: text, subject, brand, courseId: o.courseId, courseLink: courseLink(o.courseId) });
+  const result = await sendMail({ to: o.to, cc: o.cc, subject, text: `${text}\n\n${outreachTextFooter(brand)}`, html, replyTo: supportEmail || admin.email });
   if (!result.ok) return result;
   if (!result.sent) return { ok: true, sent: false, codeCreated };
 
