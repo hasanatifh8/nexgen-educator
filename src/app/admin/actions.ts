@@ -37,7 +37,8 @@ async function assertAdmin() {
   return user;
 }
 
-const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
+// Browsers send textarea line breaks as \r\n; store plain \n so saving a form never changes text by itself.
+const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").replace(/\r\n?/g, "\n").trim();
 
 // --- Programs ----------------------------------------------------------------
 
@@ -81,7 +82,7 @@ export async function saveCourseAction(_prev: FormState, fd: FormData): Promise<
   const blurb = str(fd, "blurb");
   const enrolled = str(fd, "enrolled");
   const hours = Number(str(fd, "hours"));
-  const overview = String(fd.get("overview") ?? "").trim();
+  const overview = str(fd, "overview");
   const outcomes = String(fd.get("outcomes") ?? "").split("\n").map((l) => l.replace(/^[-*•]\s*/, "").trim()).filter(Boolean);
   const instructorName = str(fd, "instructorName");
   const instructorTitle = str(fd, "instructorTitle");

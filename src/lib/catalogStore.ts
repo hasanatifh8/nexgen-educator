@@ -61,12 +61,15 @@ const PACKS: { id: string; programs: Program[]; courses: Course[] }[] = [
  */
 const CONTENT_UPDATES: { id: string; edits: ContentEdit[] }[] = [{ id: "personalised-stories-2026-12", edits: PERSONALISED_STORIES }];
 
-/** Order-independent JSON (Postgres jsonb does not keep key order), hashed: tells whether stored content is unchanged. */
+/**
+ * Order-independent JSON (Postgres jsonb does not keep key order), hashed: tells whether stored content is unchanged.
+ * Ignores \r, because an admin form save turns every line break into \r\n without changing any words.
+ */
 const canonical = (v: unknown): string =>
   Array.isArray(v) ? `[${v.map(canonical).join(",")}]`
   : v && typeof v === "object"
     ? `{${Object.entries(v).filter(([, x]) => x !== undefined).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, x]) => `${JSON.stringify(k)}:${canonical(x)}`).join(",")}}`
-    : JSON.stringify(v);
+    : JSON.stringify(typeof v === "string" ? v.replace(/\r/g, "") : v);
 const fingerprint = (v: unknown) => createHash("sha256").update(canonical(v)).digest("hex").slice(0, 32);
 const courseText = (c: Course) => ({ blurb: c.blurb, hours: c.hours, overview: c.overview, outcomes: c.outcomes, modules: c.modules });
 const programText = (p: Program) => ({ description: p.description, exam: p.exam });
@@ -76,13 +79,13 @@ const programText = (p: Program) => ({ description: p.description, exam: p.exam 
  * Each is replaced only if it still matches the fingerprint of the version it replaces, so admin edits always win.
  * Lesson ids are kept where a lesson carries on, so learners’ progress is kept.
  */
+const AI_EXPLORERS_WAS = { course: "3200f55766c7c2160015cfb343f40109", program: "049e5fb58dfd1fb48ea4bfa3636103ba" };
 const COURSE_REWRITES: { id: string; course: Course; program: Program; was: { course: string; program: string } }[] = [
-  {
-    id: "ai-explorers-interactive-2026-12",
-    course: JUNIOR_COURSE,
-    program: JUNIOR_PROGRAM,
-    was: { course: "3200f55766c7c2160015cfb343f40109", program: "049e5fb58dfd1fb48ea4bfa3636103ba" },
-  },
+  { id: "ai-explorers-interactive-2026-12", course: JUNIOR_COURSE, program: JUNIOR_PROGRAM, was: AI_EXPLORERS_WAS },
+  // Runs the same rewrite again where the first pass skipped the course only because an admin had saved the
+  // course form (e.g. to set a price), which turned its overview's line breaks into \r\n. Already-updated
+  // courses and programs no longer match the old fingerprint, so this changes nothing for them.
+  { id: "ai-explorers-interactive-2026-12-retry", course: JUNIOR_COURSE, program: JUNIOR_PROGRAM, was: AI_EXPLORERS_WAS },
 ];
 
 function applyCourseRewrite(catalog: Catalog, r: (typeof COURSE_REWRITES)[number]) {
