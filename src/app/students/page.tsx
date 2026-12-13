@@ -55,7 +55,7 @@ const STEPS = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Is it free?", "Registration is free, and the student courses listed here are free to start. If a course has a fee, it is shown clearly on the course page before you enroll."],
+  ["Is it free?", "Signing up is free. Each course has a small fee, shown on its card above and on the course page, plus 18% GST. You see the full amount before you pay, and nothing is charged until you choose to enroll."],
   ["Do I need my parent’s permission?", "If you are under 18, yes. When you sign up, we email your parent or guardian a link to approve your account. You can start learning as soon as they approve."],
   ["What information do you keep?", "Your name, email, date of birth, school or college details, and your lesson progress and exam results — only to run your account and issue certificates. We never ask students for ID documents, and we never show ads or sell data."],
   ["Isn’t using AI for studies cheating?", "Not when you use it the right way. Our courses teach you to use AI to understand, practise and get feedback — and to write your own answers and follow your school’s rules."],
