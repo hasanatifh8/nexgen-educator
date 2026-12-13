@@ -171,7 +171,7 @@ const classBand = (title: string): [number, number] | null => {
 };
 
 const AUDIENCE_FIT: Record<Exclude<FinderWho, "teacher">, Audience> = { school: "school", college: "college", developer: "engineers" };
-const AUDIENCE_REASON: Record<Audience, string> = { teachers: "Made for teachers", school: "Made for school students", college: "Made for college students", engineers: "Made for engineers & developers" };
+const AUDIENCE_REASON: Record<Audience, string> = { teachers: "Made for teachers", school: "Made for school students", college: "Made for college students", engineers: "Made for tech careers" };
 
 function recommendForLearners<C extends Rec>(courses: C[], a: Required<FinderAnswers>): Recommendation<C>[] {
   const who = a.who as Exclude<FinderWho, "teacher">;

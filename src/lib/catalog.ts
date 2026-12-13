@@ -7,7 +7,7 @@ export type Category = (typeof CATEGORIES)[number];
 
 /** Who a course is for. It follows the programme’s category, so admins set it by choosing the category. */
 export type Audience = "teachers" | "school" | "college" | "engineers";
-export const AUDIENCE_LABEL: Record<Audience, string> = { teachers: "Teachers", school: "School students (Classes 6–12)", college: "College students", engineers: "Engineering students & developers" };
+export const AUDIENCE_LABEL: Record<Audience, string> = { teachers: "Teachers", school: "School students (Classes 6–12)", college: "College students", engineers: "Tech careers — engineering & IT students, developers, job seekers" };
 export const audienceOf = (category: string): Audience =>
   category === "AI for School Students" ? "school" : category === "AI for College Students" ? "college" : category === "AI Engineering" ? "engineers" : "teachers";
 /** The sign-up form that fits a course’s audience (see /register?as=…). */

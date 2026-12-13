@@ -11,9 +11,9 @@ import { getPublicCatalog } from "@/lib/catalogStore";
 import { SHIP_AI_COURSE, SHIP_AI_TAGLINES } from "@/lib/seed/shipAi";
 
 export const metadata: Metadata = {
-  title: "Ship AI: Zero to Production — AI engineering for B.Tech students & developers",
+  title: "Ship AI: Zero to Production — AI engineering for tech careers",
   description:
-    "Stop building demos. Start shipping AI. A hands-on production AI engineering course for B.Tech, BCA and MCA students and junior developers: FastAPI, structured outputs, hybrid RAG, agents, MCP, evals, guardrails, Docker, streaming and cost engineering.",
+    "Stop building demos. Start shipping AI. A hands-on production AI engineering course for B.E., B.Tech, BCA and MCA students, working professionals and job seekers: FastAPI, structured outputs, hybrid RAG, agents, MCP, evals, guardrails, Docker, streaming and cost engineering.",
   alternates: { canonical: "/engineering" },
 };
 
@@ -48,9 +48,10 @@ const MODULES = [
 const STACK = ["Python 3.12", "FastAPI", "Pydantic v2", "httpx · asyncio", "tenacity", "pgvector", "BM25 · RRF", "Cross-encoders", "LangGraph", "MCP", "DeepEval · Ragas", "OpenTelemetry", "Redis", "Docker", "Server-Sent Events", "GitHub Actions"];
 
 const FOR = [
-  "B.Tech students in CSE, IT, ECE, EEE and allied branches",
+  "B.E. and B.Tech students in CSE, IT, ECE, EEE and allied branches",
   "BCA and MCA students",
-  "Junior developers moving into AI engineering roles",
+  "Working professionals moving into AI engineering roles",
+  "Job seekers who want a real AI project to show in interviews",
   "Anyone who knows basic Python and has called an API before",
 ];
 
@@ -118,7 +119,7 @@ export default function EngineeringPage() {
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:px-8 lg:pt-24">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-cyan-200">
-                <IconSparkles className="h-4 w-4 text-accent" /> For B.Tech · BCA · MCA · junior developers
+                <IconSparkles className="h-4 w-4 text-accent" /> For B.E. · B.Tech · BCA · MCA · working professionals · job seekers
               </span>
               <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
                 Ship AI: <span className="bg-gradient-to-r from-cyan-300 via-brand-teal to-violet-300 bg-clip-text text-transparent">Zero to Production</span>

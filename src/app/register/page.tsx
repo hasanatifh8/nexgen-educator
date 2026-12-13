@@ -58,7 +58,7 @@ const ASIDE: Record<As, { eyebrow: string; title: string; perks: { icon: typeof 
     note: "Recruiters want evidence. Finish with a project you can show and a certificate anyone can verify.",
   },
   developer: {
-    eyebrow: "For engineers & developers",
+    eyebrow: "For tech careers",
     title: "Stop building demos. Start shipping AI.",
     perks: [
       { icon: IconCode, title: "Production code, not theory", body: "FastAPI, RAG, agents, evals, Docker — 70+ code files you run yourself." },

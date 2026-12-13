@@ -2,15 +2,15 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
-import { IconArrowRight, IconBook, IconCheck, IconShield, IconSparkles } from "@/components/Icons";
+import { IconArrowRight, IconBook, IconCheck, IconCode, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import LearnTestCertify from "@/components/home/LearnTestCertify";
 import { audienceOf, priceShort, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 
 /**
- * The front door: one brand, two audiences. Teachers and students each get their own page
- * (/teachers and /students) with their own story, courses and sign-up.
+ * The front door: one brand, three doors. Teachers, students and tech careers each get their
+ * own page (/teachers, /students, /engineering) with their own story, courses and sign-up.
  */
 
 const DOORS = [
@@ -20,7 +20,7 @@ const DOORS = [
     title: "I’m a teacher",
     body: "Learn to use AI in your classroom step by step, and earn a certificate that schools can verify.",
     points: ["No technical skills needed", "NEP 2020-ready professional development", "QR-verifiable certificate"],
-    cta: "Explore teacher courses",
+    cta: "See teacher courses",
     tone: "from-sky-500/25 to-cyan-400/10 ring-sky-300/30",
     icon: IconBook,
   },
@@ -30,14 +30,23 @@ const DOORS = [
     title: "I’m a student",
     body: "Use AI to study smarter, stay safe and honest, and build future-ready skills.",
     points: ["Classes 6–12 and college tracks", "Parent-approved and safe for under-18s", "Certificate for your portfolio"],
-    cta: "Explore student courses",
+    cta: "See student courses",
     tone: "from-violet-500/30 to-fuchsia-400/10 ring-violet-300/30",
     icon: IconSparkles,
     sub: [
       ["School · Classes 6–12", "/students#school"],
-      ["College · Advanced AI", "/students#college"],
-      ["B.Tech · Ship AI", "/engineering"],
+      ["College · Any degree", "/students#college"],
     ],
+  },
+  {
+    href: "/engineering",
+    eyebrow: "For tech careers",
+    title: "I’m in tech",
+    body: "Studying, already working, or looking for your next job — learn to build and ship real AI.",
+    points: ["B.E. · B.Tech · BCA · MCA", "Working professionals and job seekers", "Real code and industry capstone projects"],
+    cta: "See tech courses",
+    tone: "from-emerald-500/25 to-cyan-400/10 ring-emerald-300/30",
+    icon: IconCode,
   },
 ] as const;
 
@@ -45,6 +54,7 @@ const GROUPS: { audience: Audience; title: string; href: string }[] = [
   { audience: "teachers", title: "Popular with teachers", href: "/teachers" },
   { audience: "school", title: "For school students", href: "/students#school" },
   { audience: "college", title: "For college students", href: "/students#college" },
+  { audience: "engineers", title: "For tech careers", href: "/engineering" },
 ];
 
 async function CourseGroups() {
@@ -52,7 +62,7 @@ async function CourseGroups() {
   const { courses } = await getPublicCatalog();
   const open = courses.filter((c) => !c.launch);
   return (
-    <div className="mt-12 grid gap-6 lg:grid-cols-3">
+    <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
       {GROUPS.map((g) => {
         const list = open.filter((c) => audienceOf(c.category) === g.audience).slice(0, 3);
         return (
@@ -104,7 +114,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+            <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
               {DOORS.map((d) => {
                 const Icon = d.icon;
                 return (
@@ -123,7 +133,7 @@ export default function Home() {
                         ))}
                       </div>
                     )}
-                    <Link href={d.href} className="btn-primary mt-6 py-3.5 text-base">{d.cta} <IconArrowRight className="h-4 w-4" /></Link>
+                    <Link href={d.href} className="btn-primary mt-6 py-3.5 text-base whitespace-nowrap lg:px-4">{d.cta} <IconArrowRight className="h-4 w-4" /></Link>
                   </div>
                 );
               })}
@@ -142,8 +152,8 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow">Courses</span>
-              <h2 className="section-title mt-4">Something for every classroom</h2>
-              <p className="section-lede">From a teacher’s first steps with AI to production AI engineering for B.Tech students.</p>
+              <h2 className="section-title mt-4">Something for every learner</h2>
+              <p className="section-lede">From a teacher’s first steps with AI to shipping production AI in a tech job.</p>
             </div>
             <Suspense fallback={<div className="mt-12 h-80 animate-pulse rounded-2xl bg-white" />}>
               <CourseGroups />
@@ -159,7 +169,7 @@ export default function Home() {
             <div className="relative grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-navy-900 to-cyan-950 p-6 text-white sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:p-12">
               <div className="bg-grid absolute inset-0" aria-hidden="true" />
               <div className="relative">
-                <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-cyan-300 uppercase"><IconSparkles className="h-4 w-4" /> New · For B.Tech, BCA, MCA &amp; junior developers</p>
+                <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-cyan-300 uppercase"><IconSparkles className="h-4 w-4" /> New · For tech careers: B.E., B.Tech, BCA, MCA, professionals &amp; job seekers</p>
                 <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl">Ship AI: Zero to Production</h2>
                 <p className="mt-2 font-display text-xl font-semibold text-cyan-200">Stop building demos. Start shipping AI.</p>
                 <p className="mt-3 max-w-xl text-slate-300">FastAPI, structured outputs, hybrid RAG, agents, MCP, evals, guardrails, Docker and cost engineering — 19 deep lessons, 70+ code files and three industry capstones.</p>

@@ -13,7 +13,7 @@ const AUDIENCES: { key: Audience | "all"; label: string }[] = [
   { key: "teachers", label: "Teachers" },
   { key: "school", label: "School students" },
   { key: "college", label: "College students" },
-  { key: "engineers", label: "Engineers & developers" },
+  { key: "engineers", label: "Tech careers" },
 ];
 type Access = "all" | "free" | "premium" | "soon";
 

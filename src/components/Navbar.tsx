@@ -46,8 +46,8 @@ const COURSE_GROUPS: { title: string; tag: string; tone: string; links: CourseLi
     tag: "Technical",
     tone: "bg-violet-50 text-violet-700 ring-violet-200",
     links: [
-      { label: "For college students", href: "/students#college", blurb: "Learn how AI works and build projects for your portfolio", icon: IconSignal },
-      { label: "For engineers & developers", href: "/engineering", blurb: "Build, ship and scale production AI systems", icon: IconCode },
+      { label: "For college students", href: "/students#college", blurb: "Any degree: understand AI and build your first projects", icon: IconSignal },
+      { label: "For tech careers", href: "/engineering", blurb: "B.E., B.Tech, BCA, MCA, working pros & job seekers: ship production AI", icon: IconCode },
     ],
   },
 ];
