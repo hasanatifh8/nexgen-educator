@@ -6,7 +6,7 @@ import { IconArrowRight, IconBadge, IconCheck, IconShield, IconSparkles } from "
 
 /** Plain-language facts for teachers who are new to online learning. Always true, so safe before there are learner numbers. */
 const credentialFacts = [
-  { value: "₹0", label: "To register and start learning" },
+  { value: "₹0", label: "To register" },
   { value: "10–15 min", label: "Typical lesson length" },
   { value: "Any phone", label: "No laptop or app needed" },
   { value: "Same day", label: "Certificate when you pass" },
@@ -31,13 +31,13 @@ export default function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-slate-300">{HERO.lede}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/register?as=teacher" className="btn-primary px-6 py-3.5 text-base">
-              Start learning free <IconArrowRight className="h-4 w-4" />
-            </Link>
+            <a href="#courses" className="btn-primary px-6 py-3.5 text-base">
+              See courses <IconArrowRight className="h-4 w-4 rotate-90" />
+            </a>
             <Link href="/find-my-course" className="btn-ghost-dark px-6 py-3.5 text-base"><IconSparkles className="h-4 w-4 text-accent" /> Which course suits me?</Link>
           </div>
           <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300">
-            {["No technical skills needed", "Learn at your own pace", "Many courses free"].map((t) => (
+            {["No technical skills needed", "Learn at your own pace", "Free to register"].map((t) => (
               <li key={t} className="flex items-center gap-1.5">
                 <IconCheck className="h-4 w-4 text-brand-teal" /> {t}
               </li>

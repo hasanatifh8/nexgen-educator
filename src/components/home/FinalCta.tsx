@@ -13,11 +13,11 @@ export default function FinalCta() {
           Your students learn something new every day. <span className="text-brand-teal">So can you.</span>
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-          A year from now you’ll wish you had started today. Begin with one free lesson and see how simple it is.
+          A year from now you’ll wish you had started today. Registering is free and takes a minute, so you can look around and see how simple it is.
         </p>
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/register?as=teacher" className="btn-primary px-7 py-3.5 text-base">
-            Start learning free <IconArrowRight className="h-4 w-4" />
+            Register free <IconArrowRight className="h-4 w-4" />
           </Link>
           <Link href="/courses" className="btn-ghost-dark px-7 py-3.5 text-base">See all courses</Link>
         </div>

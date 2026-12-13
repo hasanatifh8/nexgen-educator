@@ -8,6 +8,8 @@ const forTeachers = ({ programs, courses }: Catalog): Catalog => ({
 });
 import { getPublicCatalog } from "@/lib/catalogStore";
 import CourseExplorer from "./CourseExplorer";
+import TeacherCourses from "./TeacherCourses";
+import { toProductCard } from "@/lib/productCard";
 import CredentialShowcase from "./CredentialShowcase";
 import Certificate from "../Certificate";
 import ExamEngine from "../ExamEngine";
@@ -18,6 +20,14 @@ export async function HomeExplorer() {
   await connection();
   const { courses, programs } = forTeachers(await getPublicCatalog());
   return <CourseExplorer courses={courses.map(toCourseOutline)} programs={programs.map(toPublicProgram)} />;
+}
+
+/** Teacher courses as product cards, near the top of /teachers. Courses open for enrollment come first. */
+export async function HomeCourses() {
+  await connection();
+  const { courses, programs } = forTeachers(await getPublicCatalog());
+  const cards = courses.map((c) => toProductCard(c, programs.find((p) => p.id === c.programId)));
+  return <TeacherCourses courses={[...cards.filter((c) => !c.launch), ...cards.filter((c) => c.launch)]} />;
 }
 
 /** Program cards with curriculum path, competencies and a live certificate preview. */

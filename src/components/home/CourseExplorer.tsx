@@ -24,7 +24,7 @@ export default function CourseExplorer({ courses, programs }: { courses: CourseO
             <span className="eyebrow">Explore the catalog</span>
             <h2 className="section-title mt-4">See exactly what you’ll learn</h2>
             <p className="mt-4 text-lg text-slate-600">
-              {listed.length} courses · {lessons} lessons · {programs.filter((p) => p.price === 0).length} free certification programs. Open any course to see its full syllabus.
+              {listed.length} courses · {lessons} lessons{programs.some((p) => p.price === 0) ? ` · ${programs.filter((p) => p.price === 0).length} free certification programs` : ""}. Open any course to see its full syllabus.
             </p>
           </div>
           <div role="tablist" aria-label="Course categories" className="flex gap-2 overflow-x-auto pb-1">

@@ -14,11 +14,11 @@ import FreeAiStrip from "@/components/home/FreeAiStrip";
 import TeacherPersonas from "@/components/home/TeacherPersonas";
 import FinalCta from "@/components/home/FinalCta";
 import FinderCta from "@/components/home/FinderCta";
-import { HomeCredentials, HomeExamEngine, HomeExplorer, SectionSkeleton } from "@/components/home/HomeCatalog";
+import { HomeCourses, HomeCredentials, HomeExamEngine, HomeExplorer, SectionSkeleton } from "@/components/home/HomeCatalog";
 
 /**
  * Story order for the target visitor (an experienced Indian school teacher, anxious about their career and
- * not confident with technology): name the worry → remove the fear → "this is for you" → proof → act.
+ * not confident with technology): show the courses → name the worry → remove the fear → "this is for you" → proof → act.
  */
 export const metadata: Metadata = {
   title: "For teachers — AI training and certification for Indian teachers",
@@ -32,6 +32,10 @@ export default function TeachersHome() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
+        {/* Courses come straight after the hero, so teachers who already know what they want don't have to scroll. */}
+        <Suspense fallback={<SectionSkeleton />}>
+          <HomeCourses />
+        </Suspense>
         <TeacherWorries />
         <ResearchEvidence />
         <FreeAiStrip />

@@ -47,7 +47,7 @@ export const BUILT_FOR_YOU = [
   { title: "Starts from zero", body: "Our beginner courses explain everything in simple English, from what AI is to how to use it safely in class. No technical background needed." },
   { title: "Short lessons that fit your day", body: "Most lessons take 10–15 minutes, so you can learn in a free period or after school, at your own pace." },
   { title: "Works on your phone", body: "No app to install and no laptop needed. Open the website on any smartphone and continue where you stopped." },
-  { title: "Many courses are free", body: "Registration is free and many full courses cost nothing. Paid courses are priced for a teacher’s budget, with no surprise charges." },
+  { title: "Clear, affordable prices", body: "Registration is free. Courses are priced for a teacher’s budget, and you see the full fee with GST before you pay, with no surprise charges." },
   { title: "A real person helps you", body: "Not sure which course to take? Our team calls you, answers your questions and helps you choose — before you pay anything." },
   { title: "You can try again", body: `Didn’t pass the exam the first time? Revise the lessons and try again. You get up to ${EXAM_ATTEMPT_POLICY.maxAttempts} attempts a day.` },
 ] as const;
@@ -57,7 +57,7 @@ export const TEACHER_PERSONAS: { title: string; body: string; finder: FinderAnsw
   { title: "Pre-primary & primary teachers", body: "Play-based, joyful teaching for Playgroup to Class 5, in line with NEP 2020.", finder: { role: "primary", goal: "early" } },
   { title: "Science teachers", body: "Use AI to plan lessons, make worksheets and explain hard topics in Classes 5–10.", finder: { role: "science", goal: "ai" } },
   { title: "English & language teachers", body: "Level reading passages, give feedback faster and build writing skills in Classes 6–12.", finder: { role: "english", goal: "ai" } },
-  { title: "Teachers new to AI", body: "Never used ChatGPT or Gemini? Begin with a free, friendly introduction made for class teachers.", finder: { goal: "ai", level: "new" } },
+  { title: "Teachers new to AI", body: "Never used ChatGPT or Gemini? Begin with a friendly introduction made for class teachers.", finder: { goal: "ai", level: "new" } },
 ];
 
 /** What a hiring committee can actually confirm from one of our credentials — all true of the product today. */

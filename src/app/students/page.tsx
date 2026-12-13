@@ -3,12 +3,14 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
-import { IconArrowRight, IconBadge, IconBook, IconCheck, IconChevronDown, IconClock, IconShield, IconSparkles } from "@/components/Icons";
+import CourseProductCard from "@/components/CourseProductCard";
+import { IconArrowRight, IconBadge, IconBook, IconCheck, IconChevronDown, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import StudentHeroArt from "@/components/students/StudentHeroArt";
-import { audienceOf, formatINR, type Audience } from "@/lib/catalog";
+import { audienceOf, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { onlinePaymentsEnabled } from "@/lib/paymentProvider";
+import { toProductCard } from "@/lib/productCard";
 
 export const metadata: Metadata = {
   title: "For students — learn AI the smart, safe and honest way",
@@ -76,88 +78,18 @@ const COVERS = [
   "from-orange-600 via-rose-500 to-pink-500",
 ];
 
-/** “AI Explorers: … (Classes 6–8)” → the title without the class range, plus “Classes 6–8” for a chip. */
-function splitGrade(title: string) {
-  const m = title.match(/\s*\((Class(?:es)? [^)]+)\)\s*$/);
-  return m ? { name: title.slice(0, m.index).trim(), grade: m[1] } : { name: title, grade: undefined };
-}
-
 async function TrackCourses({ audience }: { audience: Audience }) {
   await connection();
   const { courses, programs } = await getPublicCatalog();
   const list = courses.filter((c) => audienceOf(c.category) === audience);
   if (!list.length) return <p className="mt-6 text-sm text-slate-500">New courses are coming soon.</p>;
   return (
-    <ul className="mt-8 grid gap-6 md:grid-cols-2">
-      {list.map((c, i) => {
-        const { name, grade } = splitGrade(c.title);
-        const program = programs.find((p) => p.id === c.programId);
-        // “Applied AI Practitioner (College)” → “Applied AI Practitioner”: the card already says who it is for.
-        const certificate = program?.title.replace(/\s*\([^)]*\)\s*$/, "");
-        const lessons = c.modules.reduce((n, m) => n + m.lessons.length, 0);
-        const questions = program?.exam.questions.length ?? 0;
-        const stats = [
-          ...(lessons ? [{ Icon: IconBook, value: lessons, label: "lessons" }] : []),
-          { Icon: IconClock, value: c.hours, label: c.hours === 1 ? "hour" : "hours" },
-          ...(questions ? [{ Icon: IconCheck, value: questions, label: "MCQ exam" }] : []),
-        ];
-        return (
-          <li key={c.id}>
-            <Link
-              href={`/courses/${c.id}`}
-              className="group flex h-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-300/50 hover:ring-slate-300"
-            >
-              <div className={`relative overflow-hidden bg-gradient-to-br p-5 text-white ${COVERS[(i + (audience === "college" ? 2 : 0)) % COVERS.length]}`}>
-                <div className="bg-grid absolute inset-0 opacity-60" aria-hidden="true" />
-                <div className="absolute -right-10 -bottom-14 h-44 w-44 rounded-full bg-white/10 transition-transform duration-500 group-hover:scale-110" aria-hidden="true" />
-                <IconSparkles className="absolute top-5 right-5 h-16 w-16 text-white/25 transition-transform duration-500 group-hover:rotate-12" aria-hidden="true" />
-                <div className="relative flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  {grade && <span className="rounded-full bg-white px-2.5 py-1 text-navy-900 shadow-sm">{grade}</span>}
-                  <span className="rounded-full bg-white/15 px-2.5 py-1 ring-1 ring-white/30 backdrop-blur">{c.level}</span>
-                </div>
-                {certificate && (
-                  <div className="relative mt-10 flex items-center gap-2.5">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/15 ring-1 ring-white/30 backdrop-blur"><IconBadge className="h-5 w-5" /></span>
-                    <span className="min-w-0 leading-tight">
-                      <span className="block text-[11px] font-semibold tracking-[0.14em] text-white/75 uppercase">Certificate</span>
-                      <span className="block truncate font-display font-semibold">{certificate}</span>
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              <div className="flex flex-1 flex-col p-6">
-                <p className="font-display text-xl leading-snug font-bold text-navy-900 group-hover:text-brand-ink">{name}</p>
-                <p className="mt-2 mb-5 line-clamp-3 text-sm leading-relaxed text-slate-600">{c.blurb}</p>
-<dl className={`mt-auto grid divide-x divide-slate-200 rounded-2xl bg-slate-50 py-3 text-center ring-1 ring-slate-100 ${stats.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-                  {stats.map(({ Icon, value, label }) => (
-                    <div key={label} className="px-2">
-                      <dd className="flex items-center justify-center gap-1.5 font-display text-lg leading-none font-bold text-navy-900"><Icon className="h-4 w-4 text-brand-ink" />{value}</dd>
-                      <dt className="mt-1.5 text-xs text-slate-500">{label}</dt>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              <div className="flex items-center justify-between gap-4 border-t border-slate-100 bg-slate-50/70 px-6 py-4">
-                {c.launch ? (
-                  <span className="rounded-full bg-violet-100 px-3 py-1 text-sm font-semibold text-violet-700">Coming soon</span>
-                ) : c.price === 0 ? (
-                  <span className="font-display text-2xl font-bold text-emerald-700">Free</span>
-                ) : (
-                  <span className="leading-none">
-                    <span className="font-display text-3xl font-bold tracking-tight text-navy-900">{formatINR(c.price)}</span>
-                    <span className="ml-1 text-sm font-medium text-slate-500">+ GST</span>
-                  </span>
-                )}
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition group-hover:bg-accent-strong">
-                  View course <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </Link>
-          </li>
-        );
-      })}
+    <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      {list.map((c, i) => (
+        <li key={c.id}>
+          <CourseProductCard c={toProductCard(c, programs.find((p) => p.id === c.programId), COVERS[(i + (audience === "college" ? 2 : 0)) % COVERS.length])} />
+        </li>
+      ))}
     </ul>
   );
 }
