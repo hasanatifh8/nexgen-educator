@@ -215,13 +215,16 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/my-learnin
         </Panel>
 
         <div className="min-w-0 space-y-6">
-          <Panel title="Resume upgrade" action={<Pill tone={resume.tone}>{resume.label}</Pill>}>
-            <div className="flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-accent-strong"><IconFile className="h-5 w-5" /></span>
-              <p className="text-sm text-slate-600">{resume.text}</p>
-            </div>
-            <Link href="/my-learning/resume" className="btn-secondary mt-4 w-full py-2.5 text-sm">{resume.label === "Ready" ? "Compare and download" : "View details"}</Link>
-          </Panel>
+          {/* Teachers only: students never upload a CV for us to rewrite. */}
+          {!student && (
+            <Panel title="Resume upgrade" action={<Pill tone={resume.tone}>{resume.label}</Pill>}>
+              <div className="flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-accent-strong"><IconFile className="h-5 w-5" /></span>
+                <p className="text-sm text-slate-600">{resume.text}</p>
+              </div>
+              <Link href="/my-learning/resume" className="btn-secondary mt-4 w-full py-2.5 text-sm">{resume.label === "Ready" ? "Compare and download" : "View details"}</Link>
+            </Panel>
+          )}
 
           <Panel title="Payments" action={<Pill tone={due.length ? "amber" : "green"}>{due.length ? `${due.length} pending` : "All clear"}</Pill>}>
             <div className="flex items-start gap-3">

@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { IconCheck, IconDownload, IconFile, IconLock, IconSparkles } from "@/components/Icons";
 import { isCourseComplete } from "@/lib/access";
+import { isStudent } from "@/lib/accounts";
 import { fmtDate, resumeStage, type ResumeStage } from "@/lib/learner";
 import type { StoredFile } from "@/lib/users";
 import { loadLearner } from "../data";
@@ -47,6 +49,8 @@ function Preview({ kind, file, label, accent }: { kind: "cv" | "resume"; file?: 
 
 async function Resume() {
   const { record: u, catalog } = await loadLearner("/my-learning/resume");
+  // Students never upload a CV, so there is nothing to upgrade.
+  if (isStudent(u)) redirect("/my-learning");
   const stage = resumeStage(u, catalog);
   const at = STEPS.findIndex((s) => s.stage === stage);
   const service = u.resumeService;

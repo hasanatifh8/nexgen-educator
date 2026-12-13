@@ -14,15 +14,21 @@ export const PORTAL_LINKS = [
   { href: "/my-learning/profile", label: "My profile", short: "Profile", icon: IconUser },
 ];
 
+export const RESUME_HREF = "/my-learning/resume";
+
+/** Resume upgrade rewrites the CV teachers upload; students never upload one, so they don't see it. */
+const linksFor = (showResume: boolean) => (showResume ? PORTAL_LINKS : PORTAL_LINKS.filter((l) => l.href !== RESUME_HREF));
+
 const isActive = (pathname: string, href: string) => (href === "/my-learning" ? pathname === href : pathname.startsWith(href));
 
 /** Phones: an app-style tab bar fixed to the bottom of the screen, within thumb reach. */
-export function PortalTabBar() {
+export function PortalTabBar({ showResume = true }: { showResume?: boolean }) {
   const pathname = usePathname();
+  const links = linksFor(showResume);
   return (
     <nav aria-label="Learner portal" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-      <ul className="grid grid-cols-7">
-        {PORTAL_LINKS.map(({ href, short, icon: Icon }) => {
+      <ul className="grid" style={{ gridTemplateColumns: `repeat(${links.length}, minmax(0, 1fr))` }}>
+        {links.map(({ href, short, icon: Icon }) => {
           const active = isActive(pathname, href);
           return (
             <li key={href}>
@@ -44,11 +50,11 @@ export function PortalTabBar() {
   );
 }
 
-export default function PortalNav() {
+export default function PortalNav({ showResume = true }: { showResume?: boolean }) {
   const pathname = usePathname();
   return (
     <nav aria-label="Learner portal sections" className="hidden flex-col gap-1 lg:flex">
-      {PORTAL_LINKS.map(({ href, label, icon: Icon }) => {
+      {linksFor(showResume).map(({ href, label, icon: Icon }) => {
         const active = isActive(pathname, href);
         return (
           <Link

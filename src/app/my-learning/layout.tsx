@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
 import { IconArrowRight, IconLogout, IconShield } from "@/components/Icons";
 import Logo from "@/components/Logo";
+import { isStudent } from "@/lib/accounts";
 import { getCurrentUser } from "@/lib/dal";
 import PortalNav, { PortalTabBar } from "./PortalNav";
 
@@ -24,7 +25,7 @@ export default function PortalLayout({ children }: LayoutProps<"/my-learning">) 
         </div>
         <div className="hidden px-3 pb-3 lg:block lg:flex-1">
           <Suspense fallback={<div className="h-72 rounded-xl bg-white/5" />}>
-            <PortalNav />
+            <SideNav />
           </Suspense>
         </div>
         <div className="hidden space-y-4 p-4 lg:block">
@@ -44,10 +45,24 @@ export default function PortalLayout({ children }: LayoutProps<"/my-learning">) 
         </p>
       </main>
       <Suspense fallback={null}>
-        <PortalTabBar />
+        <TabBar />
       </Suspense>
     </div>
   );
+}
+
+/** Teachers only: students never upload a CV, so Resume upgrade has nothing to work with. */
+async function showResume() {
+  const user = await getCurrentUser();
+  return !user || !isStudent(user);
+}
+
+async function SideNav() {
+  return <PortalNav showResume={await showResume()} />;
+}
+
+async function TabBar() {
+  return <PortalTabBar showResume={await showResume()} />;
 }
 
 async function UserChip() {
