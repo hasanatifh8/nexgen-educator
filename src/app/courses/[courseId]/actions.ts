@@ -1,9 +1,9 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { canAccessCourse } from "@/lib/access";
+import { canAccessCourse, readyExamPath } from "@/lib/access";
 import { allLessons } from "@/lib/catalog";
-import { getCourse } from "@/lib/catalogStore";
+import { getCatalog, getCourse } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
 import { cleanProfile, type LearningProfile } from "@/lib/personalise";
 import { markLessonComplete, savePersonalisation } from "@/lib/users";
@@ -38,7 +38,13 @@ export async function completeLesson(fd: FormData) {
   const done = new Set((await markLessonComplete(user.id, course.id, lessonId)) ?? []);
   // Continue with the next unfinished lesson after this one, then any earlier one that was skipped.
   const next = [...lessons.slice(i + 1), ...lessons.slice(0, i)].find((l) => !done.has(l.id));
-  redirect(next ? `/courses/${course.id}/learn/${next.id}` : `/courses/${course.id}?completed=1`);
+  if (next) redirect(`/courses/${course.id}/learn/${next.id}`);
+
+  // Course finished: straight to the certification exam when it's open to them, else the course page explains what's left.
+  const { courses, programs } = await getCatalog();
+  const program = programs.find((p) => p.id === course.programId);
+  const exam = program && readyExamPath({ ...user, progress: { ...user.progress, [course.id]: [...done] } }, program, courses);
+  redirect(exam || `/courses/${course.id}?completed=1`);
 }
 
 export type PersonaliseResult = { ok: true } | { ok: false; error: string };

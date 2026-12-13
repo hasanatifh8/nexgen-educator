@@ -63,3 +63,16 @@ export function examEligibility(user: AccessUser, programId: string, courses: Co
   if (user.verification.status !== "verified") return { ok: false, reason: "unverified", remaining: [] };
   return { ok: true };
 }
+
+/**
+ * Where to send a learner who has finished a course: the program's exam when they can sit it now
+ * (it has questions, they aren't certified yet, and every course in the program is done), else null.
+ */
+export function readyExamPath(
+  user: AccessUser & { certificates: { programId: string }[] },
+  program: { id: string; exam: { questions: unknown[] } },
+  courses: Course[],
+): string | null {
+  if (!program.exam.questions.length || user.certificates.some((c) => c.programId === program.id)) return null;
+  return examEligibility(user, program.id, courses).ok ? `/certifications/${program.id}/exam` : null;
+}

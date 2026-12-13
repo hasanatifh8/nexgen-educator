@@ -68,6 +68,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
   const finished = prog.total > 0 && prog.count === prog.total;
   const certified = !!user?.certificates.some((c) => c.programId === program.id);
   const exam = user ? examEligibility(user, program.id, courses) : null;
+  const examReady = !certified && program.exam.questions.length > 0 && !!exam?.ok;
   const learnHref = prog.next ? `/courses/${course.id}/learn/${prog.next.id}` : "#";
   // Not open for enrollment yet (learners an admin already assigned can still open it).
   const launch = !unlocked ? course.launch : undefined;
@@ -138,7 +139,15 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                   <div className="h-2.5 rounded-full bg-gradient-to-r from-brand to-brand-teal transition-all" style={{ width: `${prog.percent}%` }} />
                 </div>
                 <p className="mt-2 text-xs text-slate-500">{prog.count} of {prog.total} lessons complete · ~{prog.minutes} min total</p>
-                {prog.total ? (
+                {finished && examReady ? (
+                  // Finished: the exam is the next step; reviewing the lessons is still one click away.
+                  <>
+                    <Link href={`/certifications/${program.id}/exam`} className="btn-primary mt-6 w-full py-3.5 text-base">
+                      <IconTimer className="h-5 w-5" /> Take certification exam
+                    </Link>
+                    <Link href={learnHref} className="mt-3 flex justify-center text-sm font-semibold text-brand-ink hover:underline">Review lessons</Link>
+                  </>
+                ) : prog.total ? (
                   <Link href={learnHref} className="btn-primary mt-6 w-full py-3.5 text-base">
                     <IconPlay className="h-5 w-5" /> {cta}
                   </Link>

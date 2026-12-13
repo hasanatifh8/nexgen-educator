@@ -7,7 +7,7 @@ import LessonContent from "@/components/learn/LessonContent";
 import { courseProgress } from "@/components/learn/progress";
 import { IconArrowRight, IconCheck, IconChevronDown, IconClock } from "@/components/Icons";
 import { audienceOf, type Course } from "@/lib/catalog";
-import { canAccessCourse } from "@/lib/access";
+import { canAccessCourse, readyExamPath } from "@/lib/access";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireUser } from "@/lib/dal";
 import { ORIENTATION_COURSE_ID, ORIENTATION_PROGRAM_ID } from "@/lib/orientation";
@@ -84,6 +84,8 @@ async function LessonView({ params, searchParams }: { params: P["params"]; searc
   const prev = prog.lessons[index - 1];
   const next = prog.lessons[index + 1];
   const isDone = prog.done.has(lesson.id);
+  // On the last lesson of a finished course, point to the exam rather than back to the start.
+  const examPath = !next && isDone ? readyExamPath(user, program, courses) : null;
   // Minimum reading time before “Mark complete” unlocks (not for finished lessons or admins).
   const readSeconds = isDone || user.isAdmin ? 0 : minReadSeconds(lesson.blocks);
   const ticket = readSeconds ? issueReadTicket(user.id, course.id, lesson.id, readSeconds) : "";
@@ -159,6 +161,8 @@ async function LessonView({ params, searchParams }: { params: P["params"]; searc
                   </Link>
                 ) : program.id === ORIENTATION_PROGRAM_ID ? (
                   <Link href={`/certifications/${program.id}/exam`} className="btn-primary px-6 py-3">Take the final quiz <IconArrowRight className="h-4 w-4" /></Link>
+                ) : examPath ? (
+                  <Link href={examPath} className="btn-primary px-6 py-3">Take certification exam <IconArrowRight className="h-4 w-4" /></Link>
                 ) : (
                   <Link href={`/courses/${course.id}`} className="btn-primary px-6 py-3">Back to course overview</Link>
                 )
