@@ -61,6 +61,9 @@ async function PromoCodes({ searchParams }: { searchParams: PageProps<"/admin/pr
                           <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ring-1 ${status[1]}`}>{status[0]}</span>
                         </p>
                         {p.note && <p className="text-xs text-slate-500">{p.note}</p>}
+                        {!!p.courseIds?.length && (
+                          <p className="text-xs font-medium text-brand-ink">Only for: {p.courseIds.map((id) => courseTitle[id] ?? id).join(", ")}</p>
+                        )}
                         <p className="text-xs text-slate-400">
                           Created {fmtDate(p.createdAt)}{p.expiresOn ? ` · valid until ${fmtDate(p.expiresOn)}` : " · no expiry"}
                         </p>

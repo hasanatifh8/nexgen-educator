@@ -234,6 +234,20 @@ export function proposalEmailHtml(message: string): string {
   return `<!doctype html><html><body style="margin:0;padding:24px 16px;background:#ffffff"><div style="max-width:620px;font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1e293b">${paragraphs}</div></body></html>`;
 }
 
+/** A plain personal email (college outreach): paragraphs as written, with web links made clickable. */
+export function outreachEmailHtml(message: string): string {
+  const linkify = (escaped: string) =>
+    escaped.replace(/https?:\/\/[^\s<)]+/g, (url) => {
+      const clean = url.replace(/[.,;:!?]+$/, "");
+      return `<a href="${clean}" style="color:#0369a1">${clean}</a>${url.slice(clean.length)}`;
+    });
+  const paragraphs = message
+    .split(/\n{2,}/)
+    .map((p) => `<p style="margin:0 0 14px">${linkify(escapeHtml(p.trim())).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+  return `<!doctype html><html><body style="margin:0;padding:24px 16px;background:#ffffff"><div style="max-width:620px;font:15px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1e293b">${paragraphs}</div></body></html>`;
+}
+
 // ── Students ────────────────────────────────────────────────────────────────
 
 export function studentWelcomeEmail(firstName: string, brand: Brand, waitingForParent: boolean): Email {

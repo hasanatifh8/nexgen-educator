@@ -68,7 +68,7 @@ export async function startOnlinePaymentAction(courseId: string, promoCode: stri
   let promoIsNew = false;
   if (code && existing?.code === code) promo = existing;
   else if (code) {
-    const r = await checkPromoCode(code);
+    const r = await checkPromoCode(code, course.id);
     if (!r.ok) return { ok: false, error: `${r.error} Remove it to pay the full fee.`, promoError: true };
     promo = r.promo;
     promoIsNew = true;

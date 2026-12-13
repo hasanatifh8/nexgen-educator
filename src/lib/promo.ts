@@ -19,6 +19,8 @@ export type PromoCode = {
   uses: number;
   /** Who or what the code is for, e.g. “Jack’s referrals”. Admin-only. */
   note?: string;
+  /** Only these courses accept the code (e.g. a college's code for Ship AI); none = every paid course. */
+  courseIds?: string[];
   createdAt: string;
 };
 
@@ -35,19 +37,24 @@ const todayIST = () => new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString()
 
 export type PromoCheck = { ok: true; promo: AppliedPromo } | { ok: false; error: string };
 
-/** Checks a code a learner typed. Does not count a use — see recordPromoUse. */
-export async function checkPromoCode(raw: string): Promise<PromoCheck> {
+export async function getPromoCode(code: string) {
+  return (await readAll()).find((p) => p.code === code);
+}
+
+/** Checks a code a learner typed for a course. Does not count a use — see recordPromoUse. */
+export async function checkPromoCode(raw: string, courseId: string): Promise<PromoCheck> {
   const code = normalizePromoCode(raw);
   if (!code) return { ok: false, error: "Enter a promo code." };
   const promo = PROMO_CODE_RE.test(code) ? (await readAll()).find((p) => p.code === code) : undefined;
   if (!promo || !promo.active) return { ok: false, error: "This promo code is not valid." };
   if (promo.expiresOn && promo.expiresOn < todayIST()) return { ok: false, error: "This promo code has expired." };
   if (promo.maxUses && promo.uses >= promo.maxUses) return { ok: false, error: "This promo code has reached its usage limit." };
+  if (promo.courseIds?.length && !promo.courseIds.includes(courseId)) return { ok: false, error: "This promo code isn’t valid for this course." };
   return { ok: true, promo: { code: promo.code, percent: promo.percent } };
 }
 
 /** Returns an error message, or null once the code is saved. */
-export async function createPromoCode(input: Pick<PromoCode, "code" | "percent" | "expiresOn" | "maxUses" | "note">): Promise<string | null> {
+export async function createPromoCode(input: Pick<PromoCode, "code" | "percent" | "expiresOn" | "maxUses" | "note" | "courseIds">): Promise<string | null> {
   return withLock(KEY, async () => {
     const list = await readAll();
     if (list.some((p) => p.code === input.code)) return "A promo code with this name already exists.";

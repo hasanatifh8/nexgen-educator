@@ -77,11 +77,11 @@ export async function notifyMeAction(fd: FormData) {
 export type PromoResult = { ok: true; code: string; percent: number } | { ok: false; error: string };
 
 /** Checkout’s “Apply” button. Limited per learner so codes can’t be guessed by trying many. */
-export async function checkPromoAction(raw: string): Promise<PromoResult> {
+export async function checkPromoAction(raw: string, courseId: string): Promise<PromoResult> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, error: "Please log in to use a promo code." };
   if (!hit(`promo:${user.id}`, 10, 15 * 60_000).ok) return { ok: false, error: "Too many attempts. Please try again in a few minutes." };
-  const r = await checkPromoCode(String(raw ?? "").slice(0, 40));
+  const r = await checkPromoCode(String(raw ?? "").slice(0, 40), String(courseId ?? ""));
   return r.ok ? { ok: true, ...r.promo } : r;
 }
 
@@ -113,7 +113,7 @@ export async function confirmEnrollmentAction(_prev: CheckoutState, fd: FormData
   let promo: AppliedPromo | null = null;
   if (code && existing?.code === code) promo = existing; // already applied to this enrollment; keep it even if the code has since closed
   else if (code) {
-    const r = await checkPromoCode(code);
+    const r = await checkPromoCode(code, course.id);
     if (r.ok) promo = r.promo;
     else errors.promo = `${r.error} Remove it to continue at the full fee.`;
   }

@@ -167,7 +167,7 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
             <div className="mt-6 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-100">
               <PriceLines price={price} dueToday={payOnline ? price.total : 0} />
             </div>
-            <PromoBox promo={promo} onChange={setPromo} />
+            <PromoBox courseId={course.id} promo={promo} onChange={setPromo} />
             <ul className="mt-4 space-y-1.5 text-sm text-slate-600">
               <li className="flex gap-2.5"><IconBadge className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" /> Counts towards the {course.program} certification exam</li>
               <li className="flex gap-2.5"><IconClock className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" /> Learn at your own pace, on your phone or computer</li>
@@ -399,13 +399,13 @@ function StepNav({ onBack, onNext, nextLabel }: { onBack?: () => void; onNext: (
   );
 }
 
-function PromoBox({ promo, onChange }: { promo: AppliedPromo | null; onChange: (p: AppliedPromo | null) => void }) {
+function PromoBox({ courseId, promo, onChange }: { courseId: string; promo: AppliedPromo | null; onChange: (p: AppliedPromo | null) => void }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string>();
   const [checking, startCheck] = useTransition();
   const apply = () =>
     startCheck(async () => {
-      const r = await checkPromoAction(code);
+      const r = await checkPromoAction(code, courseId);
       if (r.ok) {
         onChange({ code: r.code, percent: r.percent });
         setError(undefined);
