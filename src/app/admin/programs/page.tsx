@@ -5,12 +5,18 @@ import { getCatalog } from "@/lib/catalogStore";
 import { requireAdmin } from "@/lib/dal";
 import { deleteProgramAction } from "../actions";
 import ConfirmDelete from "../ConfirmDelete";
-import { AccessDenied, AdminTitle, Flash, adminSkeleton, one } from "../ui";
+import { SEGMENTS, SEGMENT_META, isSegment, segmentOfCourse } from "@/lib/segments";
+import { AccessDenied, AdminTitle, FilterPills, Flash, SegmentBadge, adminSkeleton, one } from "../ui";
 
 async function Programs({ searchParams }: { searchParams: PageProps<"/admin/programs">["searchParams"] }) {
   if (!(await requireAdmin("/admin/programs"))) return <AccessDenied />;
   const sp = await searchParams;
-  const { programs, courses } = await getCatalog();
+  const { programs: allPrograms, courses } = await getCatalog();
+  const segParam = one(sp.segment);
+  const segment = isSegment(segParam) ? segParam : "all";
+  const programs = allPrograms
+    .filter((p) => segment === "all" || segmentOfCourse(p) === segment)
+    .sort((a, b) => SEGMENTS.indexOf(segmentOfCourse(a)) - SEGMENTS.indexOf(segmentOfCourse(b)));
 
   return (
     <>
@@ -21,7 +27,15 @@ async function Programs({ searchParams }: { searchParams: PageProps<"/admin/prog
       />
       <Flash saved={one(sp.saved)} deleted={sp.deleted === "1"} error={one(sp.error)} />
 
-      <div className="card mt-6 overflow-x-auto">
+      <div className="mt-6">
+        <FilterPills
+          options={[{ id: "all", label: "All segments", count: allPrograms.length }, ...SEGMENTS.map((s) => ({ id: s, label: SEGMENT_META[s].label, count: allPrograms.filter((p) => segmentOfCourse(p) === s).length }))]}
+          active={segment}
+          href={(id) => (id === "all" ? "/admin/programs" : `/admin/programs?segment=${id}`)}
+        />
+      </div>
+
+      <div className="card mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
             <tr>
@@ -37,7 +51,7 @@ async function Programs({ searchParams }: { searchParams: PageProps<"/admin/prog
                 <tr key={p.id} className="align-top">
                   <td className="px-5 py-4">
                     <p className="font-semibold text-navy-900">{p.title}</p>
-                    <p className="text-xs text-slate-500">{p.category} · {p.level}</p>
+                    <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500"><SegmentBadge segment={segmentOfCourse(p)} short /> {p.category} · {p.level}</p>
                     {p.orientation && (
                       <p className="mt-1 inline-flex rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-accent-strong ring-1 ring-orange-200">
                         Mandatory orientation · no certificate · hidden from the public catalog

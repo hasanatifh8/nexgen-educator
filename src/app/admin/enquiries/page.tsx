@@ -5,7 +5,7 @@ import { IconDownload, IconPhone } from "@/components/Icons";
 import { requireAdmin } from "@/lib/dal";
 import { ENQUIRY_STATUSES, listEnquiries, type EnquiryStatus } from "@/lib/enquiries";
 import { updateEnquiryAction } from "../actions";
-import { AccessDenied, AdminTitle, adminSkeleton, one } from "../ui";
+import { AccessDenied, AdminTitle, Pagination, adminSkeleton, one, paginate } from "../ui";
 import { formatIST, requestTime, timeAgo } from "./format";
 
 const STATUS_STYLE: Record<EnquiryStatus, string> = {
@@ -30,18 +30,19 @@ async function Enquiries({ searchParams }: { searchParams: PageProps<"/admin/enq
   const shown = all
     .filter((e) => status === "all" || e.status === status)
     .filter((e) => !course || e.courseId === course)
-    .filter((e) => !q || `${e.name} ${e.phone} ${e.email ?? ""} ${(e.courses ?? []).map((c) => c.title).join(" ") || e.courseTitle} ${e.message ?? ""}`.toLowerCase().includes(q));
+    .filter((e) => !q || `${e.name} ${e.phone} ${e.email ?? ""} ${(e.courses ?? []).map((c) => c.title).join(" ") || e.courseTitle} ${e.school ? `${e.school.name} ${e.school.city}` : ""} ${e.message ?? ""}`.toLowerCase().includes(q));
   const qs = (patch: Record<string, string>) => {
     const p = new URLSearchParams({ status, ...(q ? { q } : {}), ...(course ? { course } : {}), ...patch });
     return `/admin/enquiries?${p}`;
   };
-  const back = qs({});
+  const pg = paginate(shown, sp.page, 15);
+  const back = qs(pg.page > 1 ? { page: String(pg.page) } : {});
 
   return (
     <>
       <AdminTitle
-        title="Course enquiries"
-        subtitle="Call-back requests from the website. Times are shown in IST."
+        title="Enquiries & demo requests"
+        subtitle="Course call-back requests and school demo requests from the website. Times are shown in IST."
         action={<a href={`/admin/enquiries/export?status=${status}`} className="btn-secondary"><IconDownload className="h-4 w-4" /> Download CSV</a>}
       />
 
@@ -66,7 +67,7 @@ async function Enquiries({ searchParams }: { searchParams: PageProps<"/admin/enq
       </div>
 
       <div className="mt-6 space-y-4">
-        {shown.map((e) => (
+        {pg.items.map((e) => (
           <article key={e.id} className={`card p-5 ${e.status === "new" ? "border-l-4 border-l-accent" : ""}`}>
             <div className="grid gap-5 lg:grid-cols-[200px_1fr_300px]">
               <div>
@@ -83,6 +84,13 @@ async function Enquiries({ searchParams }: { searchParams: PageProps<"/admin/enq
                   <a href={`https://wa.me/91${e.phone}`} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-emerald-700 hover:underline">WhatsApp</a>
                   {e.email && <a href={`mailto:${e.email}`} className="text-slate-600 hover:underline">{e.email}</a>}
                 </div>
+                {e.school ? (
+                  <div className="mt-3 rounded-lg bg-violet-50 px-3 py-2 text-sm text-slate-700 ring-1 ring-violet-100">
+                    <p className="font-semibold text-violet-800">School demo request</p>
+                    <p><span className="font-semibold text-navy-900">{e.school.name}</span>, {e.school.city}</p>
+                    <p><span className="text-slate-500">Role:</span> {e.school.role} · <span className="text-slate-500">Teachers:</span> {e.school.teachers}</p>
+                  </div>
+                ) : (
                 <div className="mt-3 text-sm text-slate-700">
                   <span className="text-slate-500">{e.courses && e.courses.length > 1 ? "Courses:" : "Course:"}</span>{" "}
                   {(e.courses ?? [{ id: e.courseId, title: e.courseTitle }]).map((c, i) => (
@@ -92,7 +100,8 @@ async function Enquiries({ searchParams }: { searchParams: PageProps<"/admin/enq
                     </span>
                   ))}
                 </div>
-                <p className="text-sm text-slate-700"><span className="text-slate-500">Best time:</span> {e.callTime} · <span className="text-slate-500">via</span> {e.source === "course-page" ? "course page" : e.source === "course-finder" ? "course finder" : "home page"}</p>
+                )}
+                <p className="text-sm text-slate-700"><span className="text-slate-500">Best time:</span> {e.callTime} · <span className="text-slate-500">via</span> {e.source === "course-page" ? "course page" : e.source === "course-finder" ? "course finder" : e.source === "school-demo" ? "Request a Demo (schools)" : "home page"}</p>
                 {e.message && <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-700 ring-1 ring-slate-100">“{e.message}”</p>}
               </div>
 
@@ -115,6 +124,7 @@ async function Enquiries({ searchParams }: { searchParams: PageProps<"/admin/enq
             <p className="mt-1 text-sm text-slate-500">{all.length ? "Try another filter." : "Enquiries from the website’s “Enquire now” buttons will appear here."}</p>
           </div>
         )}
+        {shown.length > 0 && <div className="card overflow-hidden"><Pagination p={pg} base={qs({})} noun="enquiries" /></div>}
       </div>
     </>
   );

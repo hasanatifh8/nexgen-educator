@@ -6,7 +6,7 @@ import { APPLICATION_STATUSES, JOBS, listApplications, type ApplicationStatus } 
 import { requireAdmin } from "@/lib/dal";
 import { updateApplicationAction } from "../actions";
 import { formatIST, requestTime, timeAgo } from "../enquiries/format";
-import { AccessDenied, AdminTitle, adminSkeleton, one } from "../ui";
+import { AccessDenied, AdminTitle, Pagination, adminSkeleton, one, paginate } from "../ui";
 
 const STATUS_STYLE: Record<ApplicationStatus, string> = {
   new: "bg-orange-50 text-orange-700 ring-orange-200",
@@ -35,7 +35,8 @@ async function Applications({ searchParams }: { searchParams: PageProps<"/admin/
     .filter((a) => !job || a.jobId === job)
     .filter((a) => !q || `${a.name} ${a.email} ${a.phone} ${a.city} ${a.college ?? ""} ${a.currentRole ?? ""}`.toLowerCase().includes(q));
   const qs = (patch: Record<string, string>) => `/admin/careers?${new URLSearchParams({ status, ...(job ? { job } : {}), ...(q ? { q } : {}), ...patch })}`;
-  const back = qs({});
+  const pg = paginate(shown, sp.page, 15);
+  const back = qs(pg.page > 1 ? { page: String(pg.page) } : {});
 
   return (
     <>
@@ -63,7 +64,7 @@ async function Applications({ searchParams }: { searchParams: PageProps<"/admin/
       {openId && <p className="mt-4 text-sm text-slate-600">Showing one application. <Link href="/admin/careers" className="font-semibold text-brand-ink hover:underline">Show all</Link></p>}
 
       <div className="mt-6 space-y-4">
-        {shown.map((a) => (
+        {pg.items.map((a) => (
           <article key={a.id} className={`card p-5 ${a.status === "new" ? "border-l-4 border-l-accent" : ""}`}>
             <div className="grid gap-5 lg:grid-cols-[190px_1fr_280px]">
               <div>
@@ -117,6 +118,7 @@ async function Applications({ searchParams }: { searchParams: PageProps<"/admin/
             <p className="mt-1 text-sm text-slate-500">{all.length ? "Try another filter." : "Applications from the Careers page will appear here."}</p>
           </div>
         )}
+        {shown.length > 0 && <div className="card overflow-hidden"><Pagination p={pg} base={qs({})} noun="applications" /></div>}
       </div>
     </>
   );

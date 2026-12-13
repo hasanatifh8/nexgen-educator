@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { CATEGORIES, LEVELS, type PublicProgram } from "@/lib/catalog";
+import { SEGMENTS, SEGMENT_META, segmentOfCourse } from "@/lib/segments";
 import { saveProgramAction, type FormState } from "../actions";
 import { Field, FormError, inputCls } from "../fields";
 
@@ -20,10 +21,14 @@ export default function ProgramForm({ program }: { program?: PublicProgram }) {
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="category" label="Category" error={fe.category} hint="Courses in this program use the same category.">
+        <Field id="category" label="Category" error={fe.category} hint="Courses in this program use the same category. The category decides the segment the courses are listed under.">
           <select id="category" name="category" defaultValue={program?.category ?? ""} className={inputCls(!!fe.category)}>
             <option value="" disabled>Select…</option>
-            {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+            {SEGMENTS.map((s) => (
+              <optgroup key={s} label={SEGMENT_META[s].label}>
+                {CATEGORIES.filter((c) => segmentOfCourse({ category: c }) === s).map((c) => <option key={c}>{c}</option>)}
+              </optgroup>
+            ))}
           </select>
         </Field>
         <Field id="level" label="Level" error={fe.level}>

@@ -6,7 +6,7 @@ import { fmtDate } from "@/lib/learner";
 import { addressee } from "@/lib/proposal/types";
 import { listProposals } from "@/lib/proposals";
 import ConfirmDelete from "../ConfirmDelete";
-import { AccessDenied, AdminTitle, Flash, adminSkeleton } from "../ui";
+import { AccessDenied, AdminTitle, Flash, Pagination, adminSkeleton, paginate } from "../ui";
 import { deleteProposalAction } from "./actions";
 
 const todayIST = () => new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -15,6 +15,7 @@ async function Proposals({ searchParams }: { searchParams: PageProps<"/admin/pro
   if (!(await requireAdmin("/admin/proposals"))) return <AccessDenied />;
   const [list, sp] = await Promise.all([listProposals(), searchParams]);
   const today = todayIST();
+  const pg = paginate(list, sp.page);
 
   return (
     <>
@@ -32,7 +33,7 @@ async function Proposals({ searchParams }: { searchParams: PageProps<"/admin/pro
               <tr><th className="px-5 py-3">School</th><th className="px-4 py-3">Addressed to</th><th className="px-4 py-3">Programmes</th><th className="px-4 py-3">Status</th><th className="px-5 py-3 text-right">Actions</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {list.map((p) => {
+              {pg.items.map((p) => {
                 const expired = p.validUntil < today;
                 return (
                   <tr key={p.id} className="align-top">
@@ -83,6 +84,7 @@ async function Proposals({ searchParams }: { searchParams: PageProps<"/admin/pro
             <Link href="/admin/proposals/new" className="btn-primary mt-5">Create your first proposal</Link>
           </div>
         )}
+        <Pagination p={pg} base="/admin/proposals" noun="proposals" />
       </section>
     </>
   );

@@ -5,9 +5,8 @@ import { getCatalog } from "@/lib/catalogStore";
 import { requireAdmin } from "@/lib/dal";
 import { applyFilters, courseSummary, progressRows, readFilters, type CourseStatus, type ExamStatus, type ProgressRow } from "@/lib/progressReport";
 import { listUsers } from "@/lib/users";
-import { AccessDenied, AdminTitle, adminSkeleton } from "../ui";
+import { AccessDenied, AdminTitle, Pagination, adminSkeleton, paginate } from "../ui";
 
-const MAX_ROWS = 300;
 // fields.tsx is a client module, so this server page keeps its own input style.
 const inputCls = () => "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-normal text-navy-900 outline-none focus:border-brand focus:ring-4 focus:ring-sky-100";
 const STATUS: Record<CourseStatus, [string, string]> = {
@@ -28,7 +27,9 @@ async function Progress({ searchParams }: { searchParams: PageProps<"/admin/prog
   const learners = new Set(all.map((r) => r.userId)).size;
   const orientationPassed = all.filter((r) => r.orientation && r.exam === "passed").length;
   const regular = all.filter((r) => !r.orientation);
-  const exportHref = `/admin/progress/export?${new URLSearchParams(Object.entries(f).filter(([, v]) => v) as [string, string][]).toString()}`;
+  const filterQs = new URLSearchParams(Object.entries(f).filter(([, v]) => v) as [string, string][]).toString();
+  const exportHref = `/admin/progress/export?${filterQs}`;
+  const pg = paginate(rows, sp.page, 50);
   const courseOptions = courseSummary(all);
 
   const tiles = [
@@ -127,13 +128,13 @@ async function Progress({ searchParams }: { searchParams: PageProps<"/admin/prog
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {rows.slice(0, MAX_ROWS).map((r) => <Row key={`${r.userId}:${r.courseId}`} r={r} />)}
+              {pg.items.map((r) => <Row key={`${r.userId}:${r.courseId}`} r={r} />)}
               {!rows.length && <tr><td colSpan={7} className="px-5 py-10 text-center text-slate-500">No learners match these filters.</td></tr>}
             </tbody>
           </table>
         </div>
+        <Pagination p={pg} base={filterQs ? `/admin/progress?${filterQs}` : "/admin/progress"} noun="rows" />
         <p className="border-t border-slate-100 px-5 py-3 text-xs text-slate-500">
-          {rows.length > MAX_ROWS ? `Showing the first ${MAX_ROWS} of ${rows.length} rows — narrow the filters or download the CSV for all of them.` : `${rows.length} row${rows.length === 1 ? "" : "s"}.`}{" "}
           “Last active” is recorded from December 2026; earlier activity shows the latest exam attempt instead.
         </p>
       </section>

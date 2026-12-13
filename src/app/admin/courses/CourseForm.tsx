@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { DEFAULT_PREMIUM_PRICE, GST_RATE, LEVELS, SUBJECTS, courseSubject, formatINR, gstOn, priceWithGst, type CourseSummary } from "@/lib/catalog";
+import { SEGMENT_META, segmentOfCourse } from "@/lib/segments";
 import { saveCourseAction, type FormState } from "../actions";
 import { Field, FormError, inputCls } from "../fields";
 
@@ -25,12 +26,12 @@ export default function CourseForm({ course, programs }: { course?: CourseSummar
         <input id="title" name="title" defaultValue={course?.title} placeholder="e.g. Universal Design for Learning" className={inputCls(!!fe.title)} />
       </Field>
 
-      <Field id="programId" label="Certification program" error={fe.programId} hint="Sets the course’s category and which certificate it counts towards.">
+      <Field id="programId" label="Certification program" error={fe.programId} hint="Sets the course’s category, its segment (Teachers, School, College or Engineers) and which certificate it counts towards.">
         <select id="programId" name="programId" defaultValue={course?.programId ?? ""} className={inputCls(!!fe.programId)}>
           <option value="" disabled>Select a program…</option>
           {programs.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.title} ({p.category})
+              {p.title} ({SEGMENT_META[segmentOfCourse(p)].short} · {p.category})
             </option>
           ))}
         </select>

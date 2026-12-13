@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { IconArrowRight, IconBuilding, IconCheck } from "./Icons";
+import DemoRequestDialog from "./DemoRequestDialog";
+import { IconBuilding, IconCheck } from "./Icons";
 
 const benefits = [
   "Bulk seat licensing & cohort management",
@@ -25,7 +26,7 @@ export default function Institutions() {
                 Meet your NEP 2020 professional development goals with courses your teachers can finish, and certificates they will be proud of.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#" className="btn-primary px-6 py-3">Request a Demo <IconArrowRight className="h-4 w-4" /></a>
+                <DemoRequestDialog />
                 <Link href="/courses" className="btn-ghost-dark px-6 py-3">Browse courses</Link>
               </div>
             </div>
