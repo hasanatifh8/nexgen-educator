@@ -26,10 +26,10 @@ export const metadata: Metadata = {
     siteName: ORG.name,
     locale: "en_IN",
     url: "/",
-    title: "NextGen Educator — Learn AI the right way, whether you teach or you study",
+    title: "NextGen Educator — Learn AI the right way, whether you teach, study or build",
     description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "NextGen Educator — Learn AI the right way, whether you teach or you study", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "NextGen Educator — Learn AI the right way, whether you teach, study or build", description: DESCRIPTION },
   // Add these in Vercel → Settings → Environment Variables once you register the site with Google / Bing.
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),

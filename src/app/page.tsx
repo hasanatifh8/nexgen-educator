@@ -97,7 +97,7 @@ export default function Home() {
               </span>
               <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
                 Learn AI the right way —{" "}
-                <span className="bg-gradient-to-r from-brand via-brand-teal to-violet-300 bg-clip-text text-transparent">whether you teach or you study.</span>
+                <span className="bg-gradient-to-r from-brand via-brand-teal to-violet-300 bg-clip-text text-transparent">whether you teach, study or build.</span>
               </h1>
               <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-slate-300">
                 Short, practical courses in simple language, a fair online exam, and a certificate anyone can verify. Choose your path to begin.
