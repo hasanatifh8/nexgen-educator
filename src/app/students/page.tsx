@@ -8,6 +8,7 @@ import SiteHeader from "@/components/SiteHeader";
 import StudentHeroArt from "@/components/students/StudentHeroArt";
 import { audienceOf, formatINR, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
+import { onlinePaymentsEnabled } from "@/lib/paymentProvider";
 
 export const metadata: Metadata = {
   title: "For students — learn AI the smart, safe and honest way",
@@ -49,7 +50,12 @@ const SAFE = [
 const STEPS = [
   ["Sign up free", "Choose School or College and fill in a few details."],
   ["Parent approves", "Under 18? Your parent gets an email to approve your account."],
-  ["Pick a course", "Request access — free courses are unlocked by our team."],
+  [
+    "Pick a course",
+    onlinePaymentsEnabled()
+      ? "See the fee, then pay securely online by UPI, card or netbanking — or ask us to call you first."
+      : "See the fee and choose a time for our team to call you about enrolling.",
+  ],
   ["Learn at your pace", "Short lessons, quick quizzes and activities on any phone."],
   ["Get certified", "Pass the online exam and download your certificate."],
 ];
