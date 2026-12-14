@@ -126,6 +126,9 @@ async function Payments() {
           Paid courses are a one-time fee per course, plus 18% GST. {onlinePaymentsEnabled() ? "Pay securely online by UPI, card or netbanking and the course unlocks instantly — or, if you prefer, our representative can call you and share the payment details." : "After you enroll, our representative calls you for a short telephonic round and shares the payment details (UPI or bank transfer)."} Once a payment is confirmed, its status updates here.
         </p>
       </div>
+      <p className="mt-4 text-sm text-slate-600">
+        Problem with a payment? <Link href="/support?topic=payment" className="font-semibold text-brand-ink hover:underline">Contact support</Link> and we’ll fix it quickly.
+      </p>
     </>
   );
 }

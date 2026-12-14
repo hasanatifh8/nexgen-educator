@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/free-ai-learning", 0.7, "monthly"),
     ...courses.map((c) => page(`/courses/${c.id}`, c.launch ? 0.6 : 0.8, "weekly")),
     page("/about", 0.6, "monthly"),
+    page("/support", 0.6, "monthly"),
     page("/careers", 0.7, "weekly"),
     ...openJobs().map((j) => page(`/careers/${j.id}`, 0.6, "weekly")),
     page("/verify", 0.5, "yearly"),

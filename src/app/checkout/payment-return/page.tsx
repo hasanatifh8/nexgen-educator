@@ -57,6 +57,9 @@ function Message({ title, text, retry }: { title: string; text: string; retry?: 
         <Link href="/my-learning/payments" className="btn-primary py-3">View my payments</Link>
         {retry ? <Link href={retry} className="btn-secondary py-3">Try again</Link> : <Link href="/my-learning" className="btn-secondary py-3">My learning</Link>}
       </div>
+      <p className="mt-6 text-sm text-slate-500">
+        Money deducted but course not open? <Link href="/support?topic=payment" className="font-semibold text-brand-ink hover:underline">Contact support</Link> — we’ll sort it out quickly.
+      </p>
     </div>
   );
 }
