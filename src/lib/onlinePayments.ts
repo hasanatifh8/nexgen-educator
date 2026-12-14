@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import * as cashfree from "./cashfree";
 import { formatINR, priceWithGst } from "./catalog";
 import { getCourse } from "./catalogStore";
-import { courseApprovedEmail, paymentReceivedEmail } from "./emails";
+import { paymentReceivedEmail } from "./emails";
 import { discountedFee, type AppliedPromo } from "./enrollment";
 import { emailBrand, sendMail } from "./mailer";
 import type { PaymentProvider } from "./paymentProvider";
@@ -180,10 +180,12 @@ export async function fulfilOrder(orderId: string, paymentId?: string): Promise<
     const [brand, course, user] = await Promise.all([emailBrand(), getCourse(order.courseId), findUserById(order.userId)]);
     if (brand && user) {
       const date = new Date(paidAt).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric" });
-      await sendMail({ to: user.email, ...paymentReceivedEmail(user.firstName, brand, { courseTitle: order.courseTitle, amount: formatINR(order.amount / 100), reference, date }) }).catch(() => {});
-      if (course && result && !result.before.assigned) {
-        await sendMail({ to: user.email, ...courseApprovedEmail(user.firstName, brand, [{ id: course.id, title: course.title }]) }).catch(() => {});
-      }
+      // One email: the receipt, plus a "Start learning" button when the course is open.
+      const unlocked = !!course && !!result?.user.assignedCourses.includes(course.id);
+      await sendMail({
+        to: user.email,
+        ...paymentReceivedEmail(user.firstName, brand, { courseTitle: order.courseTitle, amount: formatINR(order.amount / 100), reference, date, orderId, ...(unlocked ? { courseId: order.courseId } : {}) }),
+      }).catch(() => {});
     }
   } catch (e) {
     console.error(`[${providerOf(order)}] receipt email failed`, e);

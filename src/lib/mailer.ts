@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import type { Brand } from "./emails";
+import { SITE_URL } from "./organization";
 import { getSettings } from "./settings";
 
 type Mail = {
@@ -80,7 +81,8 @@ export async function sendMail(mail: Mail): Promise<MailResult> {
 export async function appUrl() {
   const { siteUrl } = await getSettings();
   if (siteUrl) return siteUrl;
-  if (process.env.NODE_ENV === "production") return null;
+  // Never skip receipts and other emails just because Site URL was left empty in settings.
+  if (process.env.NODE_ENV === "production") return SITE_URL;
   const h = await headers();
   return `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
 }

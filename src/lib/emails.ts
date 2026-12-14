@@ -45,7 +45,7 @@ function render(subject: string, brand: Brand, { greeting, paragraphs, list, but
     `Warm regards,\nThe ${org} Team\nTrain. Test. Certify.\n${contacts.map((c) => c.label).join("\n")}`,
   ].join("\n\n");
 
-  const p = (s: string) => `<p style="margin:0 0 16px">${escapeHtml(s)}</p>`;
+  const p = (s: string) => `<p style="margin:0 0 16px">${escapeHtml(s).replace(/\n/g, "<br>")}</p>`;
   // One contact per line so nothing wraps mid-number on a phone.
   const contactHtml = contacts
     .map((c) => `<a href="${escapeHtml(c.href)}" style="color:${BLUE};text-decoration:none;white-space:nowrap">${escapeHtml(c.label)}</a>`)
@@ -122,8 +122,25 @@ export function passwordResetEmail(firstName: string, brand: Brand, link: string
   });
 }
 
-export function paymentReceivedEmail(firstName: string, brand: Brand, p: { courseTitle: string; amount: string; reference?: string; date: string }): Email {
+export function paymentReceivedEmail(
+  firstName: string,
+  brand: Brand,
+  p: { courseTitle: string; amount: string; reference?: string; date: string; orderId?: string; courseId?: string },
+): Email {
   const { base } = brand;
+  // One email after an online payment: the receipt, and the course is already open to learn.
+  if (p.courseId) {
+    return render(`Payment received – you’re enrolled in ${p.courseTitle}`, brand, {
+      greeting: `Dear ${firstName},`,
+      paragraphs: [
+        `Thank you. We have received your payment of ${p.amount} on ${p.date}, and your course is now open. You can start learning right away.`,
+        [`Course: ${p.courseTitle}`, `Amount paid: ${p.amount} (including GST)`, p.reference ? `Payment reference: ${p.reference}` : "", p.orderId ? `Order ID: ${p.orderId}` : ""].filter(Boolean).join("\n"),
+        "Please keep this email as your receipt. You can also see all your payments in My Learning → Payments.",
+      ],
+      button: { label: "Start learning", url: `${base}/courses/${p.courseId}` },
+      footnote: `Need help with this payment or the course? Visit ${base}/support and we’ll get back to you quickly.`,
+    });
+  }
   return render(`Payment received: ${p.courseTitle}`, brand, {
     greeting: `Dear ${firstName},`,
     paragraphs: [
@@ -298,5 +315,67 @@ export function newApplicationEmail(brand: Brand, a: { id: string; name: string;
     paragraphs: [`${a.name} (${a.city}) has applied for ${a.jobTitle}.`, `Email: ${a.email} · Mobile: +91 ${a.phone}`],
     button: { label: "Review the application", url: `${brand.base}/admin/careers?open=${a.id}` },
     reason: "You are receiving this because this address is the support inbox in Admin → Site & certificate.",
+  });
+}
+
+// ── Support tickets ─────────────────────────────────────────────────────────
+
+type TicketRef = { number: string; topic: string; link: string };
+
+const quote = (text: string) => (text.length > 600 ? `${text.slice(0, 600).trimEnd()}…` : text);
+
+/** To the learner, right after they raise a ticket. */
+export function supportTicketReceivedEmail(firstName: string, brand: Brand, t: TicketRef & { message: string }): Email {
+  return render(`We’ve received your request – ${t.number}`, brand, {
+    greeting: `Dear ${firstName},`,
+    paragraphs: [
+      `Thank you for writing to us. Your support request number is ${t.number} (${t.topic}). Our team has been notified and will reply as soon as possible.`,
+      `Your message:\n“${quote(t.message)}”`,
+      "You can see our reply, add more details or send a screenshot any time from the link below. You don’t need to log in.",
+    ],
+    button: { label: "View my request", url: t.link },
+    footnote: "Please keep this email. Quote your request number if you call us.",
+    reason: "You are receiving this email because you raised a support request with NextGen Educator.",
+  });
+}
+
+/** To the learner, when our team replies. */
+export function supportReplyEmail(firstName: string, brand: Brand, t: TicketRef & { reply: string; resolved: boolean }): Email {
+  return render(`Reply to your request ${t.number}`, brand, {
+    greeting: `Dear ${firstName},`,
+    paragraphs: [
+      `Our support team has replied to your request ${t.number} (${t.topic}):`,
+      quote(t.reply),
+      t.resolved
+        ? "We have marked this request as resolved. If anything is still not right, just reply from the link below and we’ll pick it up again."
+        : "If you need anything else, reply from the link below. You can attach a screenshot too.",
+    ],
+    button: { label: t.resolved ? "View or reopen my request" : "Reply to support", url: t.link },
+    reason: "You are receiving this email because you raised a support request with NextGen Educator.",
+  });
+}
+
+/** To our team, when a ticket is raised or the learner replies. */
+export function supportTeamAlertEmail(
+  brand: Brand,
+  t: { number: string; topic: string; name: string; email: string; phone: string; course?: string; reference?: string; message: string; adminLink: string; isReply: boolean; phoneMatched: boolean },
+): Email {
+  return render(`${t.isReply ? "Learner replied" : "New support request"}: ${t.number} · ${t.topic} · ${t.name}`, brand, {
+    greeting: "Hello team,",
+    paragraphs: [
+      t.isReply ? `${t.name} has replied to support request ${t.number}.` : `${t.name} has raised a new support request. Please reply quickly.`,
+      [
+        `Topic: ${t.topic}`,
+        `Email: ${t.email}`,
+        `Phone: ${t.phone}${t.phoneMatched ? "" : " (not on their account)"}`,
+        t.course ? `Course: ${t.course}` : "",
+        t.reference ? `Payment reference: ${t.reference}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      `Message:\n${quote(t.message)}`,
+    ],
+    button: { label: "Open in admin", url: t.adminLink },
+    reason: "You are receiving this email because you look after NextGen Educator support.",
   });
 }
