@@ -10,13 +10,13 @@ import { toCourseOutline } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { FINDER_PATH, parseFinderAnswers } from "@/lib/courseFinder";
 import { getCurrentUser } from "@/lib/dal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Find the right course for you",
-  description:
-    "Teachers, school students, college students and developers: answer four quick questions and get the AI courses that fit who you are, your goal and your experience — with a verifiable certificate.",
-  alternates: { canonical: FINDER_PATH },
-};
+  description: "Teachers, school students, college students and developers: answer four quick questions and get the AI courses that fit who you are, your goal and your experience — with a verifiable certificate.",
+  path: FINDER_PATH,
+});
 
 async function Finder({ searchParams }: { searchParams: PageProps<"/find-my-course">["searchParams"] }) {
   await connection(); // catalog changes from the admin portal must show immediately

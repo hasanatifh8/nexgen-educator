@@ -1,13 +1,13 @@
 import { OG_SIZE, ogCard } from "@/lib/ogCard";
 
-export const alt = "NextGen Educator — online teacher training and certification in India";
+export const alt = "NextGen Educator — AI courses and certification for teachers, students and tech careers in India";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
 export default function Image() {
   return ogCard({
-    eyebrow: "Teacher training · India",
-    title: "Practical courses, certification exams and verifiable certificates for teachers",
-    details: ["AI for teachers", "Assessment design", "Early years & primary", "CBSE & ICSE"],
+    eyebrow: "Online courses · India",
+    title: "Learn AI the right way — whether you teach, study or build",
+    details: ["For teachers", "School students (Classes 6–12)", "College students", "Tech careers"],
   });
 }

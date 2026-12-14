@@ -10,13 +10,13 @@ import { openJobs } from "@/lib/careers";
 import { isInternship, type Job } from "@/lib/jobs";
 import { OTHER_OFFICES, PRIMARY_OFFICE } from "@/lib/organization";
 import { breadcrumbLd } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Careers — jobs and internships at NextGen Educator",
-  description:
-    "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
-  alternates: { canonical: "/careers" },
-};
+  description: "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
+  path: "/careers",
+});
 
 const WHY = [
   { icon: IconSparkles, title: "Work that matters", body: "Every lesson you write, call you make or feature you ship helps a teacher keep their career or a student learn honestly with AI." },

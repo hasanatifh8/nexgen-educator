@@ -15,13 +15,13 @@ import { breadcrumbLd, courseListLd } from "@/lib/structuredData";
 import { getLaunchInterest } from "@/lib/launchInterest";
 import { getCurrentUser } from "@/lib/dal";
 import { courseProgress } from "@/components/learn/progress";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "All courses — search AI courses for teachers, students and developers",
-  description:
-    "Search every NextGen Educator course: AI for teachers, school students (Classes 6–12), college students, and production AI engineering for B.Tech students and developers. Free and paid courses, each with a verifiable certificate.",
-  alternates: { canonical: "/courses" },
-};
+  description: "Search every NextGen Educator course: AI for teachers, school students (Classes 6–12), college students, and production AI engineering for B.Tech students and developers. Free and paid courses, each with a verifiable certificate.",
+  path: "/courses",
+});
 
 const highlights = [
   { icon: IconClock, label: "Self-paced, learn on any phone" },

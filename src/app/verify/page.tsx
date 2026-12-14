@@ -3,12 +3,13 @@ import { redirect } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { IconShield } from "@/components/Icons";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Verify a certificate",
   description: "Check that a NextGen Educator certificate is genuine: scan its QR code or enter the credential ID.",
-  alternates: { canonical: "/verify" },
-};
+  path: "/verify",
+});
 
 async function lookup(fd: FormData) {
   "use server";

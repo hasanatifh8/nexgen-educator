@@ -7,13 +7,13 @@ import SiteHeader from "@/components/SiteHeader";
 import { AI_RESOURCES, CHECKED_ON, TRADEMARK_NOTICE } from "@/lib/aiResources";
 import { finderHref } from "@/lib/courseFinder";
 import { ORG } from "@/lib/organization";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Free AI courses for teachers from Claude, ChatGPT, Gemini and Copilot",
-  description:
-    "A simple guide to the free AI-learning courses that Anthropic (Claude), OpenAI (ChatGPT), Google (Gemini) and Microsoft (Copilot) offer teachers — with links to the official pages.",
-  alternates: { canonical: "/free-ai-learning" },
-};
+  description: "A simple guide to the free AI-learning courses that Anthropic (Claude), OpenAI (ChatGPT), Google (Gemini) and Microsoft (Copilot) offer teachers — with links to the official pages.",
+  path: "/free-ai-learning",
+});
 
 const different = [
   ["Made for Indian classrooms", "CBSE and ICSE examples, Indian classrooms and NEP 2020 — not a generic global course."],

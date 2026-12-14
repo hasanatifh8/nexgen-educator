@@ -7,6 +7,7 @@ import SiteHeader from "@/components/SiteHeader";
 import LearnTestCertify from "@/components/home/LearnTestCertify";
 import { audienceOf, priceShort, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
+import AudienceJsonLd from "@/components/AudienceJsonLd";
 
 /**
  * The front door: one brand, three doors. Teachers, students and tech careers each get their
@@ -94,6 +95,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main className="flex-1">
+        <AudienceJsonLd audiences={["teachers", "school", "college", "engineers"]} listName="NextGen Educator courses for teachers, students and tech careers" />
         <section className="relative overflow-hidden bg-navy-900 text-white">
           {/* eslint-disable-next-line @next/next/no-img-element -- decorative background SVG */}
           <img src="/brand/hero-vectors.svg" alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-40" />

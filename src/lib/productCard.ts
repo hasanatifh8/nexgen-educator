@@ -41,7 +41,7 @@ export function splitGrade(title: string) {
 }
 
 /** Exams smaller than this are placeholders and aren't advertised on cards. */
-const MIN_ADVERTISED_QUESTIONS = 10;
+export const MIN_ADVERTISED_QUESTIONS = 10;
 
 export function toProductCard(course: Course, program: Program | undefined, cover = CATEGORY_COVER[course.category]): ProductCardData {
   const { name, grade } = splitGrade(course.title);

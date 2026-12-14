@@ -10,7 +10,7 @@ export const ORG = {
   name: "NextGen Educator",
   tagline: "Train. Test. Certify.",
   description:
-    "NextGen Educator is an Indian online learning platform for teachers and students. For teachers it offers self-paced courses on using AI in teaching, assessment design, classroom management, early years and primary teaching, and subject teaching for CBSE and ICSE schools. For school students (Classes 6–12) and college students it offers courses on using AI to learn safely and honestly, and advanced AI skills. Each programme ends with a timed online exam and a verifiable digital certificate; under-18 students need a parent’s consent.",
+    "NextGen Educator is an Indian online learning platform for teachers and students. For teachers it offers self-paced courses on using AI in teaching, assessment design, classroom management, early years and primary teaching, and subject teaching for CBSE and ICSE schools. For school students (Classes 6–12) and college students it offers courses on using AI to study smarter, safely and honestly, and on building real AI skills. For engineering and IT students, developers and job seekers it offers Ship AI: Zero to Production, a hands-on course in production AI engineering. Courses are online and self-paced; each programme ends with a timed online exam and a verifiable digital certificate. Under-18 students need a parent’s consent.",
   phone: { label: "+91 91296 04415", e164: "+919129604415" },
   logo: "/logo-512.png",
   parent: { name: "Cliccx.com IT & AI Research", url: "https://cliccx.com/" },

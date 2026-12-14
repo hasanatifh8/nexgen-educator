@@ -6,12 +6,13 @@ import Footer from "@/components/Footer";
 import { ORG, OTHER_OFFICES, PRIMARY_OFFICE, SISTER_PLATFORMS, SITE_URL } from "@/lib/organization";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Us",
-  description: "About NextGen Educator: an Indian online teacher-training initiative within the Cliccx.com IT & AI Research ecosystem, with offices in Vadodara, Pune, Prayagraj and Mumbai.",
-  alternates: { canonical: "/about" },
-};
+  description: "About NextGen Educator: an Indian online learning platform for teachers, school and college students and tech careers, part of the Cliccx.com IT & AI Research ecosystem, with offices in Vadodara, Pune, Prayagraj and Mumbai.",
+  path: "/about",
+});
 
 
 const FOCUS = [
@@ -53,13 +54,18 @@ export default function AboutPage() {
             <h2 id="overview" className="text-xs font-semibold tracking-wider text-slate-500 uppercase">Overview</h2>
             <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-500">
               <p>
-                NextGen Educator is a digital educational initiative dedicated to the professional development of teachers. It provides
+                NextGen Educator is a digital educational initiative that began with the professional development of teachers. It provides
                 self-paced courses, scenario-based assessments and verifiable certification for educators working across pre-primary,
                 primary and secondary education.
               </p>
               <p>
-                The initiative’s work is organised around four areas of focus. Each is pursued with an emphasis on practical classroom
-                application and on the professional judgement of the teacher.
+                It also offers courses for school students (Classes 6–12) on using AI to study smarter, safely and honestly; for college
+                students on building real AI skills; and, for engineering and IT students, developers and job seekers, a hands-on course in
+                production AI engineering. Every programme ends with an online exam and a certificate that anyone can verify.
+              </p>
+              <p>
+                The initiative’s work with teachers is organised around four areas of focus. Each is pursued with an emphasis on practical
+                classroom application and on the professional judgement of the teacher.
               </p>
             </div>
             <dl className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">

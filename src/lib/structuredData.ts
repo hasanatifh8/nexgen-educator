@@ -1,4 +1,4 @@
-import { priceWithGst, type Course, type Program } from "./catalog";
+import { AUDIENCE_LABEL, audienceOf, priceWithGst, type Audience, type Course, type Program } from "./catalog";
 import { OFFICES, ORG, PRIMARY_OFFICE, SITE_URL, absoluteUrl } from "./organization";
 
 /** schema.org descriptions of the organisation, site and courses, for search engines and AI assistants. */
@@ -32,7 +32,20 @@ export function organizationLd() {
     contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", telephone: ORG.phone.e164, areaServed: "IN", availableLanguage: ["English", "Hindi"] }],
     areaServed: { "@type": "Country", name: ORG.areaServed },
     parentOrganization: { "@type": "Organization", name: ORG.parent.name, url: ORG.parent.url },
-    knowsAbout: ["Teacher professional development", "Artificial intelligence in education", "Assessment design", "Classroom management", "Early childhood education", "CBSE and ICSE teaching"],
+    knowsAbout: [
+      "Teacher professional development",
+      "Artificial intelligence in education",
+      "Assessment design",
+      "Classroom management",
+      "Early childhood education",
+      "CBSE and ICSE teaching",
+      "AI literacy for school students",
+      "Responsible and honest use of AI for studying",
+      "Online safety for students",
+      "Generative AI and prompt engineering",
+      "Production AI engineering",
+      "Retrieval-augmented generation (RAG) and AI agents",
+    ],
   };
 }
 
@@ -56,10 +69,20 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
   };
 }
 
-/** Course with its fee, format and the certificate it leads to. */
+/** Who a course is for, in schema.org terms. */
+const AUDIENCE_LD: Record<Audience, { educationalRole: string; audienceType: string }> = {
+  teachers: { educationalRole: "teacher", audienceType: "School teachers and educators in India" },
+  school: { educationalRole: "student", audienceType: "School students in India (Classes 6–12)" },
+  college: { educationalRole: "student", audienceType: "College and university students in India" },
+  engineers: { educationalRole: "professional", audienceType: AUDIENCE_LABEL.engineers },
+};
+export const audienceLd = (a: Audience) => ({ "@type": "EducationalAudience", ...AUDIENCE_LD[a] });
+
+/** Course with its fee, format, audience and the certificate it leads to. */
 export function courseLd(course: Course, program?: Program) {
   const lessons = course.modules.reduce((n, m) => n + m.lessons.length, 0);
   const free = course.price === 0;
+  const grade = course.title.match(/\((Class(?:es)? [^)]+)\)\s*$/)?.[1];
   return {
     "@context": "https://schema.org",
     "@type": "Course",
@@ -69,7 +92,9 @@ export function courseLd(course: Course, program?: Program) {
     url: absoluteUrl(`/courses/${course.id}`),
     provider: { "@type": "Organization", "@id": ORG_ID, name: ORG.name, sameAs: SITE_URL },
     inLanguage: ORG.language,
-    educationalLevel: course.level,
+    image: absoluteUrl(`/courses/${course.id}/opengraph-image`),
+    educationalLevel: grade ? `${course.level} · ${grade}` : course.level,
+    audience: audienceLd(audienceOf(course.category)),
     about: course.category,
     teaches: course.outcomes,
     isAccessibleForFree: free,
@@ -95,11 +120,12 @@ export function courseLd(course: Course, program?: Program) {
   };
 }
 
-export function courseListLd(courses: Course[]) {
+export function courseListLd(courses: Course[], name = `${ORG.name} courses`) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${ORG.name} courses`,
+    name,
+    numberOfItems: courses.length,
     itemListElement: courses.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/courses/${c.id}`), name: c.title })),
   };
 }

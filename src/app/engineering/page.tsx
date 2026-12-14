@@ -9,13 +9,15 @@ import SiteHeader from "@/components/SiteHeader";
 import { priceShort, toCourseOutline } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { SHIP_AI_COURSE, SHIP_AI_TAGLINES } from "@/lib/seed/shipAi";
+import AudienceJsonLd from "@/components/AudienceJsonLd";
+import { ENGINEERING_FAQ } from "@/lib/audienceFaqs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Ship AI: Zero to Production — AI engineering for tech careers",
-  description:
-    "Stop building demos. Start shipping AI. A hands-on production AI engineering course for B.E., B.Tech, BCA and MCA students, working professionals and job seekers: FastAPI, structured outputs, hybrid RAG, agents, MCP, evals, guardrails, Docker, streaming and cost engineering.",
-  alternates: { canonical: "/engineering" },
-};
+  description: "Stop building demos. Start shipping AI. A hands-on production AI engineering course for B.E., B.Tech, BCA and MCA students, working professionals and job seekers: FastAPI, structured outputs, hybrid RAG, agents, MCP, evals, guardrails, Docker, streaming and cost engineering.",
+  path: "/engineering", ownImage: true,
+});
 
 const COURSE_URL = `/courses/${SHIP_AI_COURSE.id}`;
 const SIGN_UP = "/register?as=developer";
@@ -55,13 +57,7 @@ const FOR = [
   "Anyone who knows basic Python and has called an API before",
 ];
 
-const FAQ: [string, string][] = [
-  ["Do I need machine-learning or maths background?", "No. This is an engineering course, not a model-training course. If you can write Python functions, use pip and call an HTTP API, you are ready. We explain every new library as we use it."],
-  ["Which AI provider does the code use?", "The code talks to any OpenAI-compatible Chat Completions endpoint through httpx, so you can use the provider of your choice — including free tiers and local models — by changing a URL and a key in your .env file."],
-  ["Is there video?", "It is a read-and-build course: detailed text, diagrams and code you run yourself. Each lesson needs at least a minute of reading before you can mark it complete — real progress comes from doing the mini-challenges."],
-  ["I’m a working developer, not a student. Can I join?", "Yes. Choose “Engineer or developer” when you sign up and enter your company and role. Junior developers are exactly who this course is for."],
-  ["Will I get a certificate?", "Yes. Finish the lessons and pass a 25-question online exam (70% to pass) to earn the Ship AI: Production AI Engineer certificate with a QR code anyone can verify."],
-];
+
 
 async function ModuleGrid() {
   await connection();
@@ -112,6 +108,7 @@ export default function EngineeringPage() {
     <>
       <SiteHeader />
       <main className="flex-1">
+        <AudienceJsonLd audiences={["engineers"]} listName="AI engineering courses for tech careers" crumb={{ name: "For tech careers", path: "/engineering" }} faqs={ENGINEERING_FAQ} />
         <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-navy-900 to-cyan-950 text-white">
           <div className="bg-grid absolute inset-0" aria-hidden="true" />
           <div className="absolute -top-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-cyan-500/25 blur-3xl" aria-hidden="true" />
@@ -222,7 +219,7 @@ export default function EngineeringPage() {
               <h2 className="section-title mt-4">Before you start</h2>
             </div>
             <div className="mt-10 space-y-3">
-              {FAQ.map(([q, a]) => (
+              {ENGINEERING_FAQ.map(([q, a]) => (
                 <details key={q} className="group card overflow-hidden">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
                     {q}

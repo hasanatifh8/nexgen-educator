@@ -11,13 +11,15 @@ import { audienceOf, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { onlinePaymentsEnabled } from "@/lib/paymentProvider";
 import { toProductCard } from "@/lib/productCard";
+import AudienceJsonLd from "@/components/AudienceJsonLd";
+import { STUDENT_FAQ } from "@/lib/audienceFaqs";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "For students — learn AI the smart, safe and honest way",
-  description:
-    "AI courses for school students (Classes 6–12) and college students in India: use AI to study smarter, stay safe online, and build advanced AI skills, with a verifiable certificate.",
-  alternates: { canonical: "/students" },
-};
+  description: "AI courses for school students (Classes 6–12) and college students in India: use AI to study smarter, stay safe online, and build advanced AI skills, with a verifiable certificate.",
+  path: "/students", ownImage: true,
+});
 
 const TRACKS = [
   {
@@ -62,13 +64,7 @@ const STEPS = [
   ["Get certified", "Pass the online exam and download your certificate."],
 ];
 
-const FAQ: [string, string][] = [
-  ["Is it free?", "Signing up is free. Each course has a small fee, shown on its card above and on the course page, plus 18% GST. You see the full amount before you pay, and nothing is charged until you choose to enroll."],
-  ["Do I need my parent’s permission?", "If you are under 18, yes. When you sign up, we email your parent or guardian a link to approve your account. You can start learning as soon as they approve."],
-  ["What information do you keep?", "Your name, email, date of birth, school or college details, and your lesson progress and exam results — only to run your account and issue certificates. We never ask students for ID documents, and we never show ads or sell data."],
-  ["Isn’t using AI for studies cheating?", "Not when you use it the right way. Our courses teach you to use AI to understand, practise and get feedback — and to write your own answers and follow your school’s rules."],
-  ["Will I get a certificate?", "Yes. Finish the lessons, pass the online exam, and you get a certificate with a QR code and credential ID that anyone can verify."],
-];
+
 
 /** Each card gets its own cover colours, so two courses side by side never look like duplicates. */
 const COVERS = [
@@ -99,6 +95,7 @@ export default function StudentsPage() {
     <>
       <SiteHeader />
       <main className="flex-1">
+        <AudienceJsonLd audiences={["school", "college"]} listName="AI courses for school and college students" crumb={{ name: "For students", path: "/students" }} faqs={STUDENT_FAQ} />
         <section className="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-900 to-violet-950 text-white">
           <div className="bg-grid absolute inset-0" aria-hidden="true" />
           <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-violet-500/30 blur-3xl" aria-hidden="true" />
@@ -200,7 +197,7 @@ export default function StudentsPage() {
               <h2 className="section-title mt-4">Questions from students and parents</h2>
             </div>
             <div className="mt-10 space-y-3">
-              {FAQ.map(([q, a]) => (
+              {STUDENT_FAQ.map(([q, a]) => (
                 <details key={q} className="group card overflow-hidden">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
                     {q}

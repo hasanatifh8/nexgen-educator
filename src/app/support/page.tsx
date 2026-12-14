@@ -14,12 +14,13 @@ import { findUserById } from "@/lib/users";
 import { normalizeMobile } from "@/lib/validation";
 import { supportContacts } from "./contacts";
 import SupportCenter, { WhatsAppIcon } from "./SupportCenter";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Help & Support",
   description: "Get help with payments, course access, lessons, exams and certificates on NextGen Educator. Raise a request and our team replies quickly.",
-  alternates: { canonical: "/support" },
-};
+  path: "/support",
+});
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
