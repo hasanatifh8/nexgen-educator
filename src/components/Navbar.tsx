@@ -11,6 +11,7 @@ import {
   IconBuilding,
   IconChevronDown,
   IconCode,
+  IconLifebuoy,
   IconLightbulb,
   IconLogout,
   IconMenu,
@@ -24,6 +25,7 @@ import {
 const FINDER = "/find-my-course";
 const SCHOOLS = { label: "For Schools", href: "/teachers#institutions" };
 const ALL_COURSES = { label: "All courses", href: "/courses" };
+const SUPPORT = { label: "Support", href: "/support" };
 
 type CourseLink = { label: string; href: string; blurb: string; icon: ComponentType<SVGProps<SVGSVGElement>> };
 
@@ -250,6 +252,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
           <CoursesMenu pathname={pathname} />
           <li>{plainLink(SCHOOLS)}</li>
           <li>{plainLink(ALL_COURSES, <IconSearch className="h-4 w-4" />)}</li>
+          <li>{plainLink(SUPPORT, <IconLifebuoy className="h-4 w-4" />)}</li>
         </ul>
 
         <div className="hidden items-center justify-end gap-2 lg:flex">
@@ -340,6 +343,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
             {user && !user.isAdmin && <li>{mobileLink({ label: "My Learning", href: "/my-learning" }, <IconBook className="h-5 w-5 text-slate-500" />)}</li>}
             <li>{mobileLink(SCHOOLS, <IconBuilding className="h-5 w-5 text-slate-500" />)}</li>
             <li>{mobileLink(ALL_COURSES, <IconSearch className="h-5 w-5 text-slate-500" />)}</li>
+            <li>{mobileLink({ label: "Help & Support", href: SUPPORT.href }, <IconLifebuoy className="h-5 w-5 text-slate-500" />)}</li>
           </ul>
 
           <div className="mt-4 grid gap-3">
