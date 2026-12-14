@@ -29,7 +29,7 @@ export function organizationLd() {
     telephone: ORG.phone.e164,
     address: postalAddress(PRIMARY_OFFICE),
     location: OFFICES.map((o) => ({ "@type": "Place", name: `${ORG.name} — ${o.label}, ${o.city}`, address: postalAddress(o) })),
-    contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", telephone: ORG.phone.e164, areaServed: "IN", availableLanguage: ["English", "Hindi"] }],
+    contactPoint: [ORG.phone, ORG.altPhone].map((p) => ({ "@type": "ContactPoint", contactType: "customer support", telephone: p.e164, areaServed: "IN", availableLanguage: ["English", "Hindi"] })),
     areaServed: { "@type": "Country", name: ORG.areaServed },
     parentOrganization: { "@type": "Organization", name: ORG.parent.name, url: ORG.parent.url },
     knowsAbout: [

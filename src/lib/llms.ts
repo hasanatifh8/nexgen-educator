@@ -91,7 +91,7 @@ function footer() {
     "## Help and contact",
     "",
     `- Help & Support (payments, course access, lessons, certificates): ${url("/support")} — raise a request with your registered email and mobile number.`,
-    `- Phone: ${ORG.phone.label}`,
+    `- Phone: ${ORG.phone.label} or ${ORG.altPhone.label}`,
     ...OFFICES.map((o) => `- ${o.label}, ${o.city}: ${o.lines.join(", ")}, India`),
     "",
     "## Related platforms",

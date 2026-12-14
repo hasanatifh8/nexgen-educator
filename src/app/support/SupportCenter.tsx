@@ -7,7 +7,7 @@ import { SUPPORT_LIMITS, SUPPORT_TOPICS, type SupportTopic } from "@/lib/support
 import { raiseTicketAction, type RaiseTicketState } from "./actions";
 import { MESSAGE_HINT, QUICK_ANSWERS } from "./content";
 
-export type SupportContacts = { phone?: string; phoneHref?: string; whatsappHref?: string; email?: string };
+export type SupportContacts = { phone?: string; phoneHref?: string; altPhone?: string; altPhoneHref?: string; whatsappHref?: string; email?: string };
 export type MyTicket = { id: string; number: string; topic: string; status: string; resolved: boolean; updated: string };
 
 const TOPIC_ICON: Record<SupportTopic, (p: { className?: string }) => ReactNode> = {
@@ -330,6 +330,11 @@ export function ContactCard({ contacts }: { contacts: SupportContacts }) {
         {contacts.phone && (
           <a href={contacts.phoneHref} className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 font-semibold ring-1 ring-white/15 transition hover:bg-white/15">
             <IconPhone className="h-5 w-5 text-orange-300" /> Call {contacts.phone}
+          </a>
+        )}
+        {contacts.altPhone && (
+          <a href={contacts.altPhoneHref} className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 font-semibold ring-1 ring-white/15 transition hover:bg-white/15">
+            <IconPhone className="h-5 w-5 text-orange-300" /> Call {contacts.altPhone}
           </a>
         )}
         {contacts.email && (

@@ -151,6 +151,8 @@ export default function AboutPage() {
                 <dt className="font-medium text-slate-600">Phone</dt>
                 <dd className="mt-1">
                   <a href={`tel:${ORG.phone.e164}`} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.phone.label}</a>
+                  <br />
+                  <a href={`tel:${ORG.altPhone.e164}`} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.altPhone.label}</a>
                 </dd>
               </div>
               <div>

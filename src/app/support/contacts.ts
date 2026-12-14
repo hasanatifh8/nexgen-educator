@@ -1,3 +1,4 @@
+import { ORG } from "@/lib/organization";
 import { getSettings } from "@/lib/settings";
 import { normalizeMobile } from "@/lib/validation";
 import type { SupportContacts } from "./SupportCenter";
@@ -15,6 +16,8 @@ export async function supportContacts(): Promise<SupportContacts> {
     phoneHref: `tel:${mobile ? `+91${mobile}` : phone.replace(/[^\d+]/g, "")}`,
     ...(mobile ? { whatsappHref: `https://wa.me/91${mobile}?text=${encodeURIComponent("Hello NextGen Educator support, I need help with ")}` } : {}),
     ...(supportEmail ? { email: supportEmail } : {}),
+    // A second line to call, unless it is the same number as the main one.
+    ...(normalizeMobile(ORG.altPhone.label) !== mobile ? { altPhone: ORG.altPhone.label, altPhoneHref: `tel:${ORG.altPhone.e164}` } : {}),
   };
 }
 

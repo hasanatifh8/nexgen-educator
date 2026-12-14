@@ -61,6 +61,11 @@ async function HeroContacts() {
       <a href={c.phoneHref} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/15">
         <IconPhone className="h-4 w-4" /> {c.phone}
       </a>
+      {c.altPhone && (
+        <a href={c.altPhoneHref} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/15">
+          <IconPhone className="h-4 w-4" /> {c.altPhone}
+        </a>
+      )}
     </div>
   );
 }
