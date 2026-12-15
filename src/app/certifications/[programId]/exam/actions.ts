@@ -67,7 +67,7 @@ async function loadForUser(programId: string) {
           : eligible.reason === "orientation"
             ? "Complete the mandatory orientation and pass its quiz first — it unlocks every certification exam."
           : eligible.reason === "unverified"
-            ? "Your identity documents must be verified by our team before you can sit the certification exam."
+            ? "Your profile must be verified by our team before you can sit the certification exam."
             : "This exam unlocks after all of the program’s courses are assigned to you and completed.",
     } as const;
   }

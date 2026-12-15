@@ -154,7 +154,7 @@ export const ORIENTATION_COURSE: Course = {
           ## Six simple steps
 
           1. **Orientation** — this short course. It is the same for everyone and it is mandatory.
-          2. **Complete your profile** — add your details, a masked Aadhaar or PAN, and your CV, once. This is how we make sure every certificate belongs to the right person.
+          2. **Complete your profile** — add a few details about you and your teaching, once. No documents are needed.
           3. **Choose your courses** — use *Find my course* or browse the catalogue. Free courses: tap *Request access*. Paid courses: tap *Enroll now*.
           4. **Learn** — short lessons with examples, activities and quick checks. Your progress is saved automatically.
           5. **Take the exam** — when you finish a programme’s lessons, its timed online exam unlocks.
@@ -162,7 +162,7 @@ export const ORIENTATION_COURSE: Course = {
         `),
         note("Why is this orientation mandatory?", "Because everyone should start with the same strong foundation: what AI is, how to use it safely, and how the website works. You only do it once. Passing its quiz unlocks every certification exam."),
         quiz("After this orientation, what is the next step on your journey?", [
-          "Complete your profile with your details, ID and CV",
+          "Complete your profile with a few details about you and your teaching",
           "Take every certification exam at once",
           "Pay for all courses",
           "Wait for a certificate in the post",
@@ -278,7 +278,7 @@ export const ORIENTATION_COURSE: Course = {
           - **Certificates** — download, share and add to LinkedIn
           - **Resume upgrade** — your professionally improved CV, after you complete a course
           - **Payments** — fees, receipts and payment status
-          - **My profile** — your details and documents
+          - **My profile** — your details
         `),
         tip("Lost? Look for “Your next step”", "The big card at the top of My Learning always tells you the single most useful thing to do next."),
         activity("Explore (2 minutes)", `

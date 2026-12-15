@@ -225,7 +225,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                 ) : !user.profileComplete ? (
                   <>
                     <p className="mt-4 font-display text-xl font-bold">One step left</p>
-                    <p className="mt-1 text-sm text-slate-600">Complete your profile (ID and CV) so our team can verify you and assign this course.</p>
+                    <p className="mt-1 text-sm text-slate-600">Complete your profile (takes a minute, no documents) so our team can assign this course.</p>
                     <Link href={`/onboarding?next=${encodeURIComponent(enrollPath)}`} className="btn-primary mt-6 w-full py-3.5 text-base">Complete my profile</Link>
                   </>
                 ) : hasRequested ? (
@@ -281,7 +281,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                     : exam && !exam.ok && exam.remaining.length
                       ? `Finish ${exam.remaining.map((r) => r.title).join(", ")} to unlock the ${program.title} exam.`
                       : exam && !exam.ok && exam.reason === "unverified"
-                        ? `The ${program.title} exam unlocks once our team verifies your ID document.`
+                        ? `The ${program.title} exam unlocks once our team verifies your profile.`
                       : `Great work on finishing ${course.title}.`}
               </p>
             </div>

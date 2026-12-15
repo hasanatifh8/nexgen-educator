@@ -3,7 +3,7 @@ import { IconBadge, IconBook, IconCheck, IconShield, IconSparkles } from "../Ico
 
 const steps = [
   { icon: IconSparkles, title: "Register free", body: "Just your name, email and phone. Takes under a minute." },
-  { icon: IconShield, title: "Complete your profile", body: "Upload your ID and CV once, so your certificate is trusted by schools." },
+  { icon: IconShield, title: "Complete your profile", body: "Add a few details about you and your teaching. It takes a minute, with no documents to upload." },
   { icon: IconCheck, title: "Get your courses", body: "Pick a course. Our team unlocks it for you, and calls you first for paid ones." },
   { icon: IconBook, title: "Learn at your pace", body: "Short, simple lessons on your phone, whenever you have a free moment." },
   { icon: IconBadge, title: "Get certified", body: "Pass the online exam and download your certificate the same day." },

@@ -69,9 +69,9 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/my-learnin
     : !user.profileComplete
     ? student
       ? { title: "Waiting for your parent’s approval", text: "We emailed your parent or guardian a link to approve your account. Once they approve, you can start learning.", href: "/onboarding", cta: "Check status" }
-      : { title: "Complete your profile", text: "Upload your Aadhaar or PAN and your CV so our team can verify you and approve courses.", href: "/onboarding", cta: "Complete profile" }
+      : { title: "Complete your profile", text: "Add a few details about you and your teaching — it takes a minute, no documents needed — so our team can approve courses.", href: "/onboarding", cta: "Complete profile" }
     : v === "rejected"
-      ? { title: "Update your documents", text: user.verification.note || "Our team could not verify your documents.", href: "/onboarding", cta: "Update profile" }
+      ? { title: "Update your profile", text: user.verification.note || "Our team could not verify your profile details.", href: "/onboarding", cta: "Update profile" }
       : readyExams.length
         ? { title: `Take the ${readyExams[0].title} exam`, text: "You have completed every course in this program. Pass the exam to earn your certificate.", href: `/certifications/${readyExams[0].id}/exam`, cta: "Start exam" }
         : current
@@ -86,7 +86,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/my-learnin
     <div className="min-w-0 space-y-6">
       {sp.profile === "1" && (
         <p role="status" className="rounded-xl bg-emerald-50 px-5 py-4 text-sm text-emerald-800 ring-1 ring-emerald-200">
-          <span className="font-semibold">Profile submitted.</span> Our team will verify your documents, usually within 1–2 working days. Meanwhile, browse the catalog and request the courses you want.
+          <span className="font-semibold">Profile submitted.</span> Our team will review your profile, usually within 1–2 working days. Meanwhile, browse the catalog and request the courses you want.
         </p>
       )}
 

@@ -8,7 +8,7 @@ export type AccessUser = {
   profileComplete: boolean;
   assignedCourses: string[];
   progress: Record<string, string[]>;
-  /** Admin review of the learner's ID document. Certificates are only issued to verified identities. */
+  /** Admin review of the learner's profile. Certificates are only issued to verified learners. */
   verification: { status: "pending" | "verified" | "rejected" };
   /** Whether the mandatory orientation quiz is passed (precomputed for sessions) … */
   orientationPassed?: boolean;

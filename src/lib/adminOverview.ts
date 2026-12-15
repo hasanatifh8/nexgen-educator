@@ -90,7 +90,7 @@ export async function adminOverview(now = Date.now()) {
   const attention = [
     { key: "demos", count: newDemos.length, label: "School demo requests", hint: "Principals waiting for a call — high-value leads", href: "/admin/enquiries?status=new&course=school-demo", tone: "violet" },
     { key: "enquiries", count: newEnquiries.length - newDemos.length, label: "New course enquiries", hint: oldestNewEnquiry ? `Oldest waiting since ${new Date(oldestNewEnquiry).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" })}` : "Call-back requests from the website", href: "/admin/enquiries?status=new", tone: "orange" },
-    { key: "review", count: awaitingReview.length, label: "Profiles to verify", hint: "Check ID documents and photos", href: "/admin/users?filter=review", tone: "sky" },
+    { key: "review", count: awaitingReview.length, label: "Profiles to verify", hint: "Check profile details", href: "/admin/users?filter=review", tone: "sky" },
     { key: "requests", count: pendingRequests, label: "Course requests", hint: "Learners waiting for a course to be assigned", href: "/admin/users?filter=requests", tone: "amber" },
     { key: "applications", count: newApplications.length, label: "New job applications", hint: "From the Careers page", href: "/admin/careers?status=new", tone: "emerald" },
     { key: "waiting", count: waiting.length, label: "Courses with a waiting list", hint: "Open now — email the people waiting", href: "/admin/courses?status=waiting", tone: "violet" },

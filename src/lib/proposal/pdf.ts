@@ -661,7 +661,7 @@ export function buildProposalPdf(JsPDFCtor: typeof JsPDF, data: ProposalDocData,
   {
     const steps: [string, string, string][] = [
       ["Orientation call", "Week 1", "A short call with you and your coordinators to agree the programmes, the timeline and the list of teachers."],
-      ["Teacher registration", "Week 1", "Teachers register free in under a minute and complete a one-time profile with ID proof, so every certificate is trustworthy. Our team helps anyone who gets stuck."],
+      ["Teacher registration", "Week 1", "Teachers register free in under a minute and complete a short one-time profile, with no documents to upload. Our team helps anyone who gets stuck."],
       ["Self-paced learning", "Weeks 2–6", "Teachers learn in short lessons during free periods or at home. There is no fixed class time and progress is saved automatically."],
       ["Certification exam", "When ready", "When every lesson is complete, teachers take a timed online exam. Those who pass receive their certificate instantly."],
       ["Completion summary", "End of programme", "We share a list of certified teachers with their credential IDs — ready for your records, inspections, website and parent communication."],

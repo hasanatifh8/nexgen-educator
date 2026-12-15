@@ -74,7 +74,7 @@ export const isMinor = (dob: string) => {
 /** Students under 18 must have a parent’s consent before they can learn. */
 export const needsGuardianConsent = (u: AccountShape) => isStudent(u) && !!u.student && isMinor(u.student.dob) && u.guardian?.status !== "granted";
 
-/** Ready to learn: teachers after the ID + CV profile; students after their details (and parental consent if under 18). */
+/** Ready to learn: teachers after their profile details; students after their details (and parental consent if under 18). */
 export function isProfileComplete(u: AccountShape) {
   if (!isStudent(u)) return !!u.profile?.completedAt;
   return !!u.student?.completedAt && !needsGuardianConsent(u);

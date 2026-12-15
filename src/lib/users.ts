@@ -111,12 +111,16 @@ export type LearnerProfile = {
   state: string;
   qualification: string;
   experienceYears: number;
-  idType: "aadhaar" | "pan";
-  idDocument: StoredFile;
-  cv: StoredFile;
-  /** Passport-size photo (JPG/PNG), compared with the ID during verification. Absent on profiles from before it was asked. */
+  /**
+   * ID document, CV and passport photo: no longer asked for. Kept only on profiles submitted before the form dropped them,
+   * so those files stay viewable (and deletable on request) — new profiles never have them.
+   */
+  idType?: "aadhaar" | "pan";
+  idDocument?: StoredFile;
+  cv?: StoredFile;
   photo?: StoredFile;
-  consentAt: string;
+  /** When the learner consented to document storage — only on profiles that included documents. */
+  consentAt?: string;
   completedAt: string;
   /** Email of the admin who filled this in for the learner; absent when the learner submitted it. */
   enteredBy?: string;
@@ -376,8 +380,28 @@ async function updateUser(userId: string, fn: (u: StoredUser) => void) {
 export async function saveProfile(userId: string, profile: LearnerProfile) {
   return updateUser(userId, (u) => {
     u.profile = profile;
-    u.verification = { status: "pending" };
+    // No documents to re-check any more: editing details keeps a verified profile verified; anything else goes to review.
+    if (u.verification.status !== "verified") u.verification = { status: "pending" };
   });
+}
+
+/**
+ * Removes the ID document, photo and CV from a profile (the files themselves are deleted by the caller).
+ * Returns the removed files. Used for older profiles, from before the form stopped asking for documents.
+ */
+export async function clearProfileDocuments(userId: string): Promise<StoredFile[]> {
+  let removed: StoredFile[] = [];
+  await updateUser(userId, (u) => {
+    const p = u.profile;
+    if (!p) return;
+    removed = [p.idDocument, p.cv, p.photo].filter((f): f is StoredFile => !!f);
+    delete p.idType;
+    delete p.idDocument;
+    delete p.cv;
+    delete p.photo;
+    delete p.consentAt;
+  });
+  return removed;
 }
 
 /** Records a review decision. "pending" withdraws an earlier verification and puts the profile back in the queue. */

@@ -90,7 +90,7 @@ export function welcomeEmail(firstName: string, brand: Brand): Email {
     greeting: `Dear ${firstName},`,
     paragraphs: [
       `Thank you for registering with ${BRAND}. Your account has been created successfully.`,
-      "To get started, please log in and complete your educator profile. This takes about two minutes and requires a valid government ID (Aadhaar or PAN) and your CV. Our team reviews every profile before assigning courses, so completing it promptly helps you begin sooner.",
+      "To get started, please log in and complete your educator profile. It takes about a minute: just a few details about you and your teaching, with no documents to upload. Our team reviews every profile before assigning courses, so completing it promptly helps you begin sooner.",
     ],
     button: { label: "Log in and complete your profile", url: `${base}/login` },
     footnote: `If you did not create an account with ${BRAND}, please ignore this email.`,

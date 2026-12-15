@@ -186,7 +186,7 @@ async function Courses() {
                           {assigned.length < inProgram.length
                             ? `${inProgram.length - assigned.length} more course(s) in this program need to be assigned before the exam unlocks.`
                             : !exam.ok && exam.reason === "unverified"
-                              ? "All courses done! The exam unlocks as soon as our team verifies your ID document."
+                              ? "All courses done! The exam unlocks as soon as our team verifies your profile."
                             : eligible
                               ? "The exam for this program is coming soon."
                               : `Finish ${inProgram.length - done.length} more course(s) to unlock the exam.`}

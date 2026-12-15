@@ -197,7 +197,7 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
       <label className="flex items-start gap-3 text-sm text-slate-600">
         <input type="checkbox" name="terms" defaultChecked={v.terms} className="mt-0.5 h-4 w-4 accent-brand" {...aria("terms")} />
         <span>
-          I agree to the <a href="#" className="font-semibold text-brand-ink hover:underline">Terms of Service</a> and <a href="#" className="font-semibold text-brand-ink hover:underline">Privacy Policy</a>
+          I agree to the <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-brand-ink hover:underline">Terms of Service</a> and <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-brand-ink hover:underline">Privacy Policy</a>
           {minor ? ", and I have my parent’s permission to sign up." : "."}
         </span>
       </label>

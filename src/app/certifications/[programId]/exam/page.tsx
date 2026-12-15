@@ -61,7 +61,7 @@ async function ExamContent({ params }: { params: Params }) {
               {!eligible.ok && eligible.reason === "orientation"
                 ? "You’ve finished the coursework. One step left: complete the mandatory orientation and pass its short quiz — it unlocks every certification exam."
                 : !eligible.ok && eligible.reason === "unverified"
-                  ? "You’ve finished the coursework. Certificates are only issued to identity-verified learners, so the exam opens once our team verifies your ID document."
+                  ? "You’ve finished the coursework. Certificates are only issued to verified learners, so the exam opens once our team verifies your profile."
                   : program.orientation
                     ? "Finish every lesson of the orientation to unlock its short quiz."
                     : "Finish every course in this program to unlock the certification exam."}

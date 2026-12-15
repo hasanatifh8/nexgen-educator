@@ -23,7 +23,7 @@ const SECTIONS: Section[] = [
     page: "/teachers",
     signUp: "/register",
     who: "School teachers and educators in India (pre-primary to Class 12, CBSE, ICSE and state boards), including teachers who are new to technology.",
-    start: "Register free, then complete a profile with a masked Aadhaar or PAN card and a CV; the team verifies every educator before courses open.",
+    start: "Register free, then complete a short profile (mobile, city, qualification and teaching experience; no ID documents or CV); the team reviews every educator before courses open.",
   },
   {
     audience: "school",
@@ -88,7 +88,7 @@ function howItWorks() {
     "## How it works",
     "",
     `1. Register free at ${url("/register")} as a teacher, school student, college student or engineer/developer. Not sure which course fits? Answer four questions at ${url("/find-my-course")}.`,
-    "2. Complete a short profile. Teachers are verified with a masked ID and a CV; students and developers give a few details only. Students under 18 need a parent’s approval.",
+    "2. Complete a short profile with a few details — no ID documents or CV. Students under 18 need a parent’s approval.",
     online
       ? "3. Enroll in a course. Paid courses can be paid online (UPI, cards, netbanking) and open instantly, with an emailed receipt; promo codes from partner schools and colleges give discounts. Free courses open once the team approves the request."
       : "3. Enroll in a course. A representative calls to share payment details for paid courses; free courses open once the team approves the request.",

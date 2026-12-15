@@ -56,29 +56,29 @@ async function Onboarding({ searchParams }: { searchParams: PageProps<"/onboardi
           {p ? "Your profile" : `Welcome, ${user.firstName}! Let’s complete your profile`}
         </h1>
         <p className="mt-2 text-slate-600">
-          We verify every educator before assigning courses. This takes about 2 minutes.
+          A few details about you and your teaching. This takes about a minute.
         </p>
 
         {p && v.status === "pending" && (
           <p className="mt-6 rounded-lg bg-sky-50 px-4 py-3 text-sm text-sky-900 ring-1 ring-sky-100">
-            <span className="font-semibold">Submitted — under review.</span> You can update details or replace documents below.
+            <span className="font-semibold">Submitted — under review.</span> You can update your details below.
           </p>
         )}
         {v.status === "rejected" && (
           <p className="mt-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200">
-            <span className="font-semibold">Please update your profile.</span> {v.note || "Your documents could not be verified."}
+            <span className="font-semibold">Please update your profile.</span> {v.note || "Some of your details could not be verified."}
           </p>
         )}
         {v.status === "verified" && (
           <p className="mt-6 flex items-center gap-2 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 ring-1 ring-emerald-200">
-            <IconCheck className="h-4 w-4" /> Verified. Updating your documents will send your profile back for review.
+            <IconCheck className="h-4 w-4" /> Verified. You can update your details at any time.
           </p>
         )}
 
         <div className="mt-8">
           <ProfileForm
             next={dest ?? ""}
-            existing={p ? { phone: p.phone, city: p.city, state: p.state, qualification: p.qualification, experienceYears: p.experienceYears, idType: p.idType, idName: p.idDocument.originalName, cvName: p.cv.originalName, hasPhoto: !!p.photo } : null}
+            existing={p ? { phone: p.phone, city: p.city, state: p.state, qualification: p.qualification, experienceYears: p.experienceYears } : null}
           />
         </div>
       </section>

@@ -27,6 +27,8 @@ export default function TeacherCourses({ courses }: { courses: ProductCardData[]
 
   const topics = [...new Set(courses.map((c) => c.category))];
   const free = courses.filter((c) => c.price === 0).length;
+  const soon = courses.filter((c) => c.launch).length;
+  const open = courses.length - soon;
   const chips: { id: Filter; label: string; count: number }[] = [
     { id: "all", label: "All courses", count: courses.length },
     ...topics.map((t) => ({ id: t, label: TOPIC[t] ?? t, count: courses.filter((c) => c.category === t).length })),
@@ -43,10 +45,10 @@ export default function TeacherCourses({ courses }: { courses: ProductCardData[]
             <span className="eyebrow">Choose your course</span>
             <h2 id="courses-title" className="section-title mt-4">AI and teaching courses for teachers</h2>
             <p className="section-lede">
-              {courses.length} self-paced {courses.length === 1 ? "course" : "courses"} in simple language. Each one ends with an online exam and a certificate you can share.
+              {open} self-paced {open === 1 ? "course" : "courses"} open now{soon ? `, ${soon} more starting soon` : ""}, in simple language. Each one ends with an online exam and a certificate you can share.
             </p>
           </div>
-          <Link href="/find-my-course" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-orange-50 px-4 py-3 text-sm font-semibold text-accent-strong ring-1 ring-orange-100 hover:bg-orange-100 lg:self-auto">
+          <Link href="/find-my-course?who=teacher" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-orange-50 px-4 py-3 text-sm font-semibold text-accent-strong ring-1 ring-orange-100 hover:bg-orange-100 lg:self-auto">
             <IconSparkles className="h-4 w-4" /> Not sure? Find my course in 3 questions <IconArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -13,7 +13,7 @@ import { ACCOUNT_TYPES, ageOn } from "@/lib/accounts";
 import { WORK_STATUSES } from "@/app/register/validation";
 import { listNotes } from "@/lib/notes";
 import PickList from "../../notes/PickList";
-import { recordGuardianConsentAction, resendGuardianConsentAction, assignUserNotesAction, awardCertificateAction, reviewProfileAction, revokeCertificateAction, savePaymentAction, saveResumeAction } from "../../actions";
+import { recordGuardianConsentAction, resendGuardianConsentAction, assignUserNotesAction, awardCertificateAction, deleteProfileDocumentsAction, reviewProfileAction, revokeCertificateAction, savePaymentAction, saveResumeAction } from "../../actions";
 import ConfirmDelete from "../../ConfirmDelete";
 import { AccessDenied, Flash, adminSkeleton, one } from "../../ui";
 import { ProfileBadge } from "../badges";
@@ -43,11 +43,11 @@ function VerificationReview({ user }: { user: NonNullable<Awaited<ReturnType<typ
           <p className="mt-1.5 text-xs text-slate-500">Sends the profile back to “Awaiting review”. The learner can’t take certification exams until it is verified again.</p>
         </form>
         <details className="rounded-lg border border-slate-200 px-4 py-3">
-          <summary className="cursor-pointer text-sm font-semibold text-red-600">Something wrong with the documents?</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-red-600">Something wrong with the profile?</summary>
           <form action={reviewProfileAction} className="mt-3 space-y-3">
             <input type="hidden" name="userId" value={user.id} />
             <label htmlFor="note" className="block text-sm font-semibold text-navy-900">Note to learner</label>
-            <input id="note" name="note" required maxLength={300} placeholder="e.g. ID photo is blurry — please re-upload" className={noteInput} />
+            <input id="note" name="note" required maxLength={300} placeholder="e.g. Mobile number doesn’t work — please update it" className={noteInput} />
             <button name="decision" value="rejected" className="btn w-full border border-red-200 bg-white text-red-600 hover:bg-red-50"><IconX className="h-4 w-4" /> Request changes</button>
           </form>
         </details>
@@ -66,7 +66,7 @@ function VerificationReview({ user }: { user: NonNullable<Awaited<ReturnType<typ
       <label htmlFor="note" className="block text-sm font-semibold text-navy-900">
         Note to learner <span className="font-normal text-slate-400">(required when requesting changes)</span>
       </label>
-      <input id="note" name="note" defaultValue={v.status === "rejected" ? v.note : ""} maxLength={300} placeholder="e.g. ID photo is blurry — please re-upload" className={noteInput} />
+      <input id="note" name="note" defaultValue={v.status === "rejected" ? v.note : ""} maxLength={300} placeholder="e.g. Mobile number doesn’t work — please update it" className={noteInput} />
       <div className="flex gap-3">
         <button name="decision" value="verified" className="btn flex-1 bg-emerald-600 text-white hover:bg-emerald-700"><IconCheck className="h-4 w-4" /> Verify</button>
         <button name="decision" value="rejected" className="btn flex-1 border border-red-200 bg-white text-red-600 hover:bg-red-50">
@@ -142,7 +142,7 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
       </div>
 
       <Flash
-        saved={saved === "payment" ? "payment" : saved === "resume" ? "resume upgrade" : saved === "assignments" ? "course assignments" : saved === "notes" ? "PDF notes access" : saved === "profile" ? "learner profile" : saved === "certificate" ? "certificate" : saved === "certificate-revoked" ? "certificate withdrawal" : saved === "verified" ? "verification (verified)" : saved === "rejected" ? "verification (changes requested)" : saved === "withdraw" ? "verification withdrawal" : undefined}
+        saved={saved === "payment" ? "payment" : saved === "resume" ? "resume upgrade" : saved === "assignments" ? "course assignments" : saved === "notes" ? "PDF notes access" : saved === "profile" ? "learner profile" : saved === "certificate" ? "certificate" : saved === "certificate-revoked" ? "certificate withdrawal" : saved === "verified" ? "verification (verified)" : saved === "rejected" ? "verification (changes requested)" : saved === "withdraw" ? "verification withdrawal" : saved === "documents" ? "document deletion" : undefined}
         error={one(sp.error)}
       />
 
@@ -258,10 +258,15 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
 
           {p && (
             <section className="card p-6">
-              <h2 className="font-display text-lg font-semibold text-navy-900">Documents</h2>
+              <h2 className="font-display text-lg font-semibold text-navy-900">{p.idDocument || p.photo || p.cv ? "Documents and review" : "Profile review"}</h2>
               <div className="mt-4 space-y-4">
-                {!p.photo && (
-                  <p className="rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-900 ring-1 ring-amber-200">No passport photo yet — this profile was submitted before photos were required. It will be asked for if the learner resubmits.</p>
+                {/* The profile form no longer asks for ID, photo or CV; only profiles submitted earlier still have them. */}
+                {(p.idDocument || p.photo || p.cv) && (
+                  <form action={deleteProfileDocumentsAction} className="flex flex-col gap-3 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600 ring-1 ring-slate-200 sm:flex-row sm:items-center sm:justify-between">
+                    <input type="hidden" name="userId" value={user.id} />
+                    <span>Uploaded before the profile form stopped asking for documents. Delete them if the learner asks.</span>
+                    <button className="btn shrink-0 border border-red-200 bg-white py-1.5 text-xs text-red-600 hover:bg-red-50">Delete documents</button>
+                  </form>
                 )}
                 {([["photo", "Passport-size photo", p.photo], ["id", p.idType === "pan" ? "PAN card" : "Aadhaar (masked)", p.idDocument], ["cv", "CV", p.cv]] as const)
                   .flatMap(([kind, label, f]) => (f ? [[kind, label, f] as const] : []))

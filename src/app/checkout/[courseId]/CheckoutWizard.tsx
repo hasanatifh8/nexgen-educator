@@ -124,10 +124,10 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
               <IconShield className="mt-0.5 h-4 w-4 shrink-0" />
               <p>
                 {learner.verification === "verified"
-                  ? "Your ID and CV are verified."
+                  ? "Your profile is verified."
                   : learner.verification === "rejected"
-                    ? "Our team asked you to update your documents. You can continue, but please update your profile so we can assign the course."
-                    : "Your ID and CV are with our team for verification. You can continue — we complete this before assigning the course."}
+                    ? "Our team asked you to update your profile. You can continue, but please update it so we can assign the course."
+                    : "Your profile is with our team for review. You can continue — we complete this before assigning the course."}
               </p>
             </div>
             <p className="mt-5 text-sm text-slate-600">

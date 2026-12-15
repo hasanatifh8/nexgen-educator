@@ -41,7 +41,7 @@ export default function PortalLayout({ children }: LayoutProps<"/my-learning">) 
       <main className="min-w-0 flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</div>
         <p className="flex items-center justify-center gap-2 px-4 pb-8 text-xs text-slate-500">
-          <IconShield className="h-4 w-4" /> Your documents are private — only you and our verification team can see them.
+          <IconShield className="h-4 w-4" /> Your details are private — only you and our team can see them.
         </p>
       </main>
       <Suspense fallback={null}>

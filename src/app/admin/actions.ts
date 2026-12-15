@@ -21,7 +21,7 @@ import { MAX_NOTE_BYTES, MAX_NOTE_LABEL } from "@/lib/uploadLimits";
 import { createNote, deleteNote, getNote, setNoteAssignees, setUserNotes, updateNote } from "@/lib/notes";
 import { createPromoCode, deletePromoCode, setPromoActive } from "@/lib/promo";
 import { PROMO_CODE_RE, normalizePromoCode } from "@/lib/enrollment";
-import { PAYMENT_STATUSES, RESUME_STATUSES, awardCertificate, createPasswordResetToken, findUserById, listUsers, revokeCertificate, setAssignedCourses, setPayment, setResumeService, setVerification, type PaymentStatus, type ResumeStatus } from "@/lib/users";
+import { PAYMENT_STATUSES, RESUME_STATUSES, awardCertificate, clearProfileDocuments, createPasswordResetToken, findUserById, listUsers, revokeCertificate, setAssignedCourses, setPayment, setResumeService, setVerification, type PaymentStatus, type ResumeStatus } from "@/lib/users";
 import { getCatalog } from "@/lib/catalogStore";
 import { certificateIssuedEmail, courseApprovedEmail, courseOpenEmail, passwordResetEmail, notesSharedEmail, paymentReceivedEmail, resumeReadyEmail } from "@/lib/emails";
 import { emailBrand, sendMail } from "@/lib/mailer";
@@ -572,21 +572,27 @@ export async function deletePromoAction(fd: FormData) {
   redirect("/admin/promo-codes?deleted=1");
 }
 
+/** Deletes the ID document, photo and CV from an older profile, e.g. when the learner asks for them to be removed. */
+export async function deleteProfileDocumentsAction(fd: FormData) {
+  await assertAdmin();
+  const userId = str(fd, "userId");
+  const removed = await clearProfileDocuments(userId);
+  for (const f of removed) await deleteUpload(userId, f);
+  redirect(`/admin/users/${userId}?saved=documents`);
+}
+
 // --- Profile completed by an admin ------------------------------------------------
 
-/** An admin completes or corrects a learner's profile, e.g. when the learner can't upload documents themselves. */
+/** An admin completes or corrects a learner's profile, e.g. when the learner can't fill it in themselves. */
 export async function adminSaveProfileAction(_prev: ProfileState, fd: FormData): Promise<ProfileState> {
   const admin = await assertAdmin();
   const userId = str(fd, "userId");
   const user = await findUserById(userId);
   if (!user) redirect("/admin/users");
-  const wasVerified = user.verification.status === "verified";
-  const newDocuments = ["idDocument", "cv", "photo"].some((k) => { const f = fd.get(k); return f instanceof File && f.size > 0; });
   const errors = await submitProfile(user, fd, admin.email);
   if (errors) return errors;
-  // Saving resets review to pending. An admin's own correction of details keeps an already-verified profile verified;
-  // new documents need the admin to tick "verified" (or go through normal review).
-  if (fd.get("verifyNow") === "on" || (wasVerified && !newDocuments)) await setVerification(userId, "verified", undefined, admin.email);
+  // A verified profile stays verified (saveProfile); otherwise it goes to review unless the admin ticks "verified".
+  if (fd.get("verifyNow") === "on") await setVerification(userId, "verified", undefined, admin.email);
   redirect(`/admin/users/${userId}?saved=profile`);
 }
 

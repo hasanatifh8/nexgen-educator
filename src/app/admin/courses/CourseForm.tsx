@@ -53,7 +53,7 @@ export default function CourseForm({ course, programs }: { course?: CourseSummar
             {LEVELS.map((l) => <option key={l}>{l}</option>)}
           </select>
         </Field>
-        <Field id="enrolled" label={<>Enrolled label <span className="font-normal text-slate-400">(optional)</span></>} error={fe.enrolled} hint="e.g. 2.4k — blank shows “New”.">
+        <Field id="enrolled" label={<>Enrolled label <span className="font-normal text-slate-400">(optional)</span></>} error={fe.enrolled} hint="Not shown on the public site. The course cards no longer display hand-typed enrolment figures.">
           <input id="enrolled" name="enrolled" defaultValue={course?.enrolled} className={inputCls(!!fe.enrolled)} />
         </Field>
       </div>

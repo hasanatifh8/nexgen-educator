@@ -51,7 +51,7 @@ async function RequestSent({ params }: { params: P["params"] }) {
       ]
     : [
         { title: "Request received", text: `Submitted on ${fmtDate(request.at)}. A confirmation has been sent to ${user.email}.`, done: true },
-        { title: "Review by our team", text: verified ? "We check your request and confirm the course is right for you." : "We verify your profile documents and review your request together.", done: false },
+        { title: "Review by our team", text: verified ? "We check your request and confirm the course is right for you." : "We review your profile and your request together.", done: false },
         { title: "Course approved", text: "You receive an email, and the course appears in My courses, ready to start.", done: false },
       ];
 

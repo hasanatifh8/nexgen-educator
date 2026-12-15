@@ -133,7 +133,7 @@ async function Resume() {
             <Preview kind="resume" file={stage === "ready" ? service?.file : undefined} label="Upgraded resume — by our team" accent="bg-gradient-to-r from-accent to-amber-500 text-white" />
           </div>
         ) : (
-          <Panel><p className="text-sm text-slate-600">Upload your CV in <Link href="/onboarding" className="font-semibold text-brand-ink hover:underline">your profile</Link> so our team can upgrade it.</p></Panel>
+          <Panel><p className="text-sm text-slate-600">Send your current CV (PDF) to our team through <Link href="/support" className="font-semibold text-brand-ink hover:underline">Help &amp; Support</Link> so we can upgrade it.</p></Panel>
         )}
       </div>
     </>

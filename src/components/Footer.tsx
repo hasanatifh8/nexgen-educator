@@ -6,8 +6,8 @@ import Logo from "./Logo";
 
 const columns = [
   { title: "Platform", links: [["Courses", "/courses"], ["Find my course", "/find-my-course"], ["Free AI courses", "/free-ai-learning"], ["How it works", "/teachers#how-it-works"], ["Practice Tests", "/teachers#practice-tests"], ["FAQ", "/teachers#faq"]] },
-  { title: "Solutions", links: [["For Teachers", "/teachers"], ["For Students", "/students"], ["For Tech Careers", "/engineering"], ["Create Account", "/register"], ["For Institutions", "/teachers#institutions"], ["Verify a Certificate", "/verify"], ["Partner Program", "#"]] },
-  { title: "Company", links: [["About Us", "/about"], ["Careers", "/careers"], ["Blog", "#"], ["Help & Support", "/support"]] },
+  { title: "Solutions", links: [["For Teachers", "/teachers"], ["For Students", "/students"], ["For Tech Careers", "/engineering"], ["Create Account", "/register"], ["For Institutions", "/teachers#institutions"], ["Verify a Certificate", "/verify"]] },
+  { title: "Company", links: [["About Us", "/about"], ["Careers", "/careers"], ["Help & Support", "/support"]] },
 ];
 
 const noopSubscribe = () => () => {};
@@ -58,10 +58,9 @@ export default function Footer() {
           <div className="mt-6 flex flex-col gap-4 text-xs sm:flex-row sm:items-center sm:justify-between">
             <p>© {year} NextGen Educator. All rights reserved.</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              <li><a href="#" className="inline-flex min-h-10 items-center hover:text-white sm:min-h-0">Privacy Policy</a></li>
-              <li><a href="#" className="inline-flex min-h-10 items-center hover:text-white sm:min-h-0">Terms of Service</a></li>
-              <li><a href="#" className="inline-flex min-h-10 items-center hover:text-white sm:min-h-0">Cookie Settings</a></li>
-              <li><a href="#" className="inline-flex min-h-10 items-center hover:text-white sm:min-h-0">Accessibility</a></li>
+              {[["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Cookies", "/privacy#cookies"], ["Accessibility", "/accessibility"]].map(([label, href]) => (
+                <li key={href}><Link href={href} className="inline-flex min-h-10 items-center hover:text-white sm:min-h-0">{label}</Link></li>
+              ))}
             </ul>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { IconAlert, IconCheck, IconClock, IconDownload, IconFile, IconPencil, Ic
 import { fmtDate, fmtSize } from "@/lib/learner";
 import type { StoredFile } from "@/lib/users";
 import { loadLearner } from "../data";
-import { Empty, PageTitle, Panel, Pill, portalSkeleton } from "../ui";
+import { PageTitle, Panel, Pill, portalSkeleton } from "../ui";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -35,7 +35,14 @@ async function Profile() {
   const { record: u } = await loadLearner("/my-learning/profile");
   const p = u.profile;
   const v = u.verification;
-  const fields = [!!p?.phone, !!p?.city, !!p?.qualification, p?.experienceYears !== undefined, !!p?.idDocument, !!p?.cv, !!u.institution];
+  const fields = [!!p?.phone, !!p?.city, !!p?.qualification, p?.experienceYears !== undefined, !!u.institution];
+  // Profiles from before the form stopped asking for documents may still hold them; new profiles never do.
+  const docs = [
+    ...(p?.idDocument ? [{ kind: "id" as const, label: p.idType === "pan" ? "PAN card" : "Aadhaar (masked)", file: p.idDocument }] : []),
+    ...(p?.photo ? [{ kind: "photo" as const, label: "Passport-size photo", file: p.photo }] : []),
+    ...(p?.cv ? [{ kind: "cv" as const, label: "CV / resume (original)", file: p.cv }] : []),
+    ...(u.resumeService?.file ? [{ kind: "resume" as const, label: "Enhanced resume (by our team)", file: u.resumeService.file }] : []),
+  ];
   const completeness = Math.round(((fields.filter(Boolean).length + 3) / (fields.length + 3)) * 100); // name, email and role are always set
 
   return (
@@ -43,7 +50,7 @@ async function Profile() {
       <PageTitle
         eyebrow="Account"
         title="My profile"
-        subtitle="Your personal details and the documents you shared for verification."
+        subtitle="Your personal and teaching details."
         action={<Link href="/onboarding" className="btn-primary"><IconPencil className="h-4 w-4" /> {p ? "Update profile" : "Complete profile"}</Link>}
       />
 
@@ -70,17 +77,18 @@ async function Profile() {
             </dl>
           </Panel>
 
-          <Panel title="Documents">
-            {p ? (
+          {docs.length > 0 && (
+            <Panel title="Documents">
               <div className="space-y-3">
-                <DocCard kind="id" label={p.idType === "pan" ? "PAN card" : "Aadhaar (masked)"} file={p.idDocument} />
-                <DocCard kind="cv" label="CV / resume (original)" file={p.cv} />
-                {u.resumeService?.file && <DocCard kind="resume" label="Enhanced resume (by our team)" file={u.resumeService.file} />}
+                {docs.map((d) => <DocCard key={d.kind} kind={d.kind} label={d.label} file={d.file} />)}
               </div>
-            ) : (
-              <Empty title="No documents uploaded yet">Upload your government ID and CV to get verified and start learning.</Empty>
-            )}
-          </Panel>
+              {(p?.idDocument || p?.photo || p?.cv) && (
+                <p className="mt-4 text-xs text-slate-500">
+                  We no longer ask for ID, photo or CV. Want the ones you uploaded earlier deleted? Ask us on <Link href="/support" className="font-semibold text-brand-ink hover:underline">Help &amp; Support</Link>.
+                </p>
+              )}
+            </Panel>
+          )}
         </div>
 
         <div className="min-w-0 space-y-6">

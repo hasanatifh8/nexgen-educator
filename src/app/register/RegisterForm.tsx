@@ -205,8 +205,8 @@ export default function RegisterForm({ picks = [] }: { picks?: PickedCourse[] })
         <label className="flex items-start gap-3 text-sm text-slate-600">
           <input type="checkbox" name="terms" defaultChecked={v.terms} className="mt-0.5 h-4 w-4 accent-brand" {...aria("terms")} />
           <span>
-            I agree to the <a href="#" className="font-semibold text-brand-ink hover:underline">Terms of Service</a> and{" "}
-            <a href="#" className="font-semibold text-brand-ink hover:underline">Privacy Policy</a>.
+            I agree to the <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-brand-ink hover:underline">Terms of Service</a> and{" "}
+            <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-brand-ink hover:underline">Privacy Policy</a>.
           </span>
         </label>
         {errors.terms && <p id="terms-error" className="-mt-1 pl-7 text-xs font-medium text-red-600">{errors.terms}</p>}

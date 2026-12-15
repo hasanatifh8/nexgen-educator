@@ -27,7 +27,7 @@ async function Finder({ searchParams }: { searchParams: PageProps<"/find-my-cour
 
 const after = [
   { icon: IconSparkles, title: "Register free", body: "One sign-up for teachers, students and developers — it takes a minute." },
-  { icon: IconShield, title: "Complete your profile", body: "Teachers add ID and CV; students and developers just a few details." },
+  { icon: IconShield, title: "Complete your profile", body: "A few details about you — no documents needed." },
   { icon: IconPhone, title: "We help you start", body: "Our team unlocks your courses — and calls you first for paid ones." },
   { icon: IconBook, title: "Learn at your pace", body: "Short lessons on your phone, whenever you have a free moment." },
   { icon: IconBadge, title: "Get certified", body: "Pass the online exam and download your certificate the same day." },

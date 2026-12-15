@@ -241,7 +241,8 @@ export default function CourseCatalog({ courses, programs, viewer, syllabusText 
                       <IconSignal className="h-3.5 w-3.5" /> {c.level}
                     </span>
                     <span className="flex items-center gap-1.5"><IconBook className="h-4 w-4" /> {c.lessonCount} lessons</span>
-                    <span>{c.enrolled ? `${c.enrolled} enrolled` : "New"}</span>
+                    {/* No enrolment figures here: the old hand-typed labels weren't real counts. Show real numbers only once they come from actual enrolments. */}
+                    {c.launch && <span>Opening soon</span>}
                   </div>
 
                   <p className="mt-4 flex items-center gap-2 rounded-lg bg-orange-50/70 px-3 py-2 ring-1 ring-orange-100" title="Certificate awarded on completion">
