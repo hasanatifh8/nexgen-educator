@@ -120,13 +120,36 @@ export function courseLd(course: Course, program?: Program) {
   };
 }
 
-export function courseListLd(courses: Course[], name = `${ORG.name} courses`) {
+export function courseListLd(courses: Course[], name = `${ORG.name} courses`, id?: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    ...(id ? { "@id": id } : {}),
     name,
     numberOfItems: courses.length,
     itemListElement: courses.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/courses/${c.id}`), name: c.title })),
+  };
+}
+
+/**
+ * An audience landing page: what it is about, who it is for and the searches it answers, with its course list as
+ * the main content — so answer engines can tie "AI courses for teachers" to /teachers.
+ */
+export function landingPageLd({ path, name, description, keywords, audiences, listId }: { path: string; name: string; description: string; keywords: readonly string[]; audiences: Audience[]; listId: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name,
+    description,
+    inLanguage: ORG.language,
+    isPartOf: { "@id": SITE_ID },
+    publisher: { "@id": ORG_ID },
+    about: { "@type": "Thing", name },
+    audience: audiences.map(audienceLd),
+    keywords: keywords.join(", "),
+    mainEntity: { "@id": listId },
   };
 }
 

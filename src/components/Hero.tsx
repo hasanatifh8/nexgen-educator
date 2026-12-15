@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { HeroCertificate } from "./home/HomeCatalog";
 import { HERO, OUTCOME_QUOTES, PARTNERS, PROOF_STATS } from "@/lib/marketing";
+import { LANDING } from "@/lib/seo";
 import { IconArrowRight, IconBadge, IconCheck, IconShield, IconSparkles } from "./Icons";
 
 /** Plain-language facts for teachers who are new to online learning. Always true, so safe before there are learner numbers. */
@@ -22,13 +23,14 @@ export default function Hero() {
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:px-8 lg:pt-24 lg:pb-28">
         <div className="animate-fade-up">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-sky-200">
-            <IconSparkles className="h-4 w-4 text-accent" /> {HERO.eyebrow}
-          </span>
-          <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          {/* The page's main heading names the search it should win; the big line below is the emotional hook. */}
+          <h1 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-sky-200">
+            <IconSparkles className="h-4 w-4 text-accent" /> {LANDING.teachers.heading}
+          </h1>
+          <p className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {HERO.headline}{" "}
             <span className="bg-gradient-to-r from-brand to-brand-teal bg-clip-text text-transparent">{HERO.headlineAccent}</span>
-          </h1>
+          </p>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-slate-300">{HERO.lede}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="#courses" className="btn-primary px-6 py-3.5 text-base">

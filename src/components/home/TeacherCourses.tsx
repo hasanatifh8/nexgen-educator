@@ -40,8 +40,8 @@ export default function TeacherCourses({ courses }: { courses: ProductCardData[]
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <span className="eyebrow">Courses for teachers</span>
-            <h2 id="courses-title" className="section-title mt-4">Choose your course</h2>
+            <span className="eyebrow">Choose your course</span>
+            <h2 id="courses-title" className="section-title mt-4">AI and teaching courses for teachers</h2>
             <p className="section-lede">
               {courses.length} self-paced {courses.length === 1 ? "course" : "courses"} in simple language. Each one ends with an online exam and a certificate you can share.
             </p>

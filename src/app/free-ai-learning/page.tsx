@@ -111,7 +111,7 @@ export default function FreeAiLearningPage() {
             </ul>
             <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/register" className="btn-primary px-6 py-3">Start learning free <IconArrowRight className="h-4 w-4" /></Link>
-              <Link href="/courses" className="btn-secondary px-6 py-3">See our courses</Link>
+              <Link href="/teachers" className="btn-secondary px-6 py-3">See our AI courses for teachers</Link>
             </div>
           </div>
         </section>

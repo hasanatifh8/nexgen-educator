@@ -11,7 +11,6 @@ import type { FinderAnswers } from "./courseFinder";
  */
 
 export const HERO = {
-  eyebrow: "Made for teachers in Indian schools",
   headline: "Schools are changing fast.",
   headlineAccent: "Make sure your career keeps up.",
   lede:

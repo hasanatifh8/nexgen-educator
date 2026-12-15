@@ -21,7 +21,7 @@ const DOORS = [
     title: "I’m a teacher",
     body: "Learn to use AI in your classroom step by step, and earn a certificate that schools can verify.",
     points: ["No technical skills needed", "NEP 2020-ready professional development", "QR-verifiable certificate"],
-    cta: "See teacher courses",
+    cta: "See AI courses for teachers",
     tone: "from-sky-500/25 to-cyan-400/10 ring-sky-300/30",
     icon: IconBook,
   },
@@ -31,7 +31,7 @@ const DOORS = [
     title: "I’m a student",
     body: "Use AI to study smarter, stay safe and honest, and build future-ready skills.",
     points: ["Classes 6–12 and college tracks", "Parent-approved and safe for under-18s", "Certificate for your portfolio"],
-    cta: "See student courses",
+    cta: "See AI courses for students",
     tone: "from-violet-500/30 to-fuchsia-400/10 ring-violet-300/30",
     icon: IconSparkles,
     sub: [
@@ -45,14 +45,14 @@ const DOORS = [
     title: "I’m in tech",
     body: "Studying, already working, or looking for your next job — learn to build and ship real AI.",
     points: ["B.E. · B.Tech · BCA · MCA", "Working professionals and job seekers", "Real code and industry capstone projects"],
-    cta: "See tech courses",
+    cta: "See the AI engineering course",
     tone: "from-emerald-500/25 to-cyan-400/10 ring-emerald-300/30",
     icon: IconCode,
   },
 ] as const;
 
 const GROUPS: { audience: Audience; title: string; href: string }[] = [
-  { audience: "teachers", title: "Popular with teachers", href: "/teachers" },
+  { audience: "teachers", title: "AI courses for teachers", href: "/teachers" },
   { audience: "school", title: "For school students", href: "/students#school" },
   { audience: "college", title: "For college students", href: "/students#college" },
   { audience: "engineers", title: "For tech careers", href: "/engineering" },
@@ -135,7 +135,7 @@ export default function Home() {
                         ))}
                       </div>
                     )}
-                    <Link href={d.href} className="btn-primary mt-6 py-3.5 text-base whitespace-nowrap lg:px-4">{d.cta} <IconArrowRight className="h-4 w-4" /></Link>
+                    <Link href={d.href} className="btn-primary mt-6 py-3.5 text-center text-base text-balance lg:px-4">{d.cta} <IconArrowRight className="h-4 w-4" /></Link>
                   </div>
                 );
               })}

@@ -13,13 +13,9 @@ import { onlinePaymentsEnabled } from "@/lib/paymentProvider";
 import { toProductCard } from "@/lib/productCard";
 import AudienceJsonLd from "@/components/AudienceJsonLd";
 import { STUDENT_FAQ } from "@/lib/audienceFaqs";
-import { pageMetadata } from "@/lib/seo";
+import { LANDING, landingMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "For students — learn AI the smart, safe and honest way",
-  description: "AI courses for school students (Classes 6–12) and college students in India: use AI to study smarter, stay safe online, and build advanced AI skills, with a verifiable certificate.",
-  path: "/students", ownImage: true,
-});
+export const metadata: Metadata = landingMetadata(LANDING.students);
 
 const TRACKS = [
   {
@@ -95,19 +91,19 @@ export default function StudentsPage() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <AudienceJsonLd audiences={["school", "college"]} listName="AI courses for school and college students" crumb={{ name: "For students", path: "/students" }} faqs={STUDENT_FAQ} />
+        <AudienceJsonLd audiences={["school", "college"]} listName="AI courses for school and college students" crumb={{ name: "AI courses for students", path: "/students" }} faqs={STUDENT_FAQ} page={LANDING.students} />
         <section className="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-900 to-violet-950 text-white">
           <div className="bg-grid absolute inset-0" aria-hidden="true" />
           <div className="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-violet-500/30 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8 lg:pt-24">
             <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-violet-200">
-                <IconSparkles className="h-4 w-4 text-accent" /> For students
-              </span>
-              <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+              <h1 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-violet-200">
+                <IconSparkles className="h-4 w-4 text-accent" /> {LANDING.students.heading}
+              </h1>
+              <p className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
                 AI is changing how you learn.{" "}
                 <span className="bg-gradient-to-r from-violet-300 to-brand-teal bg-clip-text text-transparent">Learn to use it the smart, safe and honest way.</span>
-              </h1>
+              </p>
               <p className="mt-6 max-w-2xl text-lg text-slate-300">Courses for school students (Classes 6–12) and advanced courses for college students. Short lessons, fun activities and a certificate you can be proud of.</p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a href="#school" className="btn-primary px-6 py-3.5 text-base">I’m in school (Classes 6–12) <IconArrowRight className="h-4 w-4" /></a>

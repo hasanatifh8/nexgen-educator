@@ -11,13 +11,9 @@ import { getPublicCatalog } from "@/lib/catalogStore";
 import { SHIP_AI_COURSE, SHIP_AI_TAGLINES } from "@/lib/seed/shipAi";
 import AudienceJsonLd from "@/components/AudienceJsonLd";
 import { ENGINEERING_FAQ } from "@/lib/audienceFaqs";
-import { pageMetadata } from "@/lib/seo";
+import { LANDING, landingMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Ship AI: Zero to Production — AI engineering for tech careers",
-  description: "Stop building demos. Start shipping AI. A hands-on production AI engineering course for B.E., B.Tech, BCA and MCA students, working professionals and job seekers: FastAPI, structured outputs, hybrid RAG, agents, MCP, evals, guardrails, Docker, streaming and cost engineering.",
-  path: "/engineering", ownImage: true,
-});
+export const metadata: Metadata = landingMetadata(LANDING.engineering);
 
 const COURSE_URL = `/courses/${SHIP_AI_COURSE.id}`;
 const SIGN_UP = "/register?as=developer";
@@ -108,19 +104,19 @@ export default function EngineeringPage() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <AudienceJsonLd audiences={["engineers"]} listName="AI engineering courses for tech careers" crumb={{ name: "For tech careers", path: "/engineering" }} faqs={ENGINEERING_FAQ} />
+        <AudienceJsonLd audiences={["engineers"]} listName="AI engineering courses for tech careers" crumb={{ name: "AI engineering course", path: "/engineering" }} faqs={ENGINEERING_FAQ} page={LANDING.engineering} />
         <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-navy-900 to-cyan-950 text-white">
           <div className="bg-grid absolute inset-0" aria-hidden="true" />
           <div className="absolute -top-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-cyan-500/25 blur-3xl" aria-hidden="true" />
           <div className="absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full bg-violet-500/20 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:px-8 lg:pt-24">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-cyan-200">
-                <IconSparkles className="h-4 w-4 text-accent" /> For B.E. · B.Tech · BCA · MCA · working professionals · job seekers
-              </span>
-              <h1 className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                Ship AI: <span className="bg-gradient-to-r from-cyan-300 via-brand-teal to-violet-300 bg-clip-text text-transparent">Zero to Production</span>
+              <h1 className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-cyan-200">
+                <IconSparkles className="h-4 w-4 shrink-0 text-accent" /> {LANDING.engineering.heading}
               </h1>
+              <p className="mt-6 font-display text-4xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+                Ship AI: <span className="bg-gradient-to-r from-cyan-300 via-brand-teal to-violet-300 bg-clip-text text-transparent">Zero to Production</span>
+              </p>
               <p className="mt-5 font-display text-xl font-semibold text-white sm:text-2xl">{SHIP_AI_TAGLINES.headline}</p>
               <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-300">{SHIP_AI_TAGLINES.sub}</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
