@@ -10,7 +10,7 @@ import { courseProgress } from "@/components/learn/progress";
 import { IconArrowRight, IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconClock, IconLock, IconPlay, IconTimer } from "@/components/Icons";
 import { connection } from "next/server";
 import { canAccessCourse, examEligibility } from "@/lib/access";
-import { GST_RATE, formatINR, launchLabel, priceShort, priceWithGst, signupAsFor } from "@/lib/catalog";
+import { GST_RATE, formatINR, launchLabel, priceShort, priceWithGst, signupAsFor, REPLACED_BY } from "@/lib/catalog";
 import { getLaunchInterest } from "@/lib/launchInterest";
 import { getCatalog, getPublicCatalog } from "@/lib/catalogStore";
 import JsonLd from "@/components/JsonLd";
@@ -49,7 +49,12 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
   const program = course && programs.find((p) => p.id === course.programId);
   if (!course || !program) notFound();
   // Disabled courses stay open only to admins and learners who were already assigned them.
-  if (course.disabled && !(user?.isAdmin || user?.assignedCourses.includes(course.id))) notFound();
+  if (course.disabled && !(user?.isAdmin || user?.assignedCourses.includes(course.id))) {
+    // A retired course sends visitors (and old links) to the course that replaced it, while that one is on offer.
+    const next = courses.find((c) => c.id === REPLACED_BY[course.id] && !c.disabled);
+    if (next) redirect(`/courses/${next.id}`);
+    notFound();
+  }
 
   // The mandatory orientation has no sales page: go straight to the next lesson, or to its quiz when done.
   if (program.orientation) {

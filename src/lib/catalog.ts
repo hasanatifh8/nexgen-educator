@@ -173,6 +173,16 @@ export const toPublicProgram = ({ exam, ...p }: Program): PublicProgram => ({
   exam: { minutes: exam.minutes, passPercent: exam.passPercent, questionCount: exam.questions.length },
 });
 
+/**
+ * Retired course → the course that replaced it. Visitors who open a retired (disabled) course they don't have
+ * are sent to its replacement instead of a “not found” page.
+ */
+export const REPLACED_BY: Record<string, string> = {
+  "introduction-to-ai-for-class-teachers": "generative-ai-prompt-engineering-for-educators",
+  "genai-foundations": "generative-ai-prompt-engineering-for-educators",
+  "prompt-engineering": "generative-ai-prompt-engineering-for-educators",
+};
+
 export const coursesFor = <C extends { programId: string }>(courses: C[], programId: string) => courses.filter((c) => c.programId === programId);
 /** Today in India as YYYY-MM-DD. */
 export const todayIST = () => new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);

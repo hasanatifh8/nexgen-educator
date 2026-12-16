@@ -2,7 +2,8 @@ import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
 import { SEED_CATALOG, todayIST, type Block, type Catalog, type Course, type Exam, type Module, type Program } from "./catalog";
 import { EMPTY_CONTENT, SEED_CONTENT } from "./seedContent";
-import { INTRO_AI_COURSE, INTRO_AI_PROGRAM } from "./seed/introAiCourse";
+import { INTRO_AI_COURSE, INTRO_AI_COURSE_ID, INTRO_AI_PROGRAM } from "./seed/introAiCourse";
+import { FLAGSHIP_COURSE, FLAGSHIP_PROGRAM } from "./seed/aiEducatorFlagship";
 import { JOYFUL_COURSE, JOYFUL_PROGRAM } from "./seed/joyfulEarlyYears";
 import { SCIENCE_COURSE, SCIENCE_PROGRAM } from "./seed/scienceAiEducators";
 import { ENGLISH_COURSE, ENGLISH_PROGRAM } from "./seed/englishAiPedagogy";
@@ -46,14 +47,40 @@ function withPricing(programs: Program[], courses: (Partial<Course> & Pick<Cours
  * including deleting it — are never undone. Only the catalog changes; user accounts are not touched.
  */
 const PACKS_KEY = "catalog-packs";
-const PACKS: { id: string; programs: Program[]; courses: Course[] }[] = [
+const PACKS: { id: string; programs: Program[]; courses: Course[]; before?: string }[] = [
   { id: "joyful-early-years-2026-11", programs: [JOYFUL_PROGRAM], courses: [JOYFUL_COURSE] },
   { id: "science-educators-2026-11", programs: [SCIENCE_PROGRAM], courses: [SCIENCE_COURSE] },
   { id: "english-educators-2026-11", programs: [ENGLISH_PROGRAM], courses: [ENGLISH_COURSE] },
   { id: "orientation-2026-11", programs: [ORIENTATION_PROGRAM], courses: [ORIENTATION_COURSE] },
   { id: "students-2026-12", programs: [JUNIOR_PROGRAM, SENIOR_PROGRAM, COLLEGE_PROGRAM], courses: [JUNIOR_COURSE, SENIOR_COURSE, COLLEGE_COURSE] },
   { id: "ship-ai-2026-12", programs: [SHIP_AI_PROGRAM], courses: [SHIP_AI_COURSE] },
+  // Listed where the intro course was, so it leads the teacher catalog.
+  { id: "teacher-flagship-2026-12", programs: [FLAGSHIP_PROGRAM], courses: [FLAGSHIP_COURSE], before: INTRO_AI_COURSE_ID },
 ];
+
+/** Adds a pack's programs and courses that aren't there yet; courses go just before `pack.before` when it is listed. */
+function addPack(catalog: Catalog, pack: (typeof PACKS)[number]) {
+  for (const p of pack.programs) if (!catalog.programs.some((x) => x.id === p.id)) catalog.programs.push(structuredClone(p));
+  for (const c of pack.courses) {
+    if (catalog.courses.some((x) => x.id === c.id)) continue;
+    const at = pack.before ? catalog.courses.findIndex((x) => x.id === pack.before) : -1;
+    catalog.courses.splice(at < 0 ? catalog.courses.length : at, 0, structuredClone(c));
+  }
+}
+
+/**
+ * One-time retirements: courses replaced by a newer one are hidden from the site, once (an admin can switch them
+ * back on). Learners who already have them keep their access, progress and certificates. Visitors who open a
+ * retired course's page are sent to its replacement (see REPLACED_BY in catalog.ts).
+ */
+const RETIREMENTS: { id: string; courses: string[] }[] = [
+  // Merged into the flagship “Generative AI & Prompt Engineering for Indian Educators”.
+  { id: "teacher-courses-merged-2026-12", courses: [INTRO_AI_COURSE_ID, "genai-foundations", "prompt-engineering"] },
+];
+
+function retire(catalog: Catalog, r: (typeof RETIREMENTS)[number]) {
+  for (const c of catalog.courses) if (r.courses.includes(c.id)) c.disabled = true;
+}
 
 /**
  * One-time content updates to courses already in the stored catalog (same once-only bookkeeping as packs).
@@ -119,7 +146,7 @@ let packsInstalled = false;
 async function installPacks(raw: Catalog): Promise<Catalog> {
   if (packsInstalled) return raw;
   const installed = (await getJson<string[]>(PACKS_KEY)) ?? [];
-  if ([...PACKS, ...CONTENT_UPDATES, ...COURSE_REWRITES].every((p) => installed.includes(p.id))) {
+  if ([...PACKS, ...CONTENT_UPDATES, ...COURSE_REWRITES, ...RETIREMENTS].every((p) => installed.includes(p.id))) {
     packsInstalled = true;
     return raw;
   }
@@ -127,8 +154,7 @@ async function installPacks(raw: Catalog): Promise<Catalog> {
     const done = (await getJson<string[]>(PACKS_KEY)) ?? [];
     const catalog = (await getJson<Catalog>(CATALOG_KEY)) ?? raw;
     for (const pack of PACKS.filter((p) => !done.includes(p.id))) {
-      for (const p of pack.programs) if (!catalog.programs.some((x) => x.id === p.id)) catalog.programs.push(structuredClone(p));
-      for (const c of pack.courses) if (!catalog.courses.some((x) => x.id === c.id)) catalog.courses.push(structuredClone(c));
+      addPack(catalog, pack);
       done.push(pack.id);
     }
     for (const update of CONTENT_UPDATES.filter((u) => !done.includes(u.id))) {
@@ -138,6 +164,10 @@ async function installPacks(raw: Catalog): Promise<Catalog> {
     for (const rewrite of COURSE_REWRITES.filter((r) => !done.includes(r.id))) {
       applyCourseRewrite(catalog, rewrite);
       done.push(rewrite.id);
+    }
+    for (const r of RETIREMENTS.filter((x) => !done.includes(x.id))) {
+      retire(catalog, r);
+      done.push(r.id);
     }
     await setJson(CATALOG_KEY, catalog);
     await setJson(PACKS_KEY, done);
@@ -159,13 +189,16 @@ async function readCatalog(): Promise<Catalog> {
     const catalog = await installPacks(raw);
     return openLaunched(withPricing(catalog.programs, catalog.courses));
   }
-  // The free intro course leads the catalog as the featured starting point.
-  const seeded = withPricing(
-    [structuredClone(INTRO_AI_PROGRAM), ...structuredClone(SEED_CATALOG.programs), ...PACKS.flatMap((p) => structuredClone(p.programs))],
-    [structuredClone(INTRO_AI_COURSE), ...structuredClone(SEED_CATALOG.courses), ...PACKS.flatMap((p) => structuredClone(p.courses))],
-  );
+  // The flagship teacher course leads the catalog as the starting point (packs placed `before` the intro course).
+  const base: Catalog = {
+    programs: [structuredClone(INTRO_AI_PROGRAM), ...structuredClone(SEED_CATALOG.programs)],
+    courses: [structuredClone(INTRO_AI_COURSE), ...(structuredClone(SEED_CATALOG.courses) as Course[])],
+  };
+  PACKS.forEach((p) => addPack(base, p));
+  RETIREMENTS.forEach((r) => retire(base, r));
+  const seeded = withPricing(base.programs, base.courses);
   await writeCatalog(seeded);
-  await setJson(PACKS_KEY, [...PACKS.map((p) => p.id), ...COURSE_REWRITES.map((r) => r.id)]);
+  await setJson(PACKS_KEY, [...PACKS.map((p) => p.id), ...COURSE_REWRITES.map((r) => r.id), ...RETIREMENTS.map((r) => r.id)]);
   return seeded;
 }
 
