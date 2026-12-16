@@ -259,7 +259,7 @@ export function BlockView({ block, storagePrefix, audience = "teachers" }: { blo
       return (
         <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
           <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-accent to-amber-400" />
-          <p className="text-xs font-bold tracking-[0.15em] text-accent-strong uppercase">{labels.scenario}</p>
+          <p className="text-xs font-bold tracking-[0.15em] text-accent-deep uppercase">{labels.scenario}</p>
           {block.title && <p className="mt-1 font-display text-lg font-semibold text-navy-900">{block.title}</p>}
           <RichText text={block.body} className="mt-2 !text-[0.95rem]" />
         </div>

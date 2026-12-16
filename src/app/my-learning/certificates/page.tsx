@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import CertificateDownload from "@/components/CertificateDownload";
-import { IconBadge, IconTimer } from "@/components/Icons";
+import { IconBadge, IconStar, IconTimer } from "@/components/Icons";
 import LinkedInAddButton from "@/components/LinkedInAddButton";
 import { examEligibility } from "@/lib/access";
 import { formatCertDate } from "@/lib/certificate/design";
+import { reviewsByUser } from "@/lib/reviews";
 import { loadLearner } from "../data";
 import { Empty, PageTitle, Panel, Pill, portalSkeleton } from "../ui";
 
 async function Certificates() {
   const { session: user, catalog, settings } = await loadLearner("/my-learning/certificates");
+  const reviews = new Map((await reviewsByUser(user.id)).map((r) => [r.credentialId, r]));
   const ready = catalog.programs.filter(
     (p) => p.exam.questions.length && !user.certificates.some((c) => c.programId === p.id) && examEligibility(user, p.id, catalog.courses).ok,
   );
@@ -68,12 +70,34 @@ async function Certificates() {
                   <LinkedInAddButton certificate={cert} settings={settings} className="btn-secondary w-full" />
                   <Link href={`/verify/${cert.credentialId}`} className="btn-secondary w-full sm:col-span-2">Open public verification page</Link>
                 </div>
+                <ReviewPrompt status={reviews.get(cert.credentialId)?.status} href={`/my-learning/review/${cert.credentialId}`} />
               </article>
             ))}
           </div>
         )}
       </div>
     </>
+  );
+}
+
+const REVIEW_STATE = {
+  pending: { tone: "amber", label: "Waiting for approval" },
+  published: { tone: "green", label: "Live on the website" },
+  hidden: { tone: "slate", label: "Not shown" },
+} as const;
+
+/** Under each certificate: ask for a review, or show where the learner's review stands. */
+function ReviewPrompt({ status, href }: { status?: keyof typeof REVIEW_STATE; href: string }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 bg-amber-50/50 px-6 py-4">
+      <p className="flex items-center gap-2 text-sm text-slate-700">
+        <IconStar className="h-5 w-5 shrink-0 fill-amber-400 text-amber-500" />
+        {status ? <>Your review: <Pill tone={REVIEW_STATE[status].tone}>{REVIEW_STATE[status].label}</Pill></> : "Did this course help you? Tell other teachers and students."}
+      </p>
+      <Link href={href} className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-ink hover:underline">
+        {status ? "Edit review" : "Write a review"}
+      </Link>
+    </div>
   );
 }
 

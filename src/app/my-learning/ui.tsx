@@ -4,7 +4,7 @@ export function PageTitle({ eyebrow, title, subtitle, action }: { eyebrow?: stri
   return (
     <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        {eyebrow && <p className="text-xs font-bold tracking-[0.15em] text-accent-strong uppercase">{eyebrow}</p>}
+        {eyebrow && <p className="text-xs font-bold tracking-[0.15em] text-accent-deep uppercase">{eyebrow}</p>}
         <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-navy-900">{title}</h1>
         {subtitle && <p className="mt-1.5 max-w-2xl text-slate-600">{subtitle}</p>}
       </div>

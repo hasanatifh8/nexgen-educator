@@ -193,7 +193,7 @@ function FinderButton({ pathname, className = "" }: { pathname: string; classNam
     <Link
       href={FINDER}
       aria-current={pathname === FINDER ? "page" : undefined}
-      className={`items-center gap-1.5 rounded-full bg-gradient-to-r from-orange-50 to-amber-50 px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-accent-strong ring-1 ring-orange-200 transition-all hover:shadow-sm hover:ring-orange-300 ${className}`}
+      className={`items-center gap-1.5 rounded-full bg-gradient-to-r from-orange-50 to-amber-50 px-3.5 py-2 text-sm font-semibold whitespace-nowrap text-accent-deep ring-1 ring-orange-200 transition-all hover:shadow-sm hover:ring-orange-300 ${className}`}
     >
       <IconSparkles className="h-4 w-4" /> Find my course
     </Link>
@@ -245,7 +245,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
         scrolled ? "border-slate-200 bg-white/90 shadow-sm backdrop-blur-lg" : "border-transparent bg-white"
       }`}
     >
-      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Main" className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Logo />
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -265,7 +265,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
               {user.isAdmin && (
                 <Link
                   href="/admin"
-                  className={`btn px-3 ${pathname.startsWith("/admin") ? "bg-orange-50 text-accent-strong" : "text-accent-strong hover:bg-orange-50"}`}
+                  className={`btn px-3 ${pathname.startsWith("/admin") ? "bg-orange-50 text-accent-deep" : "text-accent-strong hover:bg-orange-50 hover:text-accent-deep"}`}
                 >
                   <IconShield className="h-4 w-4" /> Admin
                 </Link>
@@ -348,7 +348,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
 
           <div className="mt-4 grid gap-3">
             {user?.isAdmin && (
-              <Link href="/admin" onClick={() => setOpen(false)} className="btn bg-orange-50 text-accent-strong">
+              <Link href="/admin" onClick={() => setOpen(false)} className="btn bg-orange-50 text-accent-deep">
                 <IconShield className="h-4 w-4" /> Admin Portal
               </Link>
             )}

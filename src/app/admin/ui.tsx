@@ -18,7 +18,7 @@ export function AdminTitle({ title, subtitle, action, eyebrow }: { title: string
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && <p className="text-xs font-bold tracking-[0.15em] text-accent-strong uppercase">{eyebrow}</p>}
+        {eyebrow && <p className="text-xs font-bold tracking-[0.15em] text-accent-deep uppercase">{eyebrow}</p>}
         <h1 className="font-display text-3xl font-bold tracking-tight text-navy-900">{title}</h1>
         {subtitle && <p className="mt-1 max-w-3xl text-slate-600">{subtitle}</p>}
       </div>

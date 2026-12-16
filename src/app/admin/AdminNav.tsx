@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
-  IconBadge, IconBook, IconBuilding, IconChevronDown, IconFile, IconGrid, IconImage, IconLifebuoy, IconMail, IconNotes, IconPencil, IconPhone, IconShield, IconSignal, IconTag, IconUsers,
+  IconBadge, IconBook, IconBuilding, IconChevronDown, IconFile, IconGrid, IconImage, IconLifebuoy, IconMail, IconNotes, IconPencil, IconPhone, IconShield, IconSignal, IconStar, IconTag, IconUsers,
 } from "@/components/Icons";
 
-export type NavCounts = Partial<Record<"enquiries" | "careers" | "users" | "support", number>>;
+export type NavCounts = Partial<Record<"enquiries" | "careers" | "users" | "support" | "reviews", number>>;
 type NavItem = { href: string; label: string; icon: (p: { className?: string }) => ReactNode; count?: keyof NavCounts };
 
 const GROUPS: { title: string; items: NavItem[] }[] = [
@@ -28,6 +28,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/users", label: "Learners", icon: IconUsers, count: "users" },
       { href: "/admin/progress", label: "Learner progress", icon: IconGrid },
+      { href: "/admin/reviews", label: "Reviews", icon: IconStar, count: "reviews" },
     ],
   },
   {
@@ -82,13 +83,13 @@ export default function AdminNav({ counts = {} }: { counts?: NavCounts }) {
       </button>
 
       <div id="admin-nav" className={`${open ? "mt-2 block" : "hidden"} rounded-2xl bg-white p-3 shadow-sm ring-1 ring-slate-200 lg:mt-0 lg:block lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0`}>
-        <p className="hidden items-center gap-2 px-3 text-xs font-bold tracking-[0.15em] text-accent-strong uppercase lg:flex">
+        <p className="hidden items-center gap-2 px-3 text-xs font-bold tracking-[0.15em] text-accent-deep uppercase lg:flex">
           <IconShield className="h-4 w-4" /> Power Admin
         </p>
         <nav className="space-y-4 lg:mt-4" aria-label="Admin">
           {GROUPS.map((g) => (
             <div key={g.title}>
-              <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">{g.title}</p>
+              <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">{g.title}</p>
               <ul className="space-y-0.5">
                 {g.items.map(({ href, label, icon: Icon, count }) => {
                   const active = isActive(href, pathname);

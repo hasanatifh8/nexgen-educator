@@ -383,7 +383,7 @@ function Stepper({ step, steps }: { step: number; steps: string[] }) {
 function StepHeading({ ref, n, title, text }: { ref?: React.Ref<HTMLHeadingElement>; n: number; title: string; text: string }) {
   return (
     <div>
-      <p className="text-xs font-bold tracking-[0.15em] text-accent-strong uppercase">Step {n} of 3</p>
+      <p className="text-xs font-bold tracking-[0.15em] text-accent-deep uppercase">Step {n} of 3</p>
       <h2 ref={ref} tabIndex={-1} className="mt-1 font-display text-xl font-bold text-navy-900 outline-none sm:text-2xl">{title}</h2>
       <p className="mt-1.5 text-sm text-slate-600">{text}</p>
     </div>

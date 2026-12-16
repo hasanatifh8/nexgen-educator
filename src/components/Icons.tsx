@@ -135,3 +135,6 @@ export const IconCode = (p: IconProps) => (
 export const IconSearch = (p: IconProps) => (
   <svg {...base} {...p}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
 );
+export const IconStar = (p: IconProps) => (
+  <svg {...base} {...p}><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z" /></svg>
+);
