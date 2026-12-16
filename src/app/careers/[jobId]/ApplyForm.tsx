@@ -23,7 +23,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: ReactN
   );
 }
 
-const optional = <span className="font-normal text-slate-400">(optional)</span>;
+const optional = <span className="font-normal text-slate-500">(optional)</span>;
 const RESUME_TYPES = /\.(pdf|docx?)$/i;
 
 export default function ApplyForm({ job }: { job: Job }) {

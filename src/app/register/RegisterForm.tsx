@@ -159,7 +159,7 @@ export default function RegisterForm({ picks = [] }: { picks?: PickedCourse[] })
 
       <Field
         id="institution"
-        label={<>{ws?.institution ?? "School / institution"} {(!ws || ws.optional) && <span className="font-normal text-slate-400">(optional)</span>}</>}
+        label={<>{ws?.institution ?? "School / institution"} {(!ws || ws.optional) && <span className="font-normal text-slate-500">(optional)</span>}</>}
         error={errors.institution}
       >
         <input id="institution" name="institution" autoComplete="organization" maxLength={120} placeholder={ws?.placeholder} defaultValue={v.institution} className={inputClass(!!errors.institution)} {...aria("institution")} />

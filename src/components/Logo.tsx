@@ -32,7 +32,7 @@ export default function Logo({ light = false, className = "" }: LogoProps) {
       <LogoMark />
       <span className="flex flex-col leading-none">
         <span className={`font-display text-lg font-bold tracking-tight ${light ? "text-white" : "text-navy-900"}`}>
-          NextGen <span className="text-brand">Educator</span>
+          NextGen <span className={light ? "text-brand" : "text-brand-ink"}>Educator</span>
         </span>
         <span className={`mt-0.5 text-[10px] font-semibold tracking-[0.2em] uppercase ${light ? "text-slate-400" : "text-slate-500"}`}>
           Train. Test. Certify.

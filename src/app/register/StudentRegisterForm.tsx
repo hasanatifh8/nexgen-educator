@@ -25,7 +25,7 @@ function Field({ id, label, error, hint, children }: { id: string; label: ReactN
   );
 }
 
-const optional = <span className="font-normal text-slate-400">(optional)</span>;
+const optional = <span className="font-normal text-slate-500">(optional)</span>;
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** Sign-up for school students, college students and developers. Under-18s add a parent, who must approve by email. */

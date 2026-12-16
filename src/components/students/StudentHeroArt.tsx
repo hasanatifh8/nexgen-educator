@@ -30,7 +30,7 @@ export default function StudentHeroArt() {
               {[0, 150, 300].map((d) => <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-violet-400" style={{ animationDelay: `${d}ms` }} />)}
             </div>
           </div>
-          <div className="mx-3.5 mb-4 flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[10px] text-slate-400 ring-1 ring-slate-200">
+          <div className="mx-3.5 mb-4 flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[10px] text-slate-500 ring-1 ring-slate-200">
             Ask a doubt…
             <span className="ml-auto grid h-5 w-5 place-items-center rounded-full bg-violet-600 text-white"><IconSparkles className="h-3 w-3" /></span>
           </div>
@@ -43,7 +43,7 @@ export default function StudentHeroArt() {
         <div className="mt-2 grid grid-cols-2 gap-1.5">
           <span className="h-12 rounded-lg bg-gradient-to-br from-sky-300 via-emerald-200 to-amber-200" />
           <span className="relative h-12 rounded-lg bg-gradient-to-br from-fuchsia-300 via-violet-300 to-sky-300 ring-2 ring-accent">
-            <span className="absolute -top-1.5 -right-1.5 rounded-full bg-accent px-1.5 text-[9px] font-bold text-white">AI</span>
+            <span className="absolute -top-1.5 -right-1.5 rounded-full bg-accent-strong px-1.5 text-[9px] font-bold text-white">AI</span>
           </span>
         </div>
         <p className="mt-1.5 text-[10px] font-semibold text-emerald-700">✓ You spotted the fake!</p>

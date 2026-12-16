@@ -174,7 +174,7 @@ export default function CertExam({ programId, title, minutes, passPercent, quest
     <div ref={cardRef} className="card scroll-mt-24 overflow-hidden">
       <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3">
         <span className="truncate text-xs font-semibold text-slate-600">{title} — {orientation ? "Orientation quiz" : "Certification Exam"}</span>
-        <span className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-emerald-600">
+        <span className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-emerald-700">
           <IconTimer className="h-4 w-4" /> {orientation ? "Timed quiz" : "Timed exam"} · single attempt
         </span>
       </div>

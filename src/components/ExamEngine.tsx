@@ -166,7 +166,7 @@ export default function ExamEngine({ settings = DEFAULT_SETTINGS }: { settings?:
               <span className="h-3 w-3 rounded-full bg-emerald-400" />
               <span className="ml-3 hidden text-xs font-medium text-slate-500 sm:inline">exam.nextgeneducator — {EXAM_TITLE}</span>
             </div>
-            <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
               <IconShield className="h-4 w-4" /> Practice mode
             </span>
           </div>

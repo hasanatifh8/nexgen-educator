@@ -80,7 +80,7 @@ async function ModuleGrid() {
                   <li key={l.title} className="flex items-start gap-2">
                     <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-600" />
                     <span className="min-w-0 flex-1">{l.title}</span>
-                    <span className="shrink-0 text-xs text-slate-400">{l.minutes} min</span>
+                    <span className="shrink-0 text-xs text-slate-500">{l.minutes} min</span>
                   </li>
                 ))}
               </ul>

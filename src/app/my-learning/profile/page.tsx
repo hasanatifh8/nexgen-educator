@@ -10,7 +10,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="rounded-xl bg-slate-50 px-4 py-3 ring-1 ring-slate-100">
       <dt className="text-xs font-semibold text-slate-500">{label}</dt>
-      <dd className="mt-0.5 font-semibold text-navy-900">{children || <span className="font-normal text-slate-400">Not provided</span>}</dd>
+      <dd className="mt-0.5 font-semibold text-navy-900">{children || <span className="font-normal text-slate-500">Not provided</span>}</dd>
     </div>
   );
 }

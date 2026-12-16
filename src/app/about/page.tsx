@@ -38,15 +38,15 @@ export default function AboutPage() {
           ]}
         />
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-          <nav aria-label="Breadcrumb" className="text-xs text-slate-400">
-            <Link href="/" className="hover:text-slate-600">Home</Link>
+          <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+            <Link href="/" className="hover:text-navy-900">Home</Link>
             <span className="mx-1.5">/</span>
             <span className="text-slate-500">About Us</span>
           </nav>
 
           <header className="mt-4 border-b border-slate-200 pb-6">
             <h1 className="text-lg font-semibold tracking-tight text-slate-700">About NextGen Educator</h1>
-            <p className="mt-1 text-xs tracking-wide text-slate-400 uppercase">Organisation and corporate information</p>
+            <p className="mt-1 text-xs tracking-wide text-slate-500 uppercase">Organisation and corporate information</p>
           </header>
 
           {/* 1. Brand overview */}
@@ -94,10 +94,10 @@ export default function AboutPage() {
               <Image src="/brands/cliccx.png" alt="Cliccx" width={108} height={96} className="h-8 w-auto shrink-0" />
               <span className="min-w-0">
                 <span className="block text-xs font-medium text-slate-600">Cliccx.com IT &amp; AI Research</span>
-                <span className="block text-xs text-slate-400">cliccx.com</span>
+                <span className="block text-xs text-slate-500">cliccx.com</span>
               </span>
             </a>
-            <p className="mt-3 flex items-center gap-2 text-xs font-light tracking-wide text-zinc-400">
+            <p className="mt-3 flex items-center gap-2 text-xs font-light tracking-wide text-zinc-500">
               <Image src="/brands/young-minds-academy.png" alt="" width={157} height={160} className="h-6 w-auto opacity-60 grayscale" />
               Affiliated foundational entity: Young Minds Academy.
             </p>
@@ -115,7 +115,7 @@ export default function AboutPage() {
                         <span className="block text-xs font-medium text-slate-600">{p.name}</span>
                         <span className="block text-xs leading-relaxed text-slate-500">{p.detail}</span>
                       </span>
-                      <span className="hidden shrink-0 text-xs text-slate-400 group-hover:text-slate-600 sm:block">Visit ↗</span>
+                      <span className="hidden shrink-0 text-xs text-slate-500 group-hover:text-slate-700 sm:block">Visit ↗</span>
                     </a>
                   </li>
                 ))}
@@ -138,7 +138,7 @@ export default function AboutPage() {
               {OTHER_OFFICES.map((o) => (
                 <li key={o.city} className={`rounded-md border px-3 py-3 ${o.label === "Registered office" ? "border-slate-200 bg-slate-50/60" : "border-slate-100"}`}>
                   <p className="text-xs font-medium text-slate-600">{o.city}</p>
-                  <p className="text-[11px] tracking-wide text-slate-400 uppercase">{o.label}</p>
+                  <p className="text-[11px] tracking-wide text-slate-500 uppercase">{o.label}</p>
                   <address className="mt-1.5 text-xs leading-relaxed text-slate-500 not-italic">
                     {o.lines.map((line) => <span key={line} className="block">{line}</span>)}
                   </address>
@@ -150,9 +150,9 @@ export default function AboutPage() {
               <div>
                 <dt className="font-medium text-slate-600">Phone</dt>
                 <dd className="mt-1">
-                  <a href={`tel:${ORG.phone.e164}`} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.phone.label}</a>
+                  <a href={`tel:${ORG.phone.e164}`} className="inline-flex min-h-8 items-center underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.phone.label}</a>
                   <br />
-                  <a href={`tel:${ORG.altPhone.e164}`} className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.altPhone.label}</a>
+                  <a href={`tel:${ORG.altPhone.e164}`} className="inline-flex min-h-8 items-center underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.altPhone.label}</a>
                 </dd>
               </div>
               <div>

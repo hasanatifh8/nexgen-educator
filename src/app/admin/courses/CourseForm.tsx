@@ -53,7 +53,7 @@ export default function CourseForm({ course, programs }: { course?: CourseSummar
             {LEVELS.map((l) => <option key={l}>{l}</option>)}
           </select>
         </Field>
-        <Field id="enrolled" label={<>Enrolled label <span className="font-normal text-slate-400">(optional)</span></>} error={fe.enrolled} hint="Not shown on the public site. The course cards no longer display hand-typed enrolment figures.">
+        <Field id="enrolled" label={<>Enrolled label <span className="font-normal text-slate-500">(optional)</span></>} error={fe.enrolled} hint="Not shown on the public site. The course cards no longer display hand-typed enrolment figures.">
           <input id="enrolled" name="enrolled" defaultValue={course?.enrolled} className={inputCls(!!fe.enrolled)} />
         </Field>
       </div>
@@ -144,10 +144,10 @@ export default function CourseForm({ course, programs }: { course?: CourseSummar
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="instructorName" label={<>Instructor name <span className="font-normal text-slate-400">(optional)</span></>} error={fe.instructorName}>
+        <Field id="instructorName" label={<>Instructor name <span className="font-normal text-slate-500">(optional)</span></>} error={fe.instructorName}>
           <input id="instructorName" name="instructorName" defaultValue={course?.instructor?.name} className={inputCls(!!fe.instructorName)} />
         </Field>
-        <Field id="instructorTitle" label={<>Instructor title <span className="font-normal text-slate-400">(optional)</span></>}>
+        <Field id="instructorTitle" label={<>Instructor title <span className="font-normal text-slate-500">(optional)</span></>}>
           <input id="instructorTitle" name="instructorTitle" defaultValue={course?.instructor?.title} placeholder="e.g. Assessment Specialist" className={inputCls()} />
         </Field>
       </div>

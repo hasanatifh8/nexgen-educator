@@ -198,7 +198,7 @@ export default function SupportCenter({
 
                 {showCourse && courses.length > 0 && (
                   <div className="mt-4">
-                    <label htmlFor="s-course" className="text-sm font-semibold text-navy-900">Which course? <span className="font-normal text-slate-400">(if it’s about a course)</span></label>
+                    <label htmlFor="s-course" className="text-sm font-semibold text-navy-900">Which course? <span className="font-normal text-slate-500">(if it’s about a course)</span></label>
                     <select id="s-course" name="courseId" defaultValue="" className={inputCls()}>
                       <option value="">Not about a specific course</option>
                       {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
@@ -208,7 +208,7 @@ export default function SupportCenter({
 
                 {topic === "payment" && (
                   <div className="mt-4">
-                    <label htmlFor="s-ref" className="text-sm font-semibold text-navy-900">Payment reference <span className="font-normal text-slate-400">(optional, but it helps a lot)</span></label>
+                    <label htmlFor="s-ref" className="text-sm font-semibold text-navy-900">Payment reference <span className="font-normal text-slate-500">(optional, but it helps a lot)</span></label>
                     <input id="s-ref" name="reference" maxLength={SUPPORT_LIMITS.reference} placeholder="UPI reference / transaction ID, e.g. 434512345678" className={inputCls()} />
                     <p className="mt-1 text-xs text-slate-500">You’ll find it in your UPI app (GPay, PhonePe, Paytm) or bank SMS for this payment.</p>
                   </div>
@@ -217,7 +217,7 @@ export default function SupportCenter({
                 <div className="mt-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <label htmlFor="s-msg" className="text-sm font-semibold text-navy-900">What happened?</label>
-                    <span className={`text-xs ${message.length > SUPPORT_LIMITS.message ? "font-semibold text-red-600" : "text-slate-400"}`}>{message.length}/{SUPPORT_LIMITS.message}</span>
+                    <span className={`text-xs ${message.length > SUPPORT_LIMITS.message ? "font-semibold text-red-600" : "text-slate-500"}`}>{message.length}/{SUPPORT_LIMITS.message}</span>
                   </div>
                   <textarea id="s-msg" name="message" rows={5} required value={message} onChange={(e) => setMessage(e.target.value)}
                     placeholder={topic ? MESSAGE_HINT[topic] : "Choose a topic above, then tell us what happened."} className={`${inputCls(!!fe.message)} resize-y`} aria-invalid={!!fe.message} />
@@ -225,7 +225,7 @@ export default function SupportCenter({
                 </div>
 
                 <div className="mt-4">
-                  <p className="text-sm font-semibold text-navy-900">Screenshot or photo <span className="font-normal text-slate-400">(optional, up to {SUPPORT_LIMITS.files})</span></p>
+                  <p className="text-sm font-semibold text-navy-900">Screenshot or photo <span className="font-normal text-slate-500">(optional, up to {SUPPORT_LIMITS.files})</span></p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-3">
                     {files.map((f, i) => (
                       <div key={i} className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200">
@@ -323,7 +323,7 @@ export function ContactCard({ contacts }: { contacts: SupportContacts }) {
       <p className="mt-1 text-sm text-slate-300">Reach our support team directly.</p>
       <div className="mt-4 grid gap-2.5">
         {contacts.whatsappHref && (
-          <a href={contacts.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl bg-[#25D366] px-4 py-3 font-semibold text-white transition hover:brightness-105">
+          <a href={contacts.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl bg-[#25D366] px-4 py-3 font-semibold text-[#052e16] transition hover:brightness-105">
             <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
           </a>
         )}

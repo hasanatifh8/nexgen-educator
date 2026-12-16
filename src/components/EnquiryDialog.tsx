@@ -95,12 +95,12 @@ function EnquiryForm({ courses, source, onClose }: Omit<Props, "className" | "la
         </div>
       </div>
       <div>
-        <label htmlFor="enq-email" className="block text-sm font-semibold text-navy-900">Email <span className="font-normal text-slate-400">(optional)</span></label>
+        <label htmlFor="enq-email" className="block text-sm font-semibold text-navy-900">Email <span className="font-normal text-slate-500">(optional)</span></label>
         <input id="enq-email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={254} value={v.email} onChange={(e) => set("email", e.target.value)} className={inputCls(!!errors.email)} />
         {errors.email && <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>}
       </div>
       <div>
-        <label htmlFor="enq-msg" className="block text-sm font-semibold text-navy-900">Your question <span className="font-normal text-slate-400">(optional)</span></label>
+        <label htmlFor="enq-msg" className="block text-sm font-semibold text-navy-900">Your question <span className="font-normal text-slate-500">(optional)</span></label>
         <textarea id="enq-msg" rows={3} maxLength={500} value={v.message} onChange={(e) => set("message", e.target.value)}
           placeholder="e.g. Is this course suitable for primary teachers?" className={inputCls(!!errors.message)} />
       </div>

@@ -51,7 +51,7 @@ export default function TeacherWorries() {
                 </li>
               ))}
               <li>
-                <a href="#made-for-you" className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-sky-200 hover:text-white">
+                <a href="#made-for-you" className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sky-200 hover:text-white">
                   See how we make it easy <IconArrowRight className="h-4 w-4" />
                 </a>
               </li>

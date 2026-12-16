@@ -276,7 +276,7 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
               </fieldset>
   
               <div className="mt-6">
-                <label htmlFor="note" className="block text-sm font-semibold text-navy-900">Anything we should know? <span className="font-normal text-slate-400">(optional)</span></label>
+                <label htmlFor="note" className="block text-sm font-semibold text-navy-900">Anything we should know? <span className="font-normal text-slate-500">(optional)</span></label>
                 <textarea
                   id="note"
                   name="note"

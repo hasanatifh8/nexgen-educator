@@ -23,14 +23,14 @@ export default function PromoForm() {
         <input id="percent" name="percent" type="number" required min={1} max={100} step={1} inputMode="numeric" value={percent} onChange={(ev) => setPercent(ev.target.value)} placeholder="50" className={inputCls(!!e.percent)} />
       </Field>
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="expiresOn" label={<>Valid until <span className="font-normal text-slate-400">(optional)</span></>} error={e.expiresOn} hint="Works until the end of this day.">
+        <Field id="expiresOn" label={<>Valid until <span className="font-normal text-slate-500">(optional)</span></>} error={e.expiresOn} hint="Works until the end of this day.">
           <input id="expiresOn" name="expiresOn" type="date" className={inputCls(!!e.expiresOn)} />
         </Field>
-        <Field id="maxUses" label={<>Usage limit <span className="font-normal text-slate-400">(optional)</span></>} error={e.maxUses} hint="Blank = unlimited.">
+        <Field id="maxUses" label={<>Usage limit <span className="font-normal text-slate-500">(optional)</span></>} error={e.maxUses} hint="Blank = unlimited.">
           <input id="maxUses" name="maxUses" type="number" min={1} step={1} inputMode="numeric" placeholder="e.g. 100" className={inputCls(!!e.maxUses)} />
         </Field>
       </div>
-      <Field id="note" label={<>Note for admins <span className="font-normal text-slate-400">(optional)</span></>} hint="Who the code is for, e.g. “Jack’s referrals”. Learners never see this.">
+      <Field id="note" label={<>Note for admins <span className="font-normal text-slate-500">(optional)</span></>} hint="Who the code is for, e.g. “Jack’s referrals”. Learners never see this.">
         <input id="note" name="note" maxLength={120} className={inputCls()} />
       </Field>
       <button type="submit" disabled={pending} className="btn-primary w-full disabled:opacity-60">{pending ? "Creating…" : "Create promo code"}</button>

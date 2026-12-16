@@ -48,7 +48,7 @@ export default function TeacherCourses({ courses }: { courses: ProductCardData[]
               {open} self-paced {open === 1 ? "course" : "courses"} open now{soon ? `, ${soon} more starting soon` : ""}, in simple language. Each one ends with an online exam and a certificate you can share.
             </p>
           </div>
-          <Link href="/find-my-course?who=teacher" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-orange-50 px-4 py-3 text-sm font-semibold text-accent-strong ring-1 ring-orange-100 hover:bg-orange-100 lg:self-auto">
+          <Link href="/find-my-course?who=teacher" className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-orange-50 px-4 py-3 text-sm font-semibold text-accent-deep ring-1 ring-orange-100 hover:bg-orange-100 lg:self-auto">
             <IconSparkles className="h-4 w-4" /> Not sure? Find my course in 3 questions <IconArrowRight className="h-4 w-4" />
           </Link>
         </div>
@@ -87,7 +87,7 @@ export default function TeacherCourses({ courses }: { courses: ProductCardData[]
               Show all {list.length} courses <IconChevronDown className="h-4 w-4" />
             </button>
           )}
-          <a href="#explore" className="text-sm font-semibold text-brand-ink hover:underline">Compare full syllabuses ↓</a>
+          <a href="#explore" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand-ink hover:underline">Compare full syllabuses ↓</a>
         </div>
       </div>
     </section>

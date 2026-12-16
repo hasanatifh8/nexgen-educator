@@ -30,7 +30,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-sm font-semibold text-white">{col.title}</h3>
+                <h2 className="text-sm font-semibold text-white">{col.title}</h2>
                 <ul className="mt-3 text-sm sm:mt-4 sm:space-y-3">
                   {col.links.map(([label, href]) => (
                     <li key={label}><Link href={href} className="inline-flex min-h-10 items-center transition-colors hover:text-brand sm:min-h-0">{label}</Link></li>
@@ -43,14 +43,14 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 border-t border-white/10 pt-8">
-          <p className="text-xs leading-relaxed text-slate-500">
-            <span className="font-semibold text-slate-400">Accreditation disclaimer:</span> NextGen Educator certificates are
+          <p className="text-xs leading-relaxed text-slate-400">
+            <span className="font-semibold text-slate-300">Accreditation disclaimer:</span> NextGen Educator certificates are
             professional development credentials. They do not replace government-issued teaching licenses or state/national
             certification requirements. Recognition of credentials and continuing education credits varies by institution and
             jurisdiction — please confirm with your school or licensing authority.
           </p>
-          <p className="mt-3 text-xs leading-relaxed text-slate-500">
-            <span className="font-semibold text-slate-400">Trademarks:</span> Claude, ChatGPT, Gemini, Copilot, DeepSeek and other product names
+          <p className="mt-3 text-xs leading-relaxed text-slate-400">
+            <span className="font-semibold text-slate-300">Trademarks:</span> Claude, ChatGPT, Gemini, Copilot, DeepSeek and other product names
             and logos mentioned on this site are trademarks of their respective owners, protected under the Trade Marks Act, 1999 and the
             Copyright Act, 1957. They are used only to identify those products; no affiliation or endorsement is implied.{" "}
             <Link href="/free-ai-learning#trademarks" className="underline hover:text-white">Full notice</Link>.

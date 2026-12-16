@@ -54,7 +54,7 @@ async function HeroContacts() {
   return (
     <div className="mt-7 flex flex-wrap gap-3">
       {c.whatsappHref && (
-        <a href={c.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:brightness-105">
+        <a href={c.whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-[#052e16] shadow-sm transition hover:brightness-105">
           <WhatsAppIcon className="h-4 w-4" /> WhatsApp
         </a>
       )}

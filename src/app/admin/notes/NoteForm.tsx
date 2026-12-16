@@ -38,10 +38,10 @@ export default function NoteForm({ action, courses, note }: Props) {
       <Field id="title" label="Title">
         <input id="title" name="title" required minLength={3} maxLength={120} defaultValue={note?.title} placeholder="e.g. Module 2 summary — Prompt patterns" className={inputCls()} />
       </Field>
-      <Field id="description" label={<>Description <span className="font-normal text-slate-400">(optional)</span></>} hint="Shown to learners under the title.">
+      <Field id="description" label={<>Description <span className="font-normal text-slate-500">(optional)</span></>} hint="Shown to learners under the title.">
         <textarea id="description" name="description" rows={2} maxLength={500} defaultValue={note?.description} className={inputCls()} />
       </Field>
-      <Field id="courseId" label={<>Related course <span className="font-normal text-slate-400">(optional)</span></>}>
+      <Field id="courseId" label={<>Related course <span className="font-normal text-slate-500">(optional)</span></>}>
         <select id="courseId" name="courseId" defaultValue={note?.courseId ?? ""} className={inputCls()}>
           <option value="">Not linked to a course</option>
           {courses.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}

@@ -64,7 +64,7 @@ function VerificationReview({ user }: { user: NonNullable<Awaited<ReturnType<typ
         </p>
       )}
       <label htmlFor="note" className="block text-sm font-semibold text-navy-900">
-        Note to learner <span className="font-normal text-slate-400">(required when requesting changes)</span>
+        Note to learner <span className="font-normal text-slate-500">(required when requesting changes)</span>
       </label>
       <input id="note" name="note" defaultValue={v.status === "rejected" ? v.note : ""} maxLength={300} placeholder="e.g. Mobile number doesn’t work — please update it" className={noteInput} />
       <div className="flex gap-3">
@@ -352,7 +352,7 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
                   </select>
                 </label>
                 <label className="block text-xs font-semibold text-slate-600">
-                  Score <span className="font-normal text-slate-400">(optional)</span>
+                  Score <span className="font-normal text-slate-500">(optional)</span>
                   <input name="score" type="number" min={0} step={1} inputMode="numeric" className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
                 </label>
                 <label className="block text-xs font-semibold text-slate-600">
@@ -361,7 +361,7 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
                 </label>
               </div>
               <label className="block text-xs font-semibold text-slate-600">
-                Reason <span className="font-normal text-slate-400">(admins only, e.g. “Passed offline assessment on 2 Nov”)</span>
+                Reason <span className="font-normal text-slate-500">(admins only, e.g. “Passed offline assessment on 2 Nov”)</span>
                 <input name="note" maxLength={200} className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
               </label>
               <p className="text-xs text-slate-500">Leave the score blank to issue it without a score — the certificate and verification page then say it was awarded by your organisation instead of showing exam marks.</p>
@@ -477,10 +477,10 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
                 Current file: <a href={`/admin/documents/${user.id}/resume`} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-ink hover:underline">{resume.file.originalName}</a> · {fmtSize(resume.file.size)} — uploading a new file replaces it.
               </p>
             )}
-            <label className="block text-xs font-semibold text-slate-600">What we improved <span className="font-normal text-slate-400">(one per line)</span>
+            <label className="block text-xs font-semibold text-slate-600">What we improved <span className="font-normal text-slate-500">(one per line)</span>
               <textarea name="changes" rows={5} defaultValue={resume?.changes.join("\n")} placeholder={"Rewrote the summary around classroom impact\nAdded the AI Tools for Teachers certificate with its credential ID"} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </label>
-            <label className="block text-xs font-semibold text-slate-600">Message to the learner <span className="font-normal text-slate-400">(optional)</span>
+            <label className="block text-xs font-semibold text-slate-600">Message to the learner <span className="font-normal text-slate-500">(optional)</span>
               <textarea name="message" rows={2} maxLength={600} defaultValue={resume?.message} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </label>
             <div className="flex flex-wrap items-center gap-3">

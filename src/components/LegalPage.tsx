@@ -14,8 +14,8 @@ export default function LegalPage({ title, path, updated, children }: { title: s
       <main className="flex-1 bg-white">
         <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: title, path }])} />
         <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-          <nav aria-label="Breadcrumb" className="text-xs text-slate-400">
-            <Link href="/" className="hover:text-slate-600">Home</Link>
+          <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+            <Link href="/" className="hover:text-navy-900">Home</Link>
             <span className="mx-1.5">/</span>
             <span className="text-slate-500">{title}</span>
           </nav>

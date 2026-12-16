@@ -63,7 +63,7 @@ export default function FindMyCoursePage({ searchParams }: PageProps<"/find-my-c
             </ol>
             <p className="mt-10 text-center text-sm text-slate-600">
               Prefer to look around first?{" "}
-              <Link href="/courses" className="font-semibold text-brand-ink hover:underline">Browse every course</Link>
+              <Link href="/courses" className="inline-flex min-h-11 items-center font-semibold text-brand-ink hover:underline">Browse every course</Link>
             </p>
           </div>
         </section>

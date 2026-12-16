@@ -62,7 +62,7 @@ export default function SettingsForm({ initial, envFallback }: { initial: SiteSe
             <Field id="signatoryTitle" label="Issuer title" error={fe.signatoryTitle}>
               <input id="signatoryTitle" value={v.signatoryTitle} onChange={set("signatoryTitle")} className={inputCls(!!fe.signatoryTitle)} />
             </Field>
-            <Field id="secondSignatoryName" label={<>Second issuer <span className="font-normal text-slate-400">(optional)</span></>} error={fe.secondSignatoryName}>
+            <Field id="secondSignatoryName" label={<>Second issuer <span className="font-normal text-slate-500">(optional)</span></>} error={fe.secondSignatoryName}>
               <input id="secondSignatoryName" value={v.secondSignatoryName} onChange={set("secondSignatoryName")} className={inputCls(!!fe.secondSignatoryName)} />
             </Field>
             <Field id="secondSignatoryTitle" label="Second issuer title" error={fe.secondSignatoryTitle}>
@@ -80,10 +80,10 @@ export default function SettingsForm({ initial, envFallback }: { initial: SiteSe
             <p className="mt-1 text-sm text-slate-500">Shown at the bottom of every email the website sends (welcome, course approval, receipts, password reset). Learners’ replies go to the support email.</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field id="supportEmail" label={<>Support email <span className="font-normal text-slate-400">(recommended)</span></>} error={fe.supportEmail} hint="An inbox your team reads, e.g. support@nextgeneducator.in">
+            <Field id="supportEmail" label={<>Support email <span className="font-normal text-slate-500">(recommended)</span></>} error={fe.supportEmail} hint="An inbox your team reads, e.g. support@nextgeneducator.in">
               <input id="supportEmail" type="email" inputMode="email" maxLength={254} placeholder="support@nextgeneducator.in" value={v.supportEmail} onChange={set("supportEmail")} className={inputCls(!!fe.supportEmail)} />
             </Field>
-            <Field id="supportPhone" label={<>Support phone / WhatsApp <span className="font-normal text-slate-400">(optional)</span></>} error={fe.supportPhone}>
+            <Field id="supportPhone" label={<>Support phone / WhatsApp <span className="font-normal text-slate-500">(optional)</span></>} error={fe.supportPhone}>
               <input id="supportPhone" type="tel" inputMode="tel" maxLength={20} placeholder="+91 98765 43210" value={v.supportPhone} onChange={set("supportPhone")} className={inputCls(!!fe.supportPhone)} />
             </Field>
           </div>

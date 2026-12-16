@@ -74,7 +74,7 @@ export default function ExamBuilder({ programId, exam }: { programId: string; ex
 
           <div className="mt-4 space-y-4">
             {q.showScenario ? (
-              <Field id={`${q.key}-scenario`} label={<>Scenario <span className="font-normal text-slate-400">(optional context shown above the question)</span></>}>
+              <Field id={`${q.key}-scenario`} label={<>Scenario <span className="font-normal text-slate-500">(optional context shown above the question)</span></>}>
                 <textarea id={`${q.key}-scenario`} rows={2} value={q.scenario} onChange={(e) => update(q.key, { scenario: e.target.value })} className={inputCls()} />
               </Field>
             ) : (
@@ -128,7 +128,7 @@ export default function ExamBuilder({ programId, exam }: { programId: string; ex
               )}
             </div>
 
-            <Field id={`${q.key}-explanation`} label={<>Explanation <span className="font-normal text-slate-400">(optional, for your answer key)</span></>}>
+            <Field id={`${q.key}-explanation`} label={<>Explanation <span className="font-normal text-slate-500">(optional, for your answer key)</span></>}>
               <textarea id={`${q.key}-explanation`} rows={2} value={q.explanation} onChange={(e) => update(q.key, { explanation: e.target.value })} className={inputCls()} />
             </Field>
           </div>

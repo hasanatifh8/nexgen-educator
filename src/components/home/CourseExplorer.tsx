@@ -86,7 +86,7 @@ export default function CourseExplorer({ courses, programs }: { courses: CourseO
                             <ul className="mt-1 space-y-1">
                               {m.lessons.map((l, j) => (
                                 <li key={l.title + j} className="flex justify-between gap-3 text-sm text-slate-700">
-                                  <span>{l.title}</span><span className="shrink-0 text-xs text-slate-400">{l.minutes}m</span>
+                                  <span>{l.title}</span><span className="shrink-0 text-xs text-slate-500">{l.minutes}m</span>
                                 </li>
                               ))}
                             </ul>

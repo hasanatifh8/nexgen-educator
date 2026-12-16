@@ -147,8 +147,8 @@ export default function ShipAiHeroArt() {
           </p>
           <p className="mt-1 text-[11px] leading-snug">
             Refunds take 5–7 days{" "}
-            <sup className="font-bold text-emerald-600">[1]</sup>
-            <sup className="font-bold text-emerald-600">[2]</sup>
+            <sup className="font-bold text-emerald-700">[1]</sup>
+            <sup className="font-bold text-emerald-700">[2]</sup>
           </p>
           <div className="mt-2 flex gap-1">
             {["policy.pdf", "faq.md", "+1"].map((s) => (

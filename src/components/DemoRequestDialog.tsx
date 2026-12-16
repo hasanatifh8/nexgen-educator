@@ -30,7 +30,7 @@ function Field({ id, label, optional, error, children }: { id: string; label: st
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-navy-900">
-        {label} {optional && <span className="font-normal text-slate-400">(optional)</span>}
+        {label} {optional && <span className="font-normal text-slate-500">(optional)</span>}
       </label>
       {children}
       {error && <p id={`${id}-err`} className="mt-1 text-xs font-medium text-red-600">{error}</p>}

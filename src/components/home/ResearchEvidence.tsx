@@ -67,7 +67,7 @@ export default function ResearchEvidence() {
           <Link href={finderHref()} className="btn-primary px-6 py-3">
             Find the course that fills your gap <IconArrowRight className="h-4 w-4" />
           </Link>
-          <p className="max-w-2xl text-xs text-slate-400">{NOT_AFFILIATED}</p>
+          <p className="max-w-2xl text-xs text-slate-500">{NOT_AFFILIATED}</p>
         </div>
       </div>
     </section>

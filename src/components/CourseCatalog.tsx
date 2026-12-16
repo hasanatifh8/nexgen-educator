@@ -144,10 +144,10 @@ export default function CourseCatalog({ courses, programs, viewer, syllabusText 
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search a topic or tool — ChatGPT, rubrics, board exams, RAG…"
+            placeholder="Try ChatGPT, rubrics or RAG"
             autoComplete="off"
             enterKeyHint="search"
-            className="w-full rounded-2xl border border-slate-200 bg-white py-4 pr-12 pl-12 text-base text-navy-900 shadow-card outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-sky-100 [&::-webkit-search-cancel-button]:hidden"
+            className="w-full rounded-2xl border border-slate-200 bg-white py-4 pr-12 pl-12 text-base text-navy-900 shadow-card outline-none transition placeholder:text-slate-500 focus:border-brand focus:ring-4 focus:ring-sky-100 [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button type="button" onClick={() => setQuery("")} aria-label="Clear search" className="absolute top-1/2 right-3 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-navy-900">
@@ -201,6 +201,7 @@ export default function CourseCatalog({ courses, programs, viewer, syllabusText 
           </div>
         </div>
 
+        <h2 className="sr-only">Courses</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((c) => {
             const program = programById[c.programId];

@@ -43,7 +43,7 @@ function emailDraft(form: ProposalInput, ref: string, orgName: string, lastTo: s
   };
 }
 
-const optional = (label: string) => <>{label} <span className="font-normal text-slate-400">(optional)</span></>;
+const optional = (label: string) => <>{label} <span className="font-normal text-slate-500">(optional)</span></>;
 
 export default function ProposalEditor({ initial, saved, programs, org, stats, attemptsPerDay, onlinePayments = false, autoDownload, emails = [] }: Props) {
   const [form, setForm] = useState<ProposalInput>(initial);

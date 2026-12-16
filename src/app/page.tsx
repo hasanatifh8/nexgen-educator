@@ -80,7 +80,7 @@ async function CourseGroups() {
               ))}
               {!list.length && <li className="text-sm text-slate-500">New courses coming soon.</li>}
             </ul>
-            <Link href={g.href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink hover:gap-2.5">
+            <Link href={g.href} className="mt-3 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-brand-ink hover:gap-2.5">
               See all <IconArrowRight className="h-4 w-4 transition-all" />
             </Link>
           </div>
@@ -131,7 +131,7 @@ export default function Home() {
                     {"sub" in d && (
                       <div className="mt-5 flex flex-wrap gap-2">
                         {d.sub.map(([label, href]) => (
-                          <Link key={href} href={href} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20 hover:bg-white/20">{label}</Link>
+                          <Link key={href} href={href} className="inline-flex min-h-10 items-center rounded-full bg-white/10 px-3.5 text-xs font-semibold text-white ring-1 ring-white/20 hover:bg-white/20">{label}</Link>
                         ))}
                       </div>
                     )}
@@ -181,7 +181,7 @@ export default function Home() {
                 </div>
               </div>
               {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustration */}
-              <img src="/courses/ship-ai/cover.svg" alt="" loading="lazy" className="relative w-full rounded-2xl bg-white ring-1 ring-white/20" />
+              <img src="/courses/ship-ai/cover.svg" alt="" loading="lazy" width={1200} height={660} className="relative h-auto w-full rounded-2xl bg-white ring-1 ring-white/20" />
             </div>
           </div>
         </section>
