@@ -42,3 +42,50 @@ export const NOT_AFFILIATED =
   "NextGen Educator is an independent organisation. It is not affiliated with, endorsed by or a partner of UNESCO. Publications are cited for information only.";
 
 export const cite = (s: Source) => `${s.publisher}, ${s.title} (${s.year})`;
+
+/**
+ * What public figures have said about AI, shown as “news clippings” on the home page.
+ *
+ * Rules: verbatim only, from the linked source; no photos or logos of the people quoted (personality
+ * rights); never imply they know of, endorse or use NextGen Educator. Re-check a quote against its
+ * source before changing it, and drop it if the source disappears.
+ */
+export type LeaderQuote = { quote: string; name: string; role: string; context: string; date: string; url: string };
+
+export const LEADER_QUOTES: LeaderQuote[] = [
+  {
+    quote: "AI is writing the code for humanity in this century.",
+    name: "Narendra Modi",
+    role: "Prime Minister of India",
+    context: "AI Action Summit, Paris",
+    date: "11 Feb 2025",
+    url: "https://pmindia.gov.in/?p=16556607",
+  },
+  {
+    quote: "I believe the transition we are seeing right now with AI will be the most profound in our lifetimes, far bigger than the shift to mobile or to the web before it.",
+    name: "Sundar Pichai",
+    role: "CEO, Google and Alphabet",
+    context: "Google blog",
+    date: "6 Dec 2023",
+    url: "https://blog.google/technology/ai/google-gemini-ai/",
+  },
+  {
+    quote: "The development of AI is as fundamental as the creation of the microprocessor, the personal computer, the Internet, and the mobile phone.",
+    name: "Bill Gates",
+    role: "Co-founder, Microsoft",
+    context: "“The Age of AI has begun”, GatesNotes",
+    date: "21 Mar 2023",
+    url: "https://www.gatesnotes.com/The-Age-of-AI-Has-Begun",
+  },
+  {
+    quote: "Just as electricity transformed almost everything 100 years ago, today I actually have a hard time thinking of an industry that I don’t think AI will transform in the next several years.",
+    name: "Andrew Ng",
+    role: "AI scientist and educator",
+    context: "Stanford Graduate School of Business",
+    date: "11 Mar 2017",
+    url: "https://www.gsb.stanford.edu/insights/andrew-ng-why-ai-new-electricity",
+  },
+];
+
+export const QUOTES_NOT_AFFILIATED =
+  "Quotes are reproduced word for word from the public sources linked above. The people quoted are not affiliated with and do not endorse NextGen Educator.";

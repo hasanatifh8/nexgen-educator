@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import { IconArrowRight, IconBook, IconCheck, IconCode, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import LearnTestCertify from "@/components/home/LearnTestCertify";
+import LeadersOnAi from "@/components/home/LeadersOnAi";
+import LearnerReviews from "@/components/home/LearnerReviews";
 import { audienceOf, priceShort, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import AudienceJsonLd from "@/components/AudienceJsonLd";
@@ -150,6 +152,8 @@ export default function Home() {
 
         <LearnTestCertify />
 
+        <LeadersOnAi />
+
         <section className="bg-slate-50 py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
@@ -165,6 +169,10 @@ export default function Home() {
             </p>
           </div>
         </section>
+
+        <Suspense fallback={null}>
+          <LearnerReviews />
+        </Suspense>
 
         <section className="pt-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
