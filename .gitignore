@@ -43,3 +43,5 @@ next-env.d.ts
 
 # local dev user store (contains password hashes)
 /data/
+.claude/skills/
+.agents/skills/
