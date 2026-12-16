@@ -54,12 +54,12 @@ export type LeaderQuote = { quote: string; name: string; role: string; context: 
 
 export const LEADER_QUOTES: LeaderQuote[] = [
   {
-    quote: "AI is writing the code for humanity in this century.",
-    name: "Narendra Modi",
-    role: "Prime Minister of India",
-    context: "AI Action Summit, Paris",
-    date: "11 Feb 2025",
-    url: "https://pmindia.gov.in/?p=16556607",
+    quote: "If we harness AI carefully and share its benefits equally across society, all students can benefit.",
+    name: "Sal Khan",
+    role: "Founder and CEO, Khan Academy",
+    context: "Khan Academy blog",
+    date: "14 Mar 2023",
+    url: "https://blog.khanacademy.org/harnessing-ai-so-that-all-students-benefit-a-nonprofit-approach-for-equal-access/",
   },
   {
     quote: "I believe the transition we are seeing right now with AI will be the most profound in our lifetimes, far bigger than the shift to mobile or to the web before it.",
