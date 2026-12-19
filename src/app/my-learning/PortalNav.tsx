@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconBadge, IconBook, IconFile, IconHome, IconNotes, IconUser, IconWallet } from "@/components/Icons";
+import { IconBadge, IconBook, IconFile, IconHome, IconNotes, IconSparkles, IconUser, IconWallet } from "@/components/Icons";
 
 export const PORTAL_LINKS = [
   { href: "/my-learning", label: "Overview", short: "Home", icon: IconHome },
   { href: "/my-learning/courses", label: "My courses", short: "Courses", icon: IconBook },
   { href: "/my-learning/notes", label: "My notes", short: "Notes", icon: IconNotes },
+  { href: "/my-learning/prompts", label: "Prompt library", short: "Prompts", icon: IconSparkles },
   { href: "/my-learning/certificates", label: "Certificates", short: "Certs", icon: IconBadge },
   { href: "/my-learning/resume", label: "Resume upgrade", short: "Resume", icon: IconFile },
   { href: "/my-learning/payments", label: "Payments", short: "Payments", icon: IconWallet },
@@ -15,16 +16,22 @@ export const PORTAL_LINKS = [
 ];
 
 export const RESUME_HREF = "/my-learning/resume";
+export const PROMPTS_HREF = "/my-learning/prompts";
 
-/** Resume upgrade rewrites the CV teachers upload; students never upload one, so they don't see it. */
-const linksFor = (showResume: boolean) => (showResume ? PORTAL_LINKS : PORTAL_LINKS.filter((l) => l.href !== RESUME_HREF));
+/**
+ * Resume upgrade rewrites the CV teachers upload; students never upload one, so they don't see it.
+ * Prompt library shows once the learner has a course that comes with one.
+ */
+type NavOpts = { showResume?: boolean; showPrompts?: boolean };
+const linksFor = ({ showResume = true, showPrompts = false }: NavOpts) =>
+  PORTAL_LINKS.filter((l) => (l.href !== RESUME_HREF || showResume) && (l.href !== PROMPTS_HREF || showPrompts));
 
 const isActive = (pathname: string, href: string) => (href === "/my-learning" ? pathname === href : pathname.startsWith(href));
 
 /** Phones: an app-style tab bar fixed to the bottom of the screen, within thumb reach. */
-export function PortalTabBar({ showResume = true }: { showResume?: boolean }) {
+export function PortalTabBar(opts: NavOpts) {
   const pathname = usePathname();
-  const links = linksFor(showResume);
+  const links = linksFor(opts);
   return (
     <nav aria-label="Learner portal" className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${links.length}, minmax(0, 1fr))` }}>
@@ -50,11 +57,11 @@ export function PortalTabBar({ showResume = true }: { showResume?: boolean }) {
   );
 }
 
-export default function PortalNav({ showResume = true }: { showResume?: boolean }) {
+export default function PortalNav(opts: NavOpts) {
   const pathname = usePathname();
   return (
     <nav aria-label="Learner portal sections" className="hidden flex-col gap-1 lg:flex">
-      {linksFor(showResume).map(({ href, label, icon: Icon }) => {
+      {linksFor(opts).map(({ href, label, icon: Icon }) => {
         const active = isActive(pathname, href);
         return (
           <Link

@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { COURSE_COVERS, LEVEL_STYLES } from "@/lib/styles";
 import RichText from "@/components/learn/RichText";
 import { courseProgress } from "@/components/learn/progress";
-import { IconArrowRight, IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconClock, IconLock, IconPlay, IconTimer } from "@/components/Icons";
+import { IconArrowRight, IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconClock, IconLock, IconPlay, IconSparkles, IconTimer } from "@/components/Icons";
 import { connection } from "next/server";
 import { canAccessCourse, examEligibility } from "@/lib/access";
 import { GST_RATE, formatINR, launchLabel, priceShort, priceWithGst, signupAsFor, REPLACED_BY } from "@/lib/catalog";
@@ -19,6 +19,7 @@ import { getCurrentUser } from "@/lib/dal";
 import { notifyMeAction, requestAccessAction } from "../actions";
 import EnquiryDialog from "@/components/EnquiryDialog";
 import { onlinePaymentsEnabled } from "@/lib/paymentProvider";
+import { PROMPT_LIBRARIES } from "@/lib/promptLibraries";
 
 type P = PageProps<"/courses/[courseId]">;
 
@@ -77,6 +78,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
   const learnHref = prog.next ? `/courses/${course.id}/learn/${prog.next.id}` : "#";
   // Not open for enrollment yet (learners an admin already assigned can still open it).
   const launch = !unlocked ? course.launch : undefined;
+  const library = PROMPT_LIBRARIES[course.id];
   const notified = !!user && !!launch && !!(await getLaunchInterest())[course.id]?.includes(user.id);
   // eslint-disable-next-line react-hooks/purity -- rendered per request; the countdown reflects when the page is opened
   const daysLeft = launch?.on ? Math.max(1, Math.ceil((Date.parse(`${launch.on}T00:00:00+05:30`) - Date.now()) / 86_400_000)) : undefined;
@@ -323,6 +325,20 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                   </li>
                 ))}
               </ul>
+            </section>
+          )}
+
+          {library && (
+            <section className="flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-violet-50 to-sky-50 p-6 ring-1 ring-violet-200 sm:flex-row sm:items-center sm:p-8">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white text-violet-700 shadow-sm ring-1 ring-violet-100"><IconSparkles className="h-6 w-6" /></span>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-bold tracking-wider text-violet-700 uppercase">Free bonus</p>
+                <h2 className="mt-0.5 font-display text-lg font-bold text-navy-900">{library.title}</h2>
+                <p className="mt-1 text-sm text-slate-700">
+                  {library.prompts.length} ready-to-use AI prompts to keep. Download them as a PDF from My Learning{unlocked ? "." : " as soon as you join."}
+                </p>
+              </div>
+              {unlocked && <Link href="/my-learning/prompts" className="btn-primary shrink-0 py-2.5 text-sm">Open prompt library</Link>}
             </section>
           )}
 

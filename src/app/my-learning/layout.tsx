@@ -4,8 +4,10 @@ import { Suspense } from "react";
 import { logout } from "@/app/actions/auth";
 import { IconArrowRight, IconLogout, IconShield } from "@/components/Icons";
 import Logo from "@/components/Logo";
+import { canAccessCourse } from "@/lib/access";
 import { isStudent } from "@/lib/accounts";
 import { getCurrentUser } from "@/lib/dal";
+import { PROMPT_LIBRARIES } from "@/lib/promptLibraries";
 import PortalNav, { PortalTabBar } from "./PortalNav";
 
 export const metadata: Metadata = { title: "My Learning", robots: { index: false, follow: false } };
@@ -51,18 +53,24 @@ export default function PortalLayout({ children }: LayoutProps<"/my-learning">) 
   );
 }
 
-/** Teachers only: students never upload a CV, so Resume upgrade has nothing to work with. */
-async function showResume() {
+/**
+ * Resume upgrade is for teachers only: students never upload a CV, so it has nothing to work with.
+ * Prompt library appears once the learner has a course that comes with one.
+ */
+async function navOptions() {
   const user = await getCurrentUser();
-  return !user || !isStudent(user);
+  return {
+    showResume: !user || !isStudent(user),
+    showPrompts: !!user && Object.keys(PROMPT_LIBRARIES).some((id) => canAccessCourse(user, id)),
+  };
 }
 
 async function SideNav() {
-  return <PortalNav showResume={await showResume()} />;
+  return <PortalNav {...await navOptions()} />;
 }
 
 async function TabBar() {
-  return <PortalTabBar showResume={await showResume()} />;
+  return <PortalTabBar {...await navOptions()} />;
 }
 
 async function UserChip() {
