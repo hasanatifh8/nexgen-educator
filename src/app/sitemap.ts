@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { openJobs } from "@/lib/careers";
 import { getPublicCatalog } from "@/lib/catalogStore";
+import { PROMPT_COLLECTIONS } from "@/lib/freePrompts";
 import { SITE_URL } from "@/lib/organization";
 
 /** Public pages plus every course on offer — rebuilt per request so new and disabled courses show up at once. */
@@ -16,6 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/engineering", 0.9, "weekly"),
     page("/courses", 0.9, "weekly"),
     page("/find-my-course", 0.85, "monthly"),
+    page("/prompts", 0.85, "weekly"),
+    ...PROMPT_COLLECTIONS.map((c) => page(`/prompts/${c.slug}`, 0.8, "monthly")),
     page("/free-ai-learning", 0.7, "monthly"),
     ...courses.map((c) => page(`/courses/${c.id}`, c.launch ? 0.6 : 0.8, "weekly")),
     page("/about", 0.6, "monthly"),

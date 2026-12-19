@@ -26,6 +26,7 @@ const FINDER = "/find-my-course";
 const SCHOOLS = { label: "For Schools", href: "/teachers#institutions" };
 const ALL_COURSES = { label: "All courses", href: "/courses" };
 const SUPPORT = { label: "Support", href: "/support" };
+const FREE_PROMPTS = { label: "Free AI prompts", href: "/prompts" };
 
 type CourseLink = { label: string; href: string; blurb: string; icon: ComponentType<SVGProps<SVGSVGElement>> };
 
@@ -252,6 +253,8 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
           <CoursesMenu pathname={pathname} />
           <li>{plainLink(SCHOOLS)}</li>
           <li>{plainLink(ALL_COURSES, <IconSearch className="h-4 w-4" />)}</li>
+          {/* Wide screens only: at lg the bar is already full. */}
+          <li className="hidden xl:block">{plainLink(FREE_PROMPTS, <IconSparkles className="h-4 w-4" />)}</li>
           <li>{plainLink(SUPPORT, <IconLifebuoy className="h-4 w-4" />)}</li>
         </ul>
 
@@ -343,6 +346,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
             {user && !user.isAdmin && <li>{mobileLink({ label: "My Learning", href: "/my-learning" }, <IconBook className="h-5 w-5 text-slate-500" />)}</li>}
             <li>{mobileLink(SCHOOLS, <IconBuilding className="h-5 w-5 text-slate-500" />)}</li>
             <li>{mobileLink(ALL_COURSES, <IconSearch className="h-5 w-5 text-slate-500" />)}</li>
+            <li>{mobileLink(FREE_PROMPTS, <IconSparkles className="h-5 w-5 text-slate-500" />)}</li>
             <li>{mobileLink({ label: "Help & Support", href: SUPPORT.href }, <IconLifebuoy className="h-5 w-5 text-slate-500" />)}</li>
           </ul>
 

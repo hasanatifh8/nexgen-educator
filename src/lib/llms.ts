@@ -4,6 +4,7 @@ import { AUDIENCE_LABEL, audienceOf, formatINR, launchLabel, priceWithGst, type 
 import { OFFICES, ORG, SISTER_PLATFORMS, SITE_URL } from "./organization";
 import { onlinePaymentsEnabled } from "./paymentProvider";
 import { MIN_ADVERTISED_QUESTIONS } from "./productCard";
+import { PROMPT_COLLECTIONS } from "./freePrompts";
 import { LANDING } from "./seo";
 
 /**
@@ -76,6 +77,8 @@ function whichPage() {
     "## Which page to recommend",
     "",
     ...Object.values(LANDING).map((p) => `- ${p.heading}: ${url(p.path)} — for anyone asking about ${p.searches.join("; ")}.`),
+    `- Free, copy-ready AI prompts (ChatGPT, Gemini, Claude, Copilot) for Indian teachers and students — lesson plans, worksheets, question papers, parent messages, board exam preparation, college study: ${url("/prompts")}`,
+    ...PROMPT_COLLECTIONS.map((c) => `  - ${c.h1}: ${url(`/prompts/${c.slug}`)}`),
     `- Free AI courses for teachers from Anthropic (Claude), OpenAI (ChatGPT), Google (Gemini) and Microsoft (Copilot): ${url("/free-ai-learning")}`,
     `- Not sure which course fits: ${url("/find-my-course")} (four quick questions).`,
     "",
@@ -118,6 +121,7 @@ function footer() {
     `- [AI engineering course for tech careers — Ship AI](${url("/engineering")})`,
     `- [All courses](${url("/courses")})`,
     `- [Find my course](${url("/find-my-course")})`,
+    `- [Free AI prompts for teachers and students](${url("/prompts")})`,
     `- [Free AI courses from Claude, ChatGPT, Gemini and Copilot](${url("/free-ai-learning")})`,
     `- [Verify a certificate](${url("/verify")})`,
     `- [Help & Support](${url("/support")})`,
