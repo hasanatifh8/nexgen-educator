@@ -14,6 +14,7 @@ export const CATEGORY_ACCENT: Record<Category, string> = {
   "AI for School Students": "from-violet-500 to-fuchsia-400",
   "AI for College Students": "from-emerald-500 to-teal-400",
   "AI Engineering": "from-slate-800 to-cyan-500",
+  "Role-Ready Tracks": "from-indigo-900 to-emerald-500",
 };
 
 /** Optional illustration shown above a course’s “About this course” text. */

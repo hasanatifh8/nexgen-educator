@@ -10,6 +10,7 @@ import { courseProgress } from "@/components/learn/progress";
 import { IconArrowRight, IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconClock, IconLock, IconPlay, IconSparkles, IconTimer } from "@/components/Icons";
 import { connection } from "next/server";
 import { canAccessCourse, examEligibility } from "@/lib/access";
+import { trackHubPath } from "@/lib/roleTracks";
 import { GST_RATE, formatINR, launchLabel, priceShort, priceWithGst, signupAsFor, REPLACED_BY } from "@/lib/catalog";
 import { getLaunchInterest } from "@/lib/launchInterest";
 import { getCatalog, getPublicCatalog } from "@/lib/catalogStore";
@@ -75,6 +76,9 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
   const certified = !!user?.certificates.some((c) => c.programId === program.id);
   const exam = user ? examEligibility(user, program.id, courses) : null;
   const examReady = !certified && program.exam.questions.length > 0 && !!exam?.ok;
+  // A Role-Ready Track's next steps (two mock exams, then the live interview) live on its track page.
+  const examHref = program.track ? trackHubPath(program.id) : `/certifications/${program.id}/exam`;
+  const examLabel = program.track ? "Go to your mock exams" : "Take certification exam";
   const learnHref = prog.next ? `/courses/${course.id}/learn/${prog.next.id}` : "#";
   // Not open for enrollment yet (learners an admin already assigned can still open it).
   const launch = !unlocked ? course.launch : undefined;
@@ -149,8 +153,8 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                 {finished && examReady ? (
                   // Finished: the exam is the next step; reviewing the lessons is still one click away.
                   <>
-                    <Link href={`/certifications/${program.id}/exam`} className="btn-primary mt-6 w-full py-3.5 text-base">
-                      <IconTimer className="h-5 w-5" /> Take certification exam
+                    <Link href={examHref} className="btn-primary mt-6 w-full py-3.5 text-base">
+                      <IconTimer className="h-5 w-5" /> {examLabel}
                     </Link>
                     <Link href={learnHref} className="mt-3 flex justify-center text-sm font-semibold text-brand-ink hover:underline">Review lessons</Link>
                   </>
@@ -293,8 +297,8 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
               </p>
             </div>
             {!certified && program.exam.questions.length > 0 && exam?.ok && (
-              <Link href={`/certifications/${program.id}/exam`} className="btn shrink-0 bg-white px-6 py-3 text-emerald-700 hover:bg-emerald-50">
-                <IconTimer className="h-4 w-4" /> Take certification exam
+              <Link href={examHref} className="btn shrink-0 bg-white px-6 py-3 text-emerald-700 hover:bg-emerald-50">
+                <IconTimer className="h-4 w-4" /> {examLabel}
               </Link>
             )}
           </div>

@@ -10,7 +10,7 @@ import {
   IconBook,
   IconBuilding,
   IconChevronDown,
-  IconCode,
+  IconCode, IconTarget,
   IconLifebuoy,
   IconLightbulb,
   IconLogout,
@@ -51,11 +51,12 @@ const COURSE_GROUPS: { title: string; tag: string; tone: string; links: CourseLi
     links: [
       { label: "For college students", href: "/students#college", blurb: "Any degree: understand AI and build your first projects", icon: IconSignal },
       { label: "For tech careers", href: "/engineering", blurb: "B.E., B.Tech, BCA, MCA, working pros & job seekers: ship production AI", icon: IconCode },
+      { label: "Role-Ready Tracks", href: "/role-ready", blurb: "IT job seekers: learn a role, two mock exams and a live mock interview", icon: IconTarget },
     ],
   },
 ];
 
-const COURSE_PATHS = ["/teachers", "/students", "/engineering"];
+const COURSE_PATHS = ["/teachers", "/students", "/engineering", "/role-ready"];
 
 export type NavUser = { firstName: string; lastName: string; plan: "free" | "pro"; isAdmin?: boolean } | null;
 

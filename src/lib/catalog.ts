@@ -2,14 +2,14 @@
  * Catalog types, seed data and pure helpers. Safe to import from client components.
  * The live catalog is read/written by `catalogStore.ts` (server only).
  */
-export const CATEGORIES = ["AI Tools for Teachers", "Assessment Design", "Classroom Management", "Early Years & Primary", "AI for School Students", "AI for College Students", "AI Engineering"] as const;
+export const CATEGORIES = ["AI Tools for Teachers", "Assessment Design", "Classroom Management", "Early Years & Primary", "AI for School Students", "AI for College Students", "AI Engineering", "Role-Ready Tracks"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 /** Who a course is for. It follows the programme’s category, so admins set it by choosing the category. */
 export type Audience = "teachers" | "school" | "college" | "engineers";
 export const AUDIENCE_LABEL: Record<Audience, string> = { teachers: "Teachers", school: "School students (Classes 6–12)", college: "College students", engineers: "Tech careers — engineering & IT students, developers, job seekers" };
 export const audienceOf = (category: string): Audience =>
-  category === "AI for School Students" ? "school" : category === "AI for College Students" ? "college" : category === "AI Engineering" ? "engineers" : "teachers";
+  category === "AI for School Students" ? "school" : category === "AI for College Students" ? "college" : category === "AI Engineering" || category === "Role-Ready Tracks" ? "engineers" : "teachers";
 /** The sign-up form that fits a course’s audience (see /register?as=…). */
 export const signupAsFor = (category: string) => ({ teachers: "teacher", school: "school", college: "college", engineers: "developer" } as const)[audienceOf(category)];
 export const LEVELS = ["Beginner", "Intermediate", "Advanced"] as const;
@@ -64,6 +64,35 @@ export type Program = {
   exam: Exam;
   /** The mandatory orientation: no certificate; passing its quiz unlocks every other exam. Hidden from public listings. */
   orientation?: boolean;
+  /** A Role-Ready Track: a job-role module, two mock exams and a live mock interview (see ./roleTracks). */
+  track?: RoleTrack;
+};
+
+/**
+ * A Role-Ready Track prepares a job seeker for one IT role. Mock exam 1 is practice (answers and explanations
+ * shown after every attempt, no certificate). Mock exam 2 is the program's own `exam`: timed, limited attempts,
+ * and passing it issues the track certificate. The live mock interview unlocks after mock exam 2 is passed.
+ */
+export type RoleTrack = {
+  /** The job title as it appears in postings, e.g. “Data Analyst”. */
+  role: string;
+  /** One line on why this role, with a dated, sourced demand fact. */
+  demand: string;
+  /** Typical first-round format at Indian IT employers, shown before the mocks. */
+  hiringProcess: string[];
+  /** Mock exam 1: practice. */
+  practice: Exam;
+  interview: InterviewPlan;
+};
+
+export type InterviewPlan = {
+  minutes: number;
+  /** The parts of the interview, in order, e.g. “Introduce yourself (5 min)”. */
+  format: string[];
+  /** What the interviewer scores, 1–5 each; shown to the learner beforehand and used on the scorecard. */
+  rubric: { skill: string; lookFor: string }[];
+  /** Questions to prepare (the interviewer may ask others). */
+  prep: { q: string; hint: string }[];
 };
 
 // --- Course content ----------------------------------------------------------
@@ -165,12 +194,18 @@ export const allLessons = (course: Pick<Course, "modules">) =>
 
 export type Catalog = { programs: Program[]; courses: Course[] };
 
-/** What learners see of a program: no exam answers. */
-export type PublicProgram = Omit<Program, "exam"> & { exam: { minutes: number; passPercent: number; questionCount: number } };
+/** What learners see of a program: no exam answers (a track's practice exam is reduced to its size too). */
+export type PublicProgram = Omit<Program, "exam" | "track"> & {
+  exam: { minutes: number; passPercent: number; questionCount: number };
+  track?: Omit<RoleTrack, "practice"> & { practice: { minutes: number; passPercent: number; questionCount: number } };
+};
 
-export const toPublicProgram = ({ exam, ...p }: Program): PublicProgram => ({
+const examSize = (e: Exam) => ({ minutes: e.minutes, passPercent: e.passPercent, questionCount: e.questions.length });
+
+export const toPublicProgram = ({ exam, track, ...p }: Program): PublicProgram => ({
   ...p,
-  exam: { minutes: exam.minutes, passPercent: exam.passPercent, questionCount: exam.questions.length },
+  exam: examSize(exam),
+  ...(track ? { track: { ...track, practice: examSize(track.practice) } } : {}),
 });
 
 /**

@@ -6,7 +6,8 @@ import { getCatalog } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
 import { addressByName, personaliseText, varsFor } from "@/lib/personalise";
 import { signValue, verifyValue } from "@/lib/sessionToken";
-import { finishExamAttempt, startExamAttempt, type EarnedCertificate } from "@/lib/users";
+import { practiceKey } from "@/lib/roleTracks";
+import { findUserById, finishExamAttempt, startExamAttempt, type EarnedCertificate } from "@/lib/users";
 
 const GRACE_MS = 30_000; // network latency allowance on submit
 
@@ -70,6 +71,13 @@ async function loadForUser(programId: string) {
             ? "Your profile must be verified by our team before you can sit the certification exam."
             : "This exam unlocks after all of the program’s courses are assigned to you and completed.",
     } as const;
+  }
+  // A Role-Ready Track's exam is mock exam 2: it opens after mock exam 1 (practice) is passed.
+  if (program.track && !user.isAdmin) {
+    const record = await findUserById(user.id);
+    if (!record?.examAttempts.some((a) => a.programId === practiceKey(program.id) && a.passed)) {
+      return { error: "Pass mock exam 1 first. It unlocks mock exam 2." } as const;
+    }
   }
   return { user, program } as const;
 }

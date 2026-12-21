@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconBadge, IconBook, IconFile, IconHome, IconNotes, IconSparkles, IconUser, IconWallet } from "@/components/Icons";
+import { IconBadge, IconBook, IconFile, IconHome, IconNotes, IconSparkles, IconTarget, IconUser, IconWallet } from "@/components/Icons";
 
 export const PORTAL_LINKS = [
   { href: "/my-learning", label: "Overview", short: "Home", icon: IconHome },
   { href: "/my-learning/courses", label: "My courses", short: "Courses", icon: IconBook },
+  { href: "/my-learning/tracks", label: "Role-Ready Tracks", short: "Tracks", icon: IconTarget },
   { href: "/my-learning/notes", label: "My notes", short: "Notes", icon: IconNotes },
   { href: "/my-learning/prompts", label: "Prompt library", short: "Prompts", icon: IconSparkles },
   { href: "/my-learning/certificates", label: "Certificates", short: "Certs", icon: IconBadge },
@@ -17,14 +18,15 @@ export const PORTAL_LINKS = [
 
 export const RESUME_HREF = "/my-learning/resume";
 export const PROMPTS_HREF = "/my-learning/prompts";
+export const TRACKS_HREF = "/my-learning/tracks";
 
 /**
  * Resume upgrade rewrites the CV teachers upload; students never upload one, so they don't see it.
  * Prompt library shows once the learner has a course that comes with one.
  */
-type NavOpts = { showResume?: boolean; showPrompts?: boolean };
-const linksFor = ({ showResume = true, showPrompts = false }: NavOpts) =>
-  PORTAL_LINKS.filter((l) => (l.href !== RESUME_HREF || showResume) && (l.href !== PROMPTS_HREF || showPrompts));
+type NavOpts = { showResume?: boolean; showPrompts?: boolean; showTracks?: boolean };
+const linksFor = ({ showResume = true, showPrompts = false, showTracks = false }: NavOpts) =>
+  PORTAL_LINKS.filter((l) => (l.href !== RESUME_HREF || showResume) && (l.href !== PROMPTS_HREF || showPrompts) && (l.href !== TRACKS_HREF || showTracks));
 
 const isActive = (pathname: string, href: string) => (href === "/my-learning" ? pathname === href : pathname.startsWith(href));
 

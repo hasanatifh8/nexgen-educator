@@ -281,7 +281,7 @@ export default function CertExam({ programId, title, minutes, passPercent, quest
                   </p>
                 )}
                 <fieldset>
-                  <legend className="font-display text-lg leading-snug font-semibold text-navy-900 sm:text-xl">{q.prompt}</legend>
+                  <legend className="font-display text-lg leading-snug font-semibold whitespace-pre-line text-navy-900 sm:text-xl">{q.prompt}</legend>
                   <div className="mt-5 space-y-3">
                     {q.options.map((opt, i) => {
                       const checked = answers[q.id] === i;
@@ -406,7 +406,7 @@ export default function CertExam({ programId, title, minutes, passPercent, quest
                   <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${ok ? "bg-emerald-100 text-emerald-600" : "bg-red-100 text-red-500"}`}>
                     {ok ? <IconCheck className="h-4 w-4" /> : <IconX className="h-4 w-4" />}
                   </span>
-                  <span className="text-slate-700"><span className="font-semibold text-navy-900">Q{i + 1}.</span> {qq.prompt}</span>
+                  <span className="whitespace-pre-line text-slate-700"><span className="font-semibold text-navy-900">Q{i + 1}.</span> {qq.prompt}</span>
                 </li>
               );
             })}

@@ -5,6 +5,7 @@ import { logout } from "@/app/actions/auth";
 import { IconArrowRight, IconLogout, IconShield } from "@/components/Icons";
 import Logo from "@/components/Logo";
 import { canAccessCourse } from "@/lib/access";
+import { getCatalog } from "@/lib/catalogStore";
 import { isStudent } from "@/lib/accounts";
 import { getCurrentUser } from "@/lib/dal";
 import { PROMPT_LIBRARIES } from "@/lib/promptLibraries";
@@ -58,10 +59,12 @@ export default function PortalLayout({ children }: LayoutProps<"/my-learning">) 
  * Prompt library appears once the learner has a course that comes with one.
  */
 async function navOptions() {
-  const user = await getCurrentUser();
+  const [user, { programs, courses }] = await Promise.all([getCurrentUser(), getCatalog()]);
+  const trackIds = new Set(programs.filter((p) => p.track).map((p) => p.id));
   return {
     showResume: !user || !isStudent(user),
     showPrompts: !!user && Object.keys(PROMPT_LIBRARIES).some((id) => canAccessCourse(user, id)),
+    showTracks: !!user && courses.some((c) => trackIds.has(c.programId) && canAccessCourse(user, c.id)),
   };
 }
 

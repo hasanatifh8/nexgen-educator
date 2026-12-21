@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/teachers", 0.95, "weekly"),
     page("/students", 0.95, "weekly"),
     page("/engineering", 0.9, "weekly"),
+    page("/role-ready", 0.9, "weekly"),
     page("/courses", 0.9, "weekly"),
     page("/find-my-course", 0.85, "monthly"),
     page("/prompts", 0.85, "weekly"),

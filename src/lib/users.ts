@@ -60,6 +60,8 @@ export type StoredUser = {
   promos?: Record<string, AppliedPromo>;
   /** The resume our team rewrites from the learner's CV after they complete a course. */
   resumeService?: ResumeService;
+  /** programId → the live mock interview for a Role-Ready Track. */
+  mockInterviews?: Record<string, MockInterview>;
 };
 
 export type CourseRequest = { courseId: string; at: string; call?: CallPreference };
@@ -91,6 +93,32 @@ export type ResumeService = {
   message?: string;
   updatedAt: string;
   deliveredAt?: string;
+};
+
+export const INTERVIEW_STATUSES = ["requested", "scheduled", "completed", "cancelled"] as const;
+export type InterviewStatus = (typeof INTERVIEW_STATUSES)[number];
+export const INTERVIEW_VERDICTS = ["ready", "almost", "not-yet"] as const;
+export type InterviewVerdict = (typeof INTERVIEW_VERDICTS)[number];
+
+/** A live mock interview with one of our interviewers, booked by the learner and run by our team. */
+export type MockInterview = {
+  status: InterviewStatus;
+  requestedAt: string;
+  /** Up to three times that suit the learner, as they typed them (e.g. “Sat 4 Jan, 10am–1pm”). */
+  preferredTimes: string[];
+  phone: string;
+  /** What the learner wants to focus on, e.g. a company they are applying to. */
+  note?: string;
+  /** Set by the team when they confirm a slot (ISO date-time, IST). */
+  scheduledAt?: string;
+  meetingLink?: string;
+  interviewer?: string;
+  /** After the interview: 1–5 per rubric skill, the overall verdict and written feedback. */
+  scores?: { skill: string; score: number }[];
+  verdict?: InterviewVerdict;
+  feedback?: string;
+  completedAt?: string;
+  updatedAt: string;
 };
 
 export type ExamAttempt = {
@@ -373,6 +401,21 @@ async function updateUser(userId: string, fn: (u: StoredUser) => void) {
       fn(user);
       await writeUsers(users);
       return user;
+  });
+}
+
+/** The learner asks for (or re-asks, after a cancellation) a live mock interview. */
+export async function requestMockInterview(userId: string, programId: string, req: { preferredTimes: string[]; phone: string; note?: string }) {
+  return updateUser(userId, (u) => {
+    const now = new Date().toISOString();
+    u.mockInterviews = { ...u.mockInterviews, [programId]: { status: "requested", requestedAt: now, ...req, updatedAt: now } };
+  });
+}
+
+/** The team schedules, completes or cancels a mock interview. */
+export async function setMockInterview(userId: string, programId: string, interview: MockInterview) {
+  return updateUser(userId, (u) => {
+    u.mockInterviews = { ...u.mockInterviews, [programId]: interview };
   });
 }
 

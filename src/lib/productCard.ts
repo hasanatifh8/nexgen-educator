@@ -32,6 +32,7 @@ export const CATEGORY_COVER: Record<Category, string> = {
   "AI for School Students": "from-violet-700 via-purple-600 to-fuchsia-500",
   "AI for College Students": "from-emerald-700 via-teal-600 to-cyan-500",
   "AI Engineering": "from-slate-900 via-slate-800 to-cyan-600",
+  "Role-Ready Tracks": "from-indigo-950 via-indigo-800 to-emerald-600",
 };
 
 /** “… (Classes 6–8)” or “… (Classes 5–10, CBSE & ICSE)” → the title, plus the class range for a chip. */

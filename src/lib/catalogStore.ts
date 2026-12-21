@@ -11,6 +11,7 @@ import { ORIENTATION_COURSE, ORIENTATION_PROGRAM } from "./seed/orientation";
 import { JUNIOR_COURSE, JUNIOR_PROGRAM, SENIOR_COURSE, SENIOR_PROGRAM } from "./seed/studentSchool";
 import { COLLEGE_COURSE, COLLEGE_PROGRAM } from "./seed/studentCollege";
 import { SHIP_AI_COURSE, SHIP_AI_PROGRAM } from "./seed/shipAi";
+import { ROLE_TRACK_COURSES, ROLE_TRACK_PROGRAMS } from "./seed/roleTracks";
 import { PERSONALISED_STORIES, type ContentEdit } from "./seed/personalisedStories";
 import { getJson, setJson, withLock } from "./store";
 
@@ -56,6 +57,7 @@ const PACKS: { id: string; programs: Program[]; courses: Course[]; before?: stri
   { id: "ship-ai-2026-12", programs: [SHIP_AI_PROGRAM], courses: [SHIP_AI_COURSE] },
   // Listed where the intro course was, so it leads the teacher catalog.
   { id: "teacher-flagship-2026-12", programs: [FLAGSHIP_PROGRAM], courses: [FLAGSHIP_COURSE], before: INTRO_AI_COURSE_ID },
+  { id: "role-ready-tracks-2026-12", programs: ROLE_TRACK_PROGRAMS, courses: ROLE_TRACK_COURSES },
 ];
 
 /** Adds a pack's programs and courses that aren't there yet; courses go just before `pack.before` when it is listed. */

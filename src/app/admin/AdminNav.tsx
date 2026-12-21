@@ -4,10 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
-  IconBadge, IconBook, IconBuilding, IconChevronDown, IconFile, IconGrid, IconImage, IconLifebuoy, IconMail, IconNotes, IconPencil, IconPhone, IconShield, IconSignal, IconStar, IconTag, IconUsers,
+  IconBadge, IconBook, IconBuilding, IconTarget, IconChevronDown, IconFile, IconGrid, IconImage, IconLifebuoy, IconMail, IconNotes, IconPencil, IconPhone, IconShield, IconSignal, IconStar, IconTag, IconUsers,
 } from "@/components/Icons";
 
-export type NavCounts = Partial<Record<"enquiries" | "careers" | "users" | "support" | "reviews", number>>;
+export type NavCounts = Partial<Record<"enquiries" | "careers" | "users" | "support" | "reviews" | "interviews", number>>;
 type NavItem = { href: string; label: string; icon: (p: { className?: string }) => ReactNode; count?: keyof NavCounts };
 
 const GROUPS: { title: string; items: NavItem[] }[] = [
@@ -28,6 +28,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/users", label: "Learners", icon: IconUsers, count: "users" },
       { href: "/admin/progress", label: "Learner progress", icon: IconGrid },
+      { href: "/admin/interviews", label: "Mock interviews", icon: IconTarget, count: "interviews" },
       { href: "/admin/reviews", label: "Reviews", icon: IconStar, count: "reviews" },
     ],
   },

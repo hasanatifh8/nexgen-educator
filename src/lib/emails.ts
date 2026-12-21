@@ -379,3 +379,51 @@ export function supportTeamAlertEmail(
     reason: "You are receiving this email because you look after NextGen Educator support.",
   });
 }
+
+// --- Role-Ready Tracks: live mock interviews -----------------------------------
+
+export function interviewRequestedEmail(firstName: string, brand: Brand, t: { role: string; hub: string }): Email {
+  return render(`We’ve received your ${t.role} mock interview request`, brand, {
+    greeting: `Dear ${firstName},`,
+    paragraphs: [
+      `Well done on clearing both mock exams. Your request for a live ${t.role} mock interview has reached our team.`,
+      "We will confirm a time from the slots you suggested, usually within two working days, and email you the date, time and video link. You can see the interview format and the questions to prepare on your track page.",
+    ],
+    button: { label: "Open my track", url: `${brand.base}${t.hub}` },
+  });
+}
+
+export function interviewScheduledEmail(firstName: string, brand: Brand, t: { role: string; when: string; link?: string; interviewer?: string; hub: string }): Email {
+  return render(`Your ${t.role} mock interview: ${t.when}`, brand, {
+    greeting: `Dear ${firstName},`,
+    paragraphs: [
+      `Your live ${t.role} mock interview is confirmed.`,
+      [`When: ${t.when} (India time)`, t.interviewer ? `Interviewer: ${t.interviewer}` : "", t.link ? `Video link: ${t.link}` : ""].filter(Boolean).join("\n"),
+    ],
+    button: { label: "See how to prepare", url: `${brand.base}${t.hub}` },
+    footnote: "Join from a quiet place with a working camera and microphone. Keep your resume open. If you need to change the time, reply to this email.",
+  });
+}
+
+export function interviewFeedbackEmail(firstName: string, brand: Brand, t: { role: string; verdict: string; hub: string }): Email {
+  return render(`Your ${t.role} mock interview feedback is ready`, brand, {
+    greeting: `Dear ${firstName},`,
+    paragraphs: [
+      `Thank you for taking your live ${t.role} mock interview. Your interviewer has written up your scores and feedback.`,
+      `Overall: ${t.verdict}. Open your track page to see your score for each skill and what to work on before your real interviews.`,
+    ],
+    button: { label: "Read my feedback", url: `${brand.base}${t.hub}` },
+  });
+}
+
+export function interviewTeamAlertEmail(brand: Brand, t: { name: string; email: string; phone: string; role: string; times: string[]; note?: string; adminLink: string }): Email {
+  return render(`Mock interview request: ${t.role} · ${t.name}`, brand, {
+    greeting: "Hello team,",
+    paragraphs: [
+      `${t.name} has passed both ${t.role} mock exams and asked for a live mock interview. Please confirm a slot within two working days.`,
+      [`Email: ${t.email}`, `Phone: ${t.phone}`, `Preferred times:\n${t.times.map((x) => `• ${x}`).join("\n")}`, t.note ? `Focus: ${t.note}` : ""].filter(Boolean).join("\n"),
+    ],
+    button: { label: "Schedule in admin", url: t.adminLink },
+    reason: "You are receiving this email because you look after NextGen Educator mock interviews.",
+  });
+}

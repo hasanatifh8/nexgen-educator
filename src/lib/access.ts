@@ -70,9 +70,11 @@ export function examEligibility(user: AccessUser, programId: string, courses: Co
  */
 export function readyExamPath(
   user: AccessUser & { certificates: { programId: string }[] },
-  program: { id: string; exam: { questions: unknown[] } },
+  program: { id: string; exam: { questions: unknown[] }; track?: unknown },
   courses: Course[],
 ): string | null {
   if (!program.exam.questions.length || user.certificates.some((c) => c.programId === program.id)) return null;
-  return examEligibility(user, program.id, courses).ok ? `/certifications/${program.id}/exam` : null;
+  if (!examEligibility(user, program.id, courses).ok) return null;
+  // A Role-Ready Track's exam is mock exam 2; its hub leads with mock exam 1 first.
+  return program.track ? `/my-learning/tracks/${program.id}` : `/certifications/${program.id}/exam`;
 }

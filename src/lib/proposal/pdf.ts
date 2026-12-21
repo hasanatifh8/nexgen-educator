@@ -74,6 +74,7 @@ const CATEGORY_COLOR: Record<string, string> = {
   "AI for School Students": "#9333ea",
   "AI for College Students": "#0d9488",
   "AI Engineering": "#0e7490",
+  "Role-Ready Tracks": "#4338ca",
 };
 
 const W = 210, H = 297, M = 18, CW = W - 2 * M, TOP = 30, BOTTOM = 276;
