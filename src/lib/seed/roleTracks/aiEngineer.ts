@@ -123,7 +123,7 @@ export const AI_COURSE: Course = {
     **What you get**
     - **The module:** 8 short lessons: the role and how it is hired, LLM fundamentals, prompt engineering that holds up, RAG, agents and tool calling, evals and LLMOps, the ML basics still asked, and AI system design.
     - **Mock exam 1 (practice):** 20 questions in 30 minutes, like a first-round online test. Every answer is explained.
-    - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing earns a QR-verifiable certificate.
+    - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing it unlocks your live mock interview.
     - **A live mock interview:** 30 minutes on video with our interviewer, including a mini system design, with a written scorecard.
 
     **Who it’s for:** B.Tech, BCA, MCA and M.Sc students, freshers and junior developers who know Python. Want to build the production projects too? Our *Ship AI: Zero to Production* course goes deeper.

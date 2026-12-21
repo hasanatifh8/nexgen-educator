@@ -10,6 +10,7 @@ import { examEligibility, isCourseComplete } from "@/lib/access";
 import { activeCourses, coursesFor } from "@/lib/catalog";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireLearner, requireUser } from "@/lib/dal";
+import { assessmentPath } from "@/lib/roleTracks";
 import { ORIENTATION_COURSE_ID, ORIENTATION_TITLE } from "@/lib/orientation";
 import { getSettings } from "@/lib/settings";
 import CertExam from "./CertExam";
@@ -23,6 +24,8 @@ async function ExamContent({ params }: { params: Params }) {
   const [{ programs, courses }, settings] = await Promise.all([getCatalog(), getSettings()]);
   const program = programs.find((p) => p.id === programId);
   if (!program) notFound();
+  // Role-Ready Tracks give no certificate: their exam is mock exam 2, inside the track.
+  if (program.track) redirect(assessmentPath(program.id));
   // The orientation quiz is open before the profile is complete; certification exams need the profile.
   const here = `/certifications/${programId}/exam`;
   const user = program.orientation ? await requireUser(here) : await requireLearner(here);

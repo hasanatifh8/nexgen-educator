@@ -12,6 +12,9 @@ import { JUNIOR_COURSE, JUNIOR_PROGRAM, SENIOR_COURSE, SENIOR_PROGRAM } from "./
 import { COLLEGE_COURSE, COLLEGE_PROGRAM } from "./seed/studentCollege";
 import { SHIP_AI_COURSE, SHIP_AI_PROGRAM } from "./seed/shipAi";
 import { ROLE_TRACK_COURSES, ROLE_TRACK_PROGRAMS } from "./seed/roleTracks";
+import { AI_COURSE, AI_PROGRAM } from "./seed/roleTracks/aiEngineer";
+import { DA_COURSE, DA_PROGRAM } from "./seed/roleTracks/dataAnalyst";
+import { SE_COURSE, SE_PROGRAM } from "./seed/roleTracks/softwareEngineer";
 import { PERSONALISED_STORIES, type ContentEdit } from "./seed/personalisedStories";
 import { getJson, setJson, withLock } from "./store";
 
@@ -122,6 +125,10 @@ const COURSE_REWRITES: { id: string; course: Course; program: Program; was: { co
     program: SENIOR_PROGRAM,
     was: { course: "796435e59750d397235f612de729d9c6", program: "630224e411983be8bf74f5ae306974d3" },
   },
+  // Role-Ready Tracks are interview preparation: no certificate. Drops “Passing earns a QR-verifiable certificate”.
+  { id: "role-ready-no-certificate-se-2026-12", course: SE_COURSE, program: SE_PROGRAM, was: { course: "9cf146e3e59a8ccdc7a3273d533f0aac", program: "54b428d47562e2ab429f7e458f3743cc" } },
+  { id: "role-ready-no-certificate-da-2026-12", course: DA_COURSE, program: DA_PROGRAM, was: { course: "4d53c09d34b5bfe8eb799dd5d7b87b4a", program: "9fb9f82bc7a28520b1bd5ed421a76710" } },
+  { id: "role-ready-no-certificate-ai-2026-12", course: AI_COURSE, program: AI_PROGRAM, was: { course: "22d8077662660e2a31fcbf014c3da8f2", program: "81978451c84ff58d127de1821f90d2bc" } },
 ];
 
 function applyCourseRewrite(catalog: Catalog, r: (typeof COURSE_REWRITES)[number]) {

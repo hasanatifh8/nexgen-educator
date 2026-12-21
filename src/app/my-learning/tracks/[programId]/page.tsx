@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { IconCheck, IconLock } from "@/components/Icons";
 import { fmtDate } from "@/lib/learner";
-import { VERDICT_LABEL, practicePath, trackProgress, type TrackStage } from "@/lib/roleTracks";
+import { VERDICT_LABEL, assessmentPath, practicePath, trackProgress, type TrackStage } from "@/lib/roleTracks";
 import { loadLearner } from "../../data";
 import { PageTitle, Panel, Pill } from "../../ui";
 import InterviewRequest from "./InterviewRequest";
@@ -71,14 +71,12 @@ async function Track({ params }: { params: PageProps<"/my-learning/tracks/[progr
           {t.enrolled ? <Link href={practicePath(program.id)} className="btn-secondary mt-4">{t.practiceAttempts ? "Practise again" : "Take mock exam 1"}</Link> : <Locked>Enrol to take the mock exams.</Locked>}
         </Panel>
 
-        <Panel title="3. Mock exam 2 · role assessment" action={t.finalPassed ? <Pill tone="green">Passed</Pill> : <Pill tone="slate">{t.practicePassed && t.moduleDone ? "Ready" : "Locked"}</Pill>}>
+        <Panel title="3. Mock exam 2 · role assessment" action={t.finalPassed ? <Pill tone="green">Passed</Pill> : t.finalBest ? <Pill tone="amber">Best {t.finalBest.score}/{t.finalBest.total}</Pill> : <Pill tone="slate">{t.practicePassed && t.moduleDone ? "Ready" : "Locked"}</Pill>}>
           <p className="text-sm text-slate-600">
-            {program.exam.questions.length} scenario questions, {program.exam.minutes} minutes, {program.exam.passPercent}% to pass, up to 3 attempts a day. This one is strict: answers are not shown on a fail. Passing earns your QR-verifiable {track.role} certificate and unlocks the live interview.
+            {program.exam.questions.length} scenario questions, {program.exam.minutes} minutes, {program.exam.passPercent}% to pass, up to 3 attempts a day. This one is strict: answers are shown only after you pass. Passing unlocks your live mock interview.
           </p>
-          {t.finalPassed ? (
-            <Link href="/my-learning/certificates" className="btn-secondary mt-4">View certificate</Link>
-          ) : t.practicePassed && t.moduleDone ? (
-            <Link href={`/certifications/${program.id}/exam`} className="btn-primary mt-4">Take mock exam 2</Link>
+          {t.finalPassed ? null : t.practicePassed && t.moduleDone ? (
+            <Link href={assessmentPath(program.id)} className="btn-primary mt-4">{t.finalBest ? "Try mock exam 2 again" : "Take mock exam 2"}</Link>
           ) : (
             <Locked>{!t.moduleDone ? "Finish every lesson in the module" : "Pass mock exam 1"} to unlock it.</Locked>
           )}

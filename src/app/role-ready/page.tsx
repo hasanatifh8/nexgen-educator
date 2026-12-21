@@ -3,7 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
-import { IconArrowRight, IconBadge, IconBook, IconCheck, IconClock, IconShield, IconTarget, IconTimer, IconUsers, IconX } from "@/components/Icons";
+import { IconArrowRight, IconBook, IconCheck, IconClock, IconShield, IconTarget, IconTimer, IconUsers, IconX } from "@/components/Icons";
 import CallbackForm from "@/components/roleReady/CallbackForm";
 import ProofTabs from "@/components/roleReady/ProofTabs";
 import ScorecardPreview from "@/components/roleReady/ScorecardPreview";
@@ -23,19 +23,19 @@ export const metadata: Metadata = pageMetadata({
 const TRUST = [
   { icon: IconUsers, text: "Live 1:1 mock interview" },
   { icon: IconTarget, text: "5-skill written scorecard" },
-  { icon: IconBadge, text: "QR-verified certificate" },
+  { icon: IconTimer, text: "Two timed mock exams" },
   { icon: IconClock, text: "About 2 hours of focused lessons" },
 ];
 
 const COMPARE = {
   generic: ["Long video playlists you watch passively", "Quizzes that look nothing like company tests", "No one tells you how you come across", "A completion certificate, whatever you learned"],
-  ours: ["Short lessons on exactly what the role’s tests and interviews ask", "Two mock exams in the format IT companies use, with every practice answer explained", "A live mock interview with a person, then a written 5-skill scorecard", "A certificate only after you pass a timed role assessment"],
+  ours: ["Short lessons on exactly what the role’s tests and interviews ask", "Two mock exams in the format IT companies use, with every practice answer explained", "A live mock interview with a person, then a written 5-skill scorecard", "An honest verdict on whether you are interview-ready, and what to practise next"],
 };
 
 const STEPS = [
   { icon: IconTarget, title: "Pick your target role", body: "Software Engineer, Data Analyst or AI Engineer, chosen from LinkedIn’s 2026 Jobs on the Rise list and fresher hiring data." },
   { icon: IconBook, title: "Learn what the role is tested on", body: "8 short lessons with worked examples, real SQL and code, and how each round works at IT companies." },
-  { icon: IconTimer, title: "Take two mock exams", body: "A practice paper with every answer explained, then a strict role assessment that earns your certificate." },
+  { icon: IconTimer, title: "Take two mock exams", body: "A practice paper with every answer explained, then a strict role assessment that unlocks your live interview." },
   { icon: IconUsers, title: "Face a live 1:1 mock interview", body: "Technical and HR questions on video with our interviewer, then your written scorecard and feedback." },
 ];
 
@@ -63,7 +63,7 @@ async function TrackCards() {
         const inside = [
           `${lessons} short lessons on what the tests and interviews ask`,
           `Mock exam 1: ${track.practice.questions.length} questions, every answer explained`,
-          `Mock exam 2: ${p.exam.questions.length} scenario questions and a QR-verified certificate`,
+          `Mock exam 2: ${p.exam.questions.length} scenario questions, a strict role assessment`,
           `Live ${track.interview.minutes}-minute 1:1 mock interview with a written scorecard`,
           `${track.interview.prep.length} interview questions to prepare, with hints`,
           "How IT companies hire for this role, round by round",
@@ -130,7 +130,7 @@ export default function RoleReadyPage() {
                 Get ready for your target IT role, <span className="text-accent">then prove it in a live mock interview.</span>
               </p>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-300">
-                Role-specific lessons, real SQL and code, two mock exams in the format IT companies use, and a {sample.interview.minutes}-minute 1:1 mock interview with our interviewer. You leave with a written scorecard, not just a certificate.
+                Role-specific lessons, real SQL and code, two mock exams in the format IT companies use, and a {sample.interview.minutes}-minute 1:1 mock interview with our interviewer. You leave with a written scorecard and clear next steps.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="#tracks" className="btn-primary px-7 py-3.5 text-base">Explore tracks <IconArrowRight className="h-4 w-4" /></Link>
@@ -149,7 +149,7 @@ export default function RoleReadyPage() {
         {/* 2 · Why this is different */}
         <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold tracking-[0.15em] text-accent-deep uppercase">Why most course certificates don’t help in interviews</p>
+            <p className="text-xs font-bold tracking-[0.15em] text-accent-deep uppercase">Why practice beats a certificate</p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">Watching is not the same as being ready.</h2>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-2">

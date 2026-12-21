@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { COURSE_COVERS, LEVEL_STYLES } from "@/lib/styles";
 import RichText from "@/components/learn/RichText";
 import { courseProgress } from "@/components/learn/progress";
-import { IconArrowRight, IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconClock, IconLock, IconPlay, IconSparkles, IconTimer } from "@/components/Icons";
+import { IconArrowRight, IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconChevronDown, IconClock, IconLock, IconPlay, IconSparkles, IconTarget, IconTimer } from "@/components/Icons";
 import { connection } from "next/server";
 import { canAccessCourse, examEligibility } from "@/lib/access";
 import { trackHubPath } from "@/lib/roleTracks";
@@ -31,7 +31,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!course) return { title: "Course", robots: { index: false } };
   const fee = course.price === 0 ? "Free course" : `${formatINR(course.price)} + GST`;
   const when = course.launch ? ` · ${launchLabel(course.launch)}` : "";
-  const description = `${course.blurb} ${fee} · ${course.hours} hours · online, self-paced · certificate on passing the exam${when}.`;
+  // Role-Ready Tracks are interview preparation: no certificate, but two mock exams and a live mock interview.
+  const outcome = course.category === "Role-Ready Tracks" ? "two mock exams and a live mock interview" : "certificate on passing the exam";
+  const description = `${course.blurb} ${fee} · ${course.hours} hours · online, self-paced · ${outcome}${when}.`;
   return {
     title: course.title,
     description,
@@ -75,7 +77,8 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
   const finished = prog.total > 0 && prog.count === prog.total;
   const certified = !!user?.certificates.some((c) => c.programId === program.id);
   const exam = user ? examEligibility(user, program.id, courses) : null;
-  const examReady = !certified && program.exam.questions.length > 0 && !!exam?.ok;
+  // A track's mock exams need no profile verification: they give no certificate.
+  const examReady = program.track ? true : !certified && program.exam.questions.length > 0 && !!exam?.ok;
   // A Role-Ready Track's next steps (two mock exams, then the live interview) live on its track page.
   const examHref = program.track ? trackHubPath(program.id) : `/certifications/${program.id}/exam`;
   const examLabel = program.track ? "Go to your mock exams" : "Take certification exam";
@@ -123,7 +126,9 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
               <li className="flex items-center gap-2"><IconClock className="h-4 w-4 text-brand-teal" /> {course.hours} hours</li>
               <li className="flex items-center gap-2"><IconBook className="h-4 w-4 text-brand-teal" /> {course.modules.length} modules · {prog.total} lessons</li>
-              <li className="flex items-center gap-2"><IconBadge className="h-4 w-4 text-brand-teal" /> {program.title}</li>
+              <li className="flex items-center gap-2">
+                {program.track ? <IconTarget className="h-4 w-4 text-brand-teal" /> : <IconBadge className="h-4 w-4 text-brand-teal" />} {program.track ? "2 mock exams + live mock interview" : program.title}
+              </li>
             </ul>
             {course.instructor && (
               <div className="mt-8 flex items-center gap-3">
@@ -285,7 +290,9 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
             <div>
               <p className="font-display text-xl font-bold">🎉 Course complete!</p>
               <p className="text-sm text-emerald-50">
-                {certified
+                {program.track
+                  ? "Next: mock exam 1 and mock exam 2 on your track page, then your live mock interview."
+                  : certified
                   ? "You’re already certified in this program."
                   : exam?.ok
                     ? `You’re ready for the ${program.title} exam.`
@@ -296,7 +303,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                       : `Great work on finishing ${course.title}.`}
               </p>
             </div>
-            {!certified && program.exam.questions.length > 0 && exam?.ok && (
+            {(program.track || (!certified && program.exam.questions.length > 0 && exam?.ok)) && (
               <Link href={examHref} className="btn shrink-0 bg-white px-6 py-3 text-emerald-700 hover:bg-emerald-50">
                 <IconTimer className="h-4 w-4" /> {examLabel}
               </Link>
@@ -403,6 +410,22 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+          {program.track ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+            <span className="grid h-12 w-12 place-items-center rounded-xl bg-orange-50 text-accent-strong ring-1 ring-orange-100"><IconTarget className="h-6 w-6" /></span>
+            <p className="mt-4 text-xs font-semibold tracking-wide text-slate-500 uppercase">After the lessons</p>
+            <p className="mt-1 font-display text-lg font-semibold text-navy-900">Two mock exams and a live interview</p>
+            <p className="mt-2 text-sm text-slate-600">
+              Pass mock exam 1 (practice, every answer explained) and mock exam 2 (a {program.exam.minutes}-minute role assessment). Then book a {program.track.interview.minutes}-minute live mock interview and get a written scorecard.
+            </p>
+            <p className="mt-2 text-sm text-slate-600">This track is interview preparation. It does not give a certificate.</p>
+            {unlocked && (
+              <Link href={trackHubPath(program.id)} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline">
+                Go to your track <IconArrowRight className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
+          ) : (
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
             <span className="grid h-12 w-12 place-items-center rounded-xl bg-orange-50 text-accent-strong ring-1 ring-orange-100"><IconBadge className="h-6 w-6" /></span>
             <p className="mt-4 text-xs font-semibold tracking-wide text-slate-500 uppercase">Earn your credential</p>
@@ -420,6 +443,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
               </Link>
             ) : null}
           </div>
+          )}
         </aside>
       </div>
     </>

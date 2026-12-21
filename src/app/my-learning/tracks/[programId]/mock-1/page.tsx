@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { trackHubPath } from "@/lib/roleTracks";
+import { PRACTICE_ATTEMPT_POLICY, trackHubPath } from "@/lib/roleTracks";
 import { loadLearner } from "../../../data";
 import { PageTitle } from "../../../ui";
-import PracticeExam from "./PracticeExam";
+import MockExam from "../MockExam";
 
 async function Mock({ params }: { params: PageProps<"/my-learning/tracks/[programId]/mock-1">["params"] }) {
   const { programId } = await params;
@@ -14,12 +14,14 @@ async function Mock({ params }: { params: PageProps<"/my-learning/tracks/[progra
   return (
     <>
       <PageTitle eyebrow={`Role-Ready Track · ${role}`} title="Mock exam 1" />
-      <PracticeExam
+      <MockExam
         programId={program.id}
+        mock={1}
         role={role}
         minutes={practice.minutes}
         passPercent={practice.passPercent}
         questionCount={practice.questions.length}
+        maxAttempts={PRACTICE_ATTEMPT_POLICY.maxAttempts}
         hubHref={trackHubPath(program.id)}
       />
     </>

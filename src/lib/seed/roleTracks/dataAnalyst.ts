@@ -123,7 +123,7 @@ export const DA_COURSE: Course = {
     **What you get**
     - **The module:** 8 short lessons: what analysts do, Excel essentials, SQL from basics to window functions, the statistics that matter, dashboards and storytelling, Python and AI for analysis, and the case interview.
     - **Mock exam 1 (practice):** 20 questions in 30 minutes, like a first-round online test. Every answer is explained.
-    - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing earns a QR-verifiable certificate.
+    - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing it unlocks your live mock interview.
     - **A live mock interview:** 30 minutes on video with our interviewer, including live SQL and a business case, with a written scorecard.
 
     **Who it’s for:** final-year students and graduates of any stream, freshers and career switchers who are comfortable with Excel and ready to learn SQL.

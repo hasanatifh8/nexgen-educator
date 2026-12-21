@@ -123,7 +123,7 @@ export const SE_COURSE: Course = {
     **What you get**
     - **The module:** 8 short lessons on what the tests and interviews ask: aptitude shortcuts, OOP, DBMS and SQL, the coding patterns that come up again and again, OS and networks, Git and REST, using AI coding tools the right way, and answering technical and HR questions.
     - **Mock exam 1 (practice):** 20 questions in 30 minutes, like a first-round online test. Every answer is explained.
-    - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing earns a QR-verifiable certificate.
+    - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing it unlocks your live mock interview.
     - **A live mock interview:** 30 minutes on video with our interviewer, with a written scorecard on 5 skills.
 
     **Who it’s for:** B.E./B.Tech, BCA, MCA and B.Sc (CS/IT) final-year students, freshers and career switchers who know the basics of one programming language.

@@ -55,7 +55,8 @@ export function toProductCard(course: Course, program: Program | undefined, cove
     level: course.level,
     blurb: course.blurb,
     // “Applied AI Practitioner (College)” → “Applied AI Practitioner”: the card already says who it is for.
-    certificate: program?.title.replace(/\s*\([^)]*\)\s*$/, ""),
+    // Role-Ready Tracks give no certificate, so their card shows none.
+    certificate: program && !program.track ? program.title.replace(/\s*\([^)]*\)\s*$/, "") : undefined,
     lessons: course.modules.reduce((n, m) => n + m.lessons.length, 0),
     hours: course.hours,
     questions: questions >= MIN_ADVERTISED_QUESTIONS ? questions : 0,

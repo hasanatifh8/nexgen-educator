@@ -100,7 +100,8 @@ export function courseLd(course: Course, program?: Program) {
     isAccessibleForFree: free,
     timeRequired: `PT${Math.round(course.hours)}H`,
     ...(course.instructor ? { instructor: { "@type": "Person", name: course.instructor.name, jobTitle: course.instructor.title } } : {}),
-    ...(program ? { educationalCredentialAwarded: { "@type": "EducationalOccupationalCredential", name: program.title, credentialCategory: "certificate" } } : {}),
+    // Role-Ready Tracks are interview preparation and award no credential.
+    ...(program && !program.track ? { educationalCredentialAwarded: { "@type": "EducationalOccupationalCredential", name: program.title, credentialCategory: "certificate" } } : {}),
     offers: {
       "@type": "Offer",
       category: free ? "Free" : "Paid",

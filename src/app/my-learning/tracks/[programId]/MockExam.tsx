@@ -4,18 +4,20 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { ScoreRing } from "@/components/ExamEngine";
 import { IconCheck, IconRefresh, IconTimer, IconX } from "@/components/Icons";
-import { PRACTICE_ATTEMPT_POLICY } from "@/lib/roleTracks";
-import { startPractice, submitPractice, type PracticeQuestion, type PracticeResult } from "./actions";
+import { startMock, submitMock, type Mock, type MockQuestion, type MockResult } from "./mocks";
 
-type Props = { programId: string; role: string; minutes: number; passPercent: number; questionCount: number; hubHref: string };
-type Done = Extract<PracticeResult, { ok: true }>;
+type Props = { programId: string; mock: Mock; role: string; minutes: number; passPercent: number; questionCount: number; maxAttempts: number; hubHref: string };
+type Done = Extract<MockResult, { ok: true }>;
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const LETTERS = "ABCDEFGH";
 
-/** Mock exam 1: a timed practice paper. Every answer and explanation is shown afterwards, pass or fail. */
-export default function PracticeExam({ programId, role, minutes, passPercent, questionCount, hubHref }: Props) {
-  const [questions, setQuestions] = useState<PracticeQuestion[]>([]);
+/**
+ * A timed mock exam. Mock 1 (practice) shows every answer and explanation afterwards, pass or fail.
+ * Mock 2 (role assessment) shows them only on a pass, and a pass unlocks the live mock interview. Neither gives a certificate.
+ */
+export default function MockExam({ programId, mock, role, minutes, passPercent, questionCount, maxAttempts, hubHref }: Props) {
+  const [questions, setQuestions] = useState<MockQuestion[]>([]);
   const [answers, setAnswers] = useState<Record<string, number | null>>({});
   const [token, setToken] = useState("");
   const [endsAt, setEndsAt] = useState(0);
@@ -29,7 +31,7 @@ export default function PracticeExam({ programId, role, minutes, passPercent, qu
   const begin = () =>
     start(async () => {
       setError("");
-      const r = await startPractice(programId);
+      const r = await startMock(programId, mock);
       if (!r.ok) return setError(r.error);
       submitted.current = false;
       setQuestions(r.questions);
@@ -45,7 +47,7 @@ export default function PracticeExam({ programId, role, minutes, passPercent, qu
     if (submitted.current) return;
     submitted.current = true;
     start(async () => {
-      const r = await submitPractice(token, answers);
+      const r = await submitMock(token, answers);
       if (!r.ok) {
         submitted.current = false;
         return setError(r.error);
@@ -69,17 +71,26 @@ export default function PracticeExam({ programId, role, minutes, passPercent, qu
   if (!token) {
     return (
       <div className="card p-6 sm:p-8">
-        <p className="text-sm font-bold tracking-wide text-brand-ink uppercase">Mock exam 1 · Practice</p>
-        <h2 className="mt-2 font-display text-2xl font-bold text-navy-900">{role}: practice paper</h2>
-        <ul className="mt-5 space-y-2 text-sm text-slate-700">
-          <li>• {questionCount} questions in {minutes} minutes, in the style of first-round online tests at IT companies.</li>
-          <li>• Score {passPercent}% or more to unlock mock exam 2.</li>
-          <li>• After you submit, you see every correct answer with an explanation, so each attempt teaches you something.</li>
-          <li>• Up to {PRACTICE_ATTEMPT_POLICY.maxAttempts} attempts a day. Questions and options are shuffled each time.</li>
-        </ul>
+        <p className="text-sm font-bold tracking-wide text-brand-ink uppercase">{mock === 1 ? "Mock exam 1 · Practice" : "Mock exam 2 · Role assessment"}</p>
+        <h2 className="mt-2 font-display text-2xl font-bold text-navy-900">{role}: {mock === 1 ? "practice paper" : "role assessment"}</h2>
+        {mock === 1 ? (
+          <ul className="mt-5 space-y-2 text-sm text-slate-700">
+            <li>• {questionCount} questions in {minutes} minutes, in the style of first-round online tests at IT companies.</li>
+            <li>• Score {passPercent}% or more to unlock mock exam 2.</li>
+            <li>• After you submit, you see every correct answer with an explanation, so each attempt teaches you something.</li>
+            <li>• Up to {maxAttempts} attempts a day. Questions and options are shuffled each time.</li>
+          </ul>
+        ) : (
+          <ul className="mt-5 space-y-2 text-sm text-slate-700">
+            <li>• {questionCount} questions in {minutes} minutes. Harder, scenario-based questions, like the role round of a real IT hiring process.</li>
+            <li>• Score {passPercent}% or more to unlock your live mock interview.</li>
+            <li>• Answers and explanations are shown only after you pass, so every attempt stays a fair test.</li>
+            <li>• Up to {maxAttempts} attempts a day. Questions and options are shuffled each time.</li>
+          </ul>
+        )}
         {error && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-100">{error}</p>}
         <div className="mt-6 flex flex-wrap gap-3">
-          <button type="button" onClick={begin} disabled={pending} className="btn-primary">{pending ? "Preparing…" : "Start mock exam 1"}</button>
+          <button type="button" onClick={begin} disabled={pending} className="btn-primary">{pending ? "Preparing…" : `Start mock exam ${mock}`}</button>
           <Link href={hubHref} className="btn-secondary">Back to the track</Link>
         </div>
       </div>
@@ -92,9 +103,18 @@ export default function PracticeExam({ programId, role, minutes, passPercent, qu
         <div className="card flex flex-col items-center gap-6 p-6 sm:flex-row sm:p-8">
           <ScoreRing score={result.score} total={result.total} passed={result.passed} />
           <div className="flex-1 text-center sm:text-left">
-            <h2 className="font-display text-2xl font-bold text-navy-900">{result.passed ? "Mock exam 2 is unlocked" : "Not there yet — and that’s what practice is for"}</h2>
+            <h2 className="font-display text-2xl font-bold text-navy-900">
+              {result.passed ? (mock === 1 ? "Mock exam 2 is unlocked" : "Your live mock interview is unlocked") : mock === 1 ? "Not there yet — and that’s what practice is for" : "Not there yet — you can try again"}
+            </h2>
             <p className="mt-2 text-slate-600">
-              You scored {result.score}/{result.total} ({Math.round((result.score / result.total) * 100)}%). {result.passed ? "Go through the explanations below, then take mock exam 2 from your track page." : `You need ${passPercent}%. Read the explanations below and try again.`}
+              You scored {result.score}/{result.total} ({Math.round((result.score / result.total) * 100)}%).{" "}
+              {result.passed
+                ? mock === 1
+                  ? "Go through the explanations below, then take mock exam 2 from your track page."
+                  : "Go through the explanations below, then book your live mock interview from your track page."
+                : mock === 1
+                  ? `You need ${passPercent}%. Read the explanations below and try again.`
+                  : `You need ${passPercent}%. Revise the lessons and your mock exam 1 explanations, then try again. Answers stay hidden so your next attempt is still a fair test.`}
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3 sm:justify-start">
               <Link href={hubHref} className="btn-primary">Back to the track</Link>
@@ -105,9 +125,10 @@ export default function PracticeExam({ programId, role, minutes, passPercent, qu
             {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
           </div>
         </div>
+        {result.review && (
         <ol className="space-y-4">
           {questions.map((q, i) => {
-            const r = result.review[q.id];
+            const r = result.review?.[q.id];
             const chosen = answers[q.id];
             return (
               <li key={q.id} className="card p-5">
@@ -129,6 +150,7 @@ export default function PracticeExam({ programId, role, minutes, passPercent, qu
             );
           })}
         </ol>
+        )}
       </div>
     );
   }

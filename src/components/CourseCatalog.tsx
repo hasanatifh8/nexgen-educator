@@ -5,7 +5,7 @@ import { useDeferredValue, useEffect, useState } from "react";
 import { AUDIENCE_LABEL, CATEGORIES, audienceOf, launchLabel, priceShort, type Audience, type Category, type CourseSummary, type PublicProgram } from "@/lib/catalog";
 import { CATEGORY_ACCENT, LEVEL_STYLES } from "@/lib/styles";
 import { notifyMeAction, requestAccessAction } from "@/app/courses/actions";
-import { IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconClock, IconLock, IconSearch, IconSignal, IconX } from "./Icons";
+import { IconBadge, IconBell, IconBook, IconCalendar, IconCheck, IconClock, IconLock, IconSearch, IconSignal, IconTarget, IconX } from "./Icons";
 
 /** Who a course is for — the first and simplest filter. */
 const AUDIENCES: { key: Audience | "all"; label: string }[] = [
@@ -246,10 +246,18 @@ export default function CourseCatalog({ courses, programs, viewer, syllabusText 
                     {c.launch && <span>Opening soon</span>}
                   </div>
 
-                  <p className="mt-4 flex items-center gap-2 rounded-lg bg-orange-50/70 px-3 py-2 ring-1 ring-orange-100" title="Certificate awarded on completion">
-                    <IconBadge className="h-5 w-5 shrink-0 text-accent-strong" />
-                    <span className="text-xs font-semibold text-navy-900">Certificate: {program.title}</span>
-                  </p>
+                  {program.track ? (
+                    // Role-Ready Tracks are interview preparation and give no certificate.
+                    <p className="mt-4 flex items-center gap-2 rounded-lg bg-orange-50/70 px-3 py-2 ring-1 ring-orange-100">
+                      <IconTarget className="h-5 w-5 shrink-0 text-accent-strong" />
+                      <span className="text-xs font-semibold text-navy-900">Includes 2 mock exams + a live mock interview</span>
+                    </p>
+                  ) : (
+                    <p className="mt-4 flex items-center gap-2 rounded-lg bg-orange-50/70 px-3 py-2 ring-1 ring-orange-100" title="Certificate awarded on completion">
+                      <IconBadge className="h-5 w-5 shrink-0 text-accent-strong" />
+                      <span className="text-xs font-semibold text-navy-900">Certificate: {program.title}</span>
+                    </p>
+                  )}
 
                   {unlocked && done > 0 && (
                     <div className="mt-4 flex items-center gap-3" aria-label={`${percent}% complete`}>

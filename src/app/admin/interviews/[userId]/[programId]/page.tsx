@@ -25,7 +25,10 @@ async function Interview({ params, searchParams }: PageProps<"/admin/interviews/
   const iv = user?.mockInterviews?.[programId];
   if (!user || !program?.track || !iv) notFound();
   const { track } = program;
-  const cert = user.certificates.find((c) => c.programId === programId);
+  // Mock exam 2 gives no certificate: its best submitted attempt is the score to show.
+  const mock2 = (user.examAttempts ?? [])
+    .filter((a) => a.programId === programId && a.submittedAt && a.total)
+    .sort((a, b) => b.score! / b.total! - a.score! / a.total!)[0];
   const score = (skill: string) => iv.scores?.find((s) => s.skill === skill)?.score;
 
   return (
@@ -89,7 +92,7 @@ async function Interview({ params, searchParams }: PageProps<"/admin/interviews/
             <p className="mt-2 text-slate-600">Asked {fmtDate(iv.requestedAt)} · {iv.phone} · {user.email}</p>
             <ul className="mt-2 list-disc pl-5 text-slate-700">{iv.preferredTimes.map((t) => <li key={t}>{t}</li>)}</ul>
             {iv.note && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-amber-900">“{iv.note}”</p>}
-            <p className="mt-3 text-slate-600">Mock exam 2: {cert ? `${cert.score}/${cert.total}` : "—"} · <Link href={`/admin/users/${user.id}`} className="font-semibold text-brand-ink hover:underline">Learner record</Link></p>
+            <p className="mt-3 text-slate-600">Mock exam 2 best: {mock2 ? `${mock2.score}/${mock2.total}${mock2.passed ? " (passed)" : ""}` : "—"} · <Link href={`/admin/users/${user.id}`} className="font-semibold text-brand-ink hover:underline">Learner record</Link></p>
           </div>
           <div className="card p-5 text-sm">
             <h2 className="font-semibold text-navy-900">Interview plan · {track.interview.minutes} min</h2>

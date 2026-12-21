@@ -33,7 +33,8 @@ async function Courses() {
         exam: examEligibility(user, p.id, courses),
       };
     })
-    .filter((x) => !x.p.orientation && (x.assigned.length > 0 || x.cert));
+    // Role-Ready Tracks give no certificate; they have their own page under Role-Ready Tracks.
+    .filter((x) => !x.p.orientation && !x.p.track && (x.assigned.length > 0 || x.cert));
 
   return (
     <>
