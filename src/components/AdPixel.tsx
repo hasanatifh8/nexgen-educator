@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { useSyncExternalStore } from "react";
+
+/* OpenAI Ads pixel, loaded only after the visitor says yes (see /privacy#cookies). */
+const PIXEL_ID = process.env.NEXT_PUBLIC_OAI_PIXEL_ID || "K29iq4w534u344ad7S37He";
+const DEBUG = process.env.NODE_ENV !== "production";
+
+const KEY = "nge-ad-consent";
+const CHANGE = "nge-ad-consent-change";
+
+type Choice = "granted" | "denied" | "unset" | "server";
+
+/*
+ * Never load or ask on pages meant for school students (DPDP Act s.9 bars tracking
+ * and targeted ads aimed at children), on parental consent pages, in the signed-in
+ * learning area or in admin.
+ */
+const OFF_PREFIXES = ["/students", "/consent", "/my-learning", "/admin"];
+
+function isOff(path: string) {
+  return OFF_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
+}
+
+function read(): Choice {
+  try {
+    const v = window.localStorage.getItem(KEY);
+    return v === "granted" || v === "denied" ? v : "unset";
+  } catch {
+    return "unset";
+  }
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(CHANGE, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(CHANGE, onChange);
+  };
+}
+
+export function useAdConsent(): Choice {
+  return useSyncExternalStore(subscribe, read, () => "server");
+}
+
+export function setAdConsent(choice: "granted" | "denied" | null) {
+  try {
+    if (choice) window.localStorage.setItem(KEY, choice);
+    else window.localStorage.removeItem(KEY);
+  } catch {
+    /* storage blocked: the banner simply shows again next visit */
+  }
+  window.dispatchEvent(new Event(CHANGE));
+}
+
+const PIXEL_CODE = `!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:${JSON.stringify(PIXEL_ID)},debug:${DEBUG}});`;
+
+export default function AdPixel() {
+  const choice = useAdConsent();
+  const path = usePathname() ?? "/";
+  const off = isOff(path);
+
+  return (
+    <>
+      {choice === "granted" && !off && (
+        <Script id="oai-ads-pixel" strategy="afterInteractive">
+          {PIXEL_CODE}
+        </Script>
+      )}
+      {choice === "unset" && !off && (
+        <div
+          role="region"
+          aria-label="Cookie choice"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5"
+        >
+          <p className="text-sm leading-relaxed text-slate-700">
+            <strong className="text-[#0F2A4A]">Can we use an advertising cookie?</strong> It tells us which of our ads brought you here, so we
+            spend less on ads that don’t help. We don’t send your name, email or phone number with it. If you are under 18, please choose
+            “No thanks”.{" "}
+            <Link href="/privacy#cookies" className="font-semibold text-[#0F2A4A] underline underline-offset-2">
+              Read more
+            </Link>
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setAdConsent("granted")}
+              className="min-h-11 rounded-full bg-[#0F2A4A] px-5 text-sm font-semibold text-white transition hover:bg-[#16385f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]"
+            >
+              Allow
+            </button>
+            <button
+              type="button"
+              onClick={() => setAdConsent("denied")}
+              className="min-h-11 rounded-full border border-slate-300 px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]"
+            >
+              No thanks
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

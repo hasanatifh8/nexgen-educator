@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
+import AdPixel from "@/components/AdPixel";
 import JsonLd from "@/components/JsonLd";
 import { ORG, SITE_URL } from "@/lib/organization";
 import { organizationLd, websiteLd } from "@/lib/structuredData";
@@ -43,6 +45,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <JsonLd data={[organizationLd(), websiteLd()]} />
         {children}
+        <Suspense fallback={null}>
+          <AdPixel />
+        </Suspense>
       </body>
     </html>
   );

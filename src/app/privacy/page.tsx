@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AdConsentControl from "@/components/AdConsentControl";
 import LegalPage, { LegalContact } from "@/components/LegalPage";
 import { ORG } from "@/lib/organization";
 import { pageMetadata } from "@/lib/seo";
@@ -12,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" updated="16 December 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" updated="21 December 2026">
       <section>
         <p>
           {ORG.name} is run by {ORG.parent.name} (“we”, “us”). This policy explains what personal data we collect when you use{" "}
@@ -62,6 +63,7 @@ export default function PrivacyPage() {
           <li><strong>Hosting and database:</strong> Vercel (website hosting) and Neon (database).</li>
           <li><strong>Payments:</strong> Cashfree Payments and Razorpay, which process online payments.</li>
           <li><strong>Email:</strong> Resend, which delivers the emails the site sends.</li>
+          <li><strong>Advertising measurement:</strong> OpenAI, only if you allow the advertising cookie. See “Cookies and browser storage” below.</li>
         </ul>
         <p>
           Some of these providers may store data outside India. When a certificate is verified, the verification page shows the holder’s
@@ -111,9 +113,16 @@ export default function PrivacyPage() {
         <h2 id="cookies-title">Cookies and browser storage</h2>
         <p>
           We use one essential cookie, <code>nge_session</code>, to keep you signed in. Lessons may also save your answers and ticks in your
-          browser’s local storage so you don’t lose them. We do not use advertising or tracking cookies, so there is nothing to switch off.
-          If we add analytics later, we will update this page and ask for your consent first.
+          browser’s local storage so you don’t lose them.
         </p>
+        <p>
+          <strong>Optional advertising cookie.</strong> We advertise on ChatGPT. If you allow it, our pages load OpenAI’s advertising pixel,
+          which tells us which of our ads brought you to the site and whether you then signed up or bought a course. This lets us stop
+          paying for ads that don’t help. We do not send your name, email or phone number with it. It loads only after you choose
+          “Allow” on the banner, and never on our school-student pages, parental consent pages or inside your learning area. If you are
+          under 18, please don’t allow it. We remember your choice in your browser’s local storage.
+        </p>
+        <AdConsentControl />
       </section>
 
       <section aria-labelledby="contact">
