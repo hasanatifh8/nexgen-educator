@@ -129,6 +129,11 @@ const COURSE_REWRITES: { id: string; course: Course; program: Program; was: { co
   { id: "role-ready-no-certificate-se-2026-12", course: SE_COURSE, program: SE_PROGRAM, was: { course: "9cf146e3e59a8ccdc7a3273d533f0aac", program: "54b428d47562e2ab429f7e458f3743cc" } },
   { id: "role-ready-no-certificate-da-2026-12", course: DA_COURSE, program: DA_PROGRAM, was: { course: "4d53c09d34b5bfe8eb799dd5d7b87b4a", program: "9fb9f82bc7a28520b1bd5ed421a76710" } },
   { id: "role-ready-no-certificate-ai-2026-12", course: AI_COURSE, program: AI_PROGRAM, was: { course: "22d8077662660e2a31fcbf014c3da8f2", program: "81978451c84ff58d127de1821f90d2bc" } },
+  // Role-Ready Tracks rebuilt as full curricula (18–21 lessons each, with code, scenarios and real interview questions).
+  // Matches the certificate-free text above, so it applies once wherever that version is stored.
+  { id: "role-ready-full-curriculum-se-2026-12", course: SE_COURSE, program: SE_PROGRAM, was: { course: "21547861ecff6fbd991bbb27315e5e32", program: "54b428d47562e2ab429f7e458f3743cc" } },
+  { id: "role-ready-full-curriculum-da-2026-12", course: DA_COURSE, program: DA_PROGRAM, was: { course: "8cc1faaa2237451446ecca58b96004f7", program: "9fb9f82bc7a28520b1bd5ed421a76710" } },
+  { id: "role-ready-full-curriculum-ai-2026-12", course: AI_COURSE, program: AI_PROGRAM, was: { course: "b5df6375065cf1761b1572a13e5de577", program: "81978451c84ff58d127de1821f90d2bc" } },
 ];
 
 function applyCourseRewrite(catalog: Catalog, r: (typeof COURSE_REWRITES)[number]) {

@@ -29,7 +29,7 @@ function Quiz({ block }: { block: Extract<Block, { type: "quiz" }> }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
       <p className="text-xs font-bold tracking-[0.15em] text-brand-ink uppercase">Knowledge check</p>
-      <p className="mt-2 font-display text-lg font-semibold text-navy-900">{block.question || "Untitled question"}</p>
+      <p className="mt-2 font-display text-lg font-semibold whitespace-pre-line text-navy-900">{block.question || "Untitled question"}</p>
       <div className="mt-4 space-y-2.5">
         {block.options.map((opt, i) => {
           const state = !checked ? (picked === i ? "picked" : "idle") : i === block.answer ? "correct" : picked === i ? "wrong" : "idle";
@@ -98,7 +98,7 @@ function PromptCard({ block }: { block: Extract<Block, { type: "prompt" }> }) {
   );
 }
 
-const COMMENT = { python: "#", bash: "#", sh: "#", dockerfile: "#", yaml: "#", toml: "#", js: "//", ts: "//", javascript: "//", typescript: "//", json: "", mermaid: "%%", sql: "--" } as Record<string, string>;
+const COMMENT = { text: "", excel: "", dax: "//", java: "//", python: "#", bash: "#", sh: "#", dockerfile: "#", yaml: "#", toml: "#", js: "//", ts: "//", javascript: "//", typescript: "//", json: "", mermaid: "%%", sql: "--" } as Record<string, string>;
 
 /** Source code: monospace, horizontally scrollable, with a Copy button; whole-line comments are dimmed. */
 function CodeCard({ block }: { block: Extract<Block, { type: "code" }> }) {

@@ -1,9 +1,8 @@
 import type { Course, Program } from "../../catalog";
-import { kit, md } from "../kit";
+import { md } from "../kit";
+import { SE_MODULES } from "./seModules";
 import { HR_PREP, aptitudeSet, questions } from "./shared";
 
-const { lesson, mod, text, tip, warn, points, scenario, quiz, cards, activity, choices } = kit();
-const code = (title: string, language: string, body: string) => ({ type: "code" as const, title, language, body: md(body) });
 const q = questions("se");
 
 export const SE_PROGRAM: Program = {
@@ -110,7 +109,7 @@ export const SE_COURSE: Course = {
   title: "Role-Ready Track: Software Engineer",
   category: "Role-Ready Tracks",
   subject: "computer",
-  hours: 4,
+  hours: 9,
   level: "Intermediate",
   instructor: { name: "NextGen Engineering Faculty", title: "Software engineers and campus interviewers" },
   blurb:
@@ -121,7 +120,7 @@ export const SE_COURSE: Course = {
     This track prepares you for the way Indian IT companies actually hire freshers for Software Engineer roles: an online aptitude and coding test, a communication round, a technical interview and an HR interview.
 
     **What you get**
-    - **The module:** 8 short lessons on what the tests and interviews ask: aptitude shortcuts, OOP, DBMS and SQL, the coding patterns that come up again and again, OS and networks, Git and REST, using AI coding tools the right way, and answering technical and HR questions.
+    - **The module:** 21 lessons in 6 modules, about 9 hours, with working Java and SQL code in every lesson: aptitude methods and code-output traps; OOP with a real payments design; core Java, collections, Java 8 streams and multithreading; database design and SQL from joins to window functions and indexes; the DSA patterns behind most coding rounds; OS, networks, a Spring Boot REST API, Git, unit tests and debugging; reviewing AI-written code; your project, a first system design, and real technical and HR questions with model answers.
     - **Mock exam 1 (practice):** 20 questions in 30 minutes, like a first-round online test. Every answer is explained.
     - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing it unlocks your live mock interview.
     - **A live mock interview:** 30 minutes on video with our interviewer, with a written scorecard on 5 skills.
@@ -131,168 +130,12 @@ export const SE_COURSE: Course = {
     *This track prepares you for tests and interviews. It does not promise a job, an interview call or a salary.*
   `),
   outcomes: [
-    "Know each round of fresher hiring at IT companies and what it tests",
-    "Solve common aptitude and reasoning questions quickly with reliable methods",
-    "Explain OOP, DBMS and SQL, OS and networking basics in clear interview answers",
-    "Recognise the coding patterns behind most fresher coding questions",
-    "Use AI coding assistants responsibly and explain every line you submit",
-    "Present your project and answer HR questions with confidence",
+    "Clear aptitude and code-output questions with reliable methods",
+    "Explain Java, OOP, collections and multithreading with working code",
+    "Design a database and write SQL from joins to window functions and indexes",
+    "Solve common coding-round problems with the right pattern, and state their complexity",
+    "Build, test and debug a small Spring Boot REST API with Git",
+    "Present your project and answer technical and HR questions with confidence",
   ],
-  modules: [
-    mod("se-m1", "Module 1 · How IT companies hire freshers", [
-      lesson("se-l1", "The hiring funnel, round by round", 12, [
-        text(`
-          Every large IT company in India hires freshers through a funnel. Each round removes people, so you need to clear **every** stage, not just the one you are best at.
-
-          **1. Online test.** Quantitative aptitude, logical reasoning and English, often followed by 1–3 coding problems. TCS NQT, for example, has Foundation sections (numerical, verbal, reasoning) and an Advanced section with harder aptitude and coding for its higher-paying roles.
-
-          **2. Communication assessment.** Wipro, Cognizant and Accenture test spoken and written English: a short self-introduction, listening, sentence correction or a short essay. Placement trainers report that **more candidates fail here than in coding**, because few people practise it.
-
-          **3. Technical interview.** Expect your resume projects first, then OOP, DBMS and SQL, OS and networking basics, and a small coding problem.
-
-          **4. HR interview.** Self-introduction, relocation, shifts, the service agreement (bond) and document checks.
-        `),
-        tip("Read the eligibility line first", "Most mass recruiters ask for 60% (or 6.0 CGPA) in 10th, 12th and graduation, with no active backlogs and at most a one-year gap. Check each company’s current rules before you spend time preparing for its test."),
-        quiz("Which round do placement trainers say eliminates the most candidates at several IT companies?", ["The communication (English) round", "The coding round", "Document verification", "The HR round"], "Coding gets the attention, but many candidates are eliminated in the communication round because they never practise speaking or writing under time pressure."),
-        points(["Prepare for every round: aptitude, communication, technical and HR", "Communication rounds are a common elimination point", "Your resume projects open most technical interviews", "Check eligibility rules before you prepare"]),
-      ]),
-      lesson("se-l2", "Aptitude and reasoning: methods that save minutes", 15, [
-        text(`
-          Aptitude sections give about one minute per question. You don’t need clever tricks. You need a **reliable method** for each common type.
-
-          - **Percentages:** turn changes into multipliers. A 20% rise then a 20% fall is 1.2 × 0.8 = 0.96, a 4% loss.
-          - **Profit and loss:** profit % is always on the **cost price**.
-          - **Time and work:** add work per day. If A takes 12 days and B takes 6, together they do 1/12 + 1/6 = 1/4 a day, so 4 days.
-          - **Average speed:** total distance ÷ total time. Never average the speeds.
-          - **Ratios:** add the parts first. ₹1,200 in 3 : 5 means 8 parts of ₹150.
-          - **Series:** write the differences under the numbers. 2, 6, 12, 20, 30 has differences 4, 6, 8, 10.
-          - **Syllogisms:** draw circles. If a conclusion is only possible, it does **not** follow.
-        `),
-        scenario("Worked example", `
-          *A train 200 m long crosses a pole in 10 seconds. What is its speed in km/h?*
-
-          The train covers its own length: 200 m in 10 s = 20 m/s. To convert m/s to km/h, multiply by 18/5: 20 × 18 ÷ 5 = **72 km/h**.
-        `),
-        quiz("A train 200 m long crosses a pole in 10 seconds. What is its speed in km/h?", ["72 km/h", "20 km/h", "36 km/h", "54 km/h"], "200 m ÷ 10 s = 20 m/s, and 20 × 18/5 = 72 km/h."),
-        quiz("Statements: Some phones are laptops. All laptops are tablets. Which conclusion definitely follows?", ["Some phones are tablets", "All phones are tablets", "No phone is a tablet", "All tablets are laptops"], "The phones that are laptops are also tablets, so some phones are definitely tablets."),
-        activity("Your 20-minute daily drill", `
-          For the next two weeks, solve 10 aptitude questions a day with a timer set to 12 minutes. Write down every mistake with the method you should have used. Mock exam 1 will show you which types to focus on.
-        `),
-      ]),
-    ]),
-    mod("se-m2", "Module 2 · Core CS that interviews ask", [
-      lesson("se-l3", "OOP in plain words", 14, [
-        text(`
-          Interviewers rarely want textbook definitions. They want you to explain **why** each idea exists, ideally with your own project.
-
-          - **Encapsulation:** keep data private and change it only through methods, so the object can protect its rules (a BankAccount never lets its balance go negative).
-          - **Abstraction:** show what an object does, hide how. You call sendEmail() without knowing about SMTP.
-          - **Inheritance:** reuse and extend behaviour (SavingsAccount extends Account). Prefer composition when “is-a” doesn’t really hold.
-          - **Polymorphism:** one interface, many forms. **Overloading** (same name, different parameters) is decided at compile time; **overriding** (a subclass replaces a method) is decided at runtime.
-
-          **Abstract class vs interface (Java):** an abstract class can hold fields and constructors and you extend only one; an interface is a contract, can have default methods since Java 8, and a class can implement many.
-        `),
-        cards("Quick revision", [
-          ["Overloading", "Same method name, different parameters; compile-time polymorphism"],
-          ["Overriding", "Subclass redefines a parent method; runtime polymorphism"],
-          ["Encapsulation", "Private data plus controlled access through methods"],
-          ["Interface", "A contract; a class can implement many"],
-        ]),
-        quiz("Which is decided at runtime?", ["Method overriding", "Method overloading", "Choosing a constructor by its parameters", "Static method calls"], "Overriding depends on the actual object at runtime. Overloading is resolved by the compiler."),
-      ]),
-      lesson("se-l4", "DBMS and SQL: the questions that always come", 16, [
-        text(`
-          Almost every technical interview includes SQL. These are the ideas to know cold:
-
-          - **Keys:** a primary key is unique and not null; a foreign key points to another table’s primary key.
-          - **Joins:** INNER keeps matches only; LEFT keeps every row from the left table; FULL keeps everything.
-          - **WHERE vs HAVING:** WHERE filters rows before grouping; HAVING filters groups after GROUP BY.
-          - **Normalisation:** remove duplicated data so updates can’t leave copies out of sync. 1NF: atomic values; 2NF: no partial dependency on part of a key; 3NF: no column depends on another non-key column.
-          - **ACID:** Atomicity (all or nothing), Consistency, Isolation, Durability.
-        `),
-        text("**The classic question: find the second-highest salary.** Two accepted answers, and say why DENSE_RANK handles ties better than ROW_NUMBER:"),
-        code("Answer 1: MAX below MAX", "sql", `
-          SELECT MAX(salary)
-          FROM Employee
-          WHERE salary < (SELECT MAX(salary) FROM Employee);
-        `),
-        code("Answer 2: a window function", "sql", `
-          SELECT DISTINCT salary FROM (
-            SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS r
-            FROM Employee
-          ) t
-          WHERE r = 2;
-        `),
-        quiz("Which query lists departments with an average salary above ₹50,000?", ["SELECT dept FROM Employee GROUP BY dept HAVING AVG(salary) > 50000", "SELECT dept FROM Employee WHERE AVG(salary) > 50000", "SELECT dept, AVG(salary) > 50000 FROM Employee", "SELECT dept FROM Employee ORDER BY AVG(salary)"], "Aggregates in a condition belong in HAVING, after GROUP BY."),
-        quiz("A transfer debits one account and crashes before crediting the other. Which property rolls it back?", ["Atomicity", "Durability", "Isolation", "Normalisation"], "Atomicity: the whole transaction happens, or none of it does."),
-      ]),
-    ]),
-    mod("se-m3", "Module 3 · The coding round", [
-      lesson("se-l5", "Six patterns behind most fresher coding questions", 18, [
-        text(`
-          Fresher coding rounds draw on a small set of topics: arrays, strings, searching and sorting, stacks and queues, linked lists, simple trees, hashing and recursion. Learn the **pattern**, not 500 individual problems.
-
-          1. **Hashing:** “have I seen this before?” in O(1). Two-sum, first non-repeating character, anagrams.
-          2. **Two pointers:** one from each end, or slow and fast. Palindromes, reversing, removing duplicates from a sorted array.
-          3. **Sliding window:** a moving range over an array or string. Maximum sum of k consecutive elements, longest substring without repeats.
-          4. **Stack:** matching and “most recent” problems. Balanced brackets, next greater element.
-          5. **Sorting first:** many problems become easy after sorting (O(n log n)). Merging intervals, finding pairs.
-          6. **Recursion with a base case:** factorial, Fibonacci, tree traversals.
-
-          Always state the **time and space complexity** of your answer. Interviewers ask.
-        `),
-        choices("In the interview", "You are asked to find the first non-repeating character in a string. You know a nested-loop solution. What do you do?", [
-          ["Explain the O(n²) idea first, then improve it with a count map to O(n), and code that", "best", "This shows your thinking and arrives at a good solution. Interviewers score the journey, not only the final code."],
-          ["Stay silent and code the nested loops", "risky", "It may work, but you’ve hidden your reasoning and missed the chance to optimise."],
-          ["Say you need to look it up", "risky", "Try a simple approach first. Even a brute-force answer, explained well, earns marks."],
-        ]),
-        quiz("Which pattern fits “find the longest substring without repeating characters”?", ["Sliding window with a set or map", "Binary search", "A stack", "Sorting the string"], "Expand the window to the right and shrink it from the left when a character repeats."),
-        quiz("What is the time complexity of checking every pair in an array of n elements?", ["O(n²)", "O(n)", "O(log n)", "O(n log n)"], "n × (n − 1) / 2 pairs grows with n²."),
-      ]),
-      lesson("se-l6", "OS, networks, Git and REST in one sitting", 14, [
-        text(`
-          **Operating systems.** A process has its own memory; threads inside it share memory, which is fast but needs locks to avoid race conditions. A **deadlock** is a cycle of threads each waiting for a lock another holds; take locks in a fixed order to prevent it.
-
-          **Networks.** TCP is reliable and ordered (web pages, payments); UDP is fast with no guarantee (video calls, games). When you type a URL: DNS lookup → TCP (and TLS) handshake → HTTP request → response → the browser renders.
-
-          **REST.** GET reads, POST creates, PUT replaces (idempotent), PATCH updates part, DELETE removes. Status codes: 2xx success (201 Created), 4xx your mistake (400, 401, 404), 5xx the server’s mistake.
-
-          **Git.** *git switch -c feature* (or *git checkout -b feature*) creates a branch; commit small, clear changes; open a pull request; never force-push to a shared branch.
-        `),
-        quiz("An API receives a request with a missing required field. Which status fits best?", ["400 Bad Request", "500 Internal Server Error", "201 Created", "301 Moved Permanently"], "The client sent invalid input, so it is a 4xx error, not a server failure."),
-        quiz("Which is true of threads in the same process?", ["They share the process’s memory", "Each has completely separate memory", "They cannot run at the same time", "They communicate only over the network"], "Shared memory makes threads light but needs synchronisation."),
-      ]),
-    ]),
-    mod("se-m4", "Module 4 · Interviews in the AI era", [
-      lesson("se-l7", "AI coding tools: use them, own the code", 12, [
-        text(`
-          Employers now expect freshers to work well with AI coding assistants, and many job posts mention them. At the same time, **online tests usually ban AI tools**, and interviewers check that you understand what you submit.
-
-          A healthy workflow:
-          1. Ask the assistant for an approach or a first draft, not a finished answer you won’t read.
-          2. Read every line. If you can’t explain a line, don’t submit it.
-          3. Test edge cases yourself: empty input, very large input, nulls, duplicates.
-          4. Never paste company code, passwords or customer data into a public AI tool.
-        `),
-        warn("Proctored tests", "Using AI tools, a second device or outside help in a proctored online test can get you disqualified, sometimes for future drives too. Practise without help so the real test feels familiar."),
-        quiz("An assistant’s function passes your one test. What next?", ["Read it, test edge cases and make sure you can explain it", "Submit it", "Ask the AI if it is correct and submit if it says yes", "Rename variables so it looks original"], "You are responsible for every line you submit."),
-      ]),
-      lesson("se-l8", "Technical and HR interviews: answers that land", 15, [
-        text(`
-          **Your project deep-dive.** Prepare a 2-minute story for each project on your resume:
-          - **Problem:** what it does and for whom.
-          - **Your part:** be precise. “I built the login and payment APIs,” not “we made an app.”
-          - **One hard problem:** what broke, how you found it, how you fixed it.
-          - **What you’d change:** shows maturity.
-
-          **Self-introduction (60–90 seconds):** name, degree and college; one project with a result; why this role. Skip family details and don’t recite your CV.
-
-          **HR questions** are about honesty and fit: relocation, night shifts, the service agreement, gaps in education. Read the offer letter’s bond terms before agreeing to them.
-        `),
-        tip("Practise out loud", "Record your self-introduction on your phone three times. Listen back for filler words and speed. Your live mock interview starts with exactly this."),
-        quiz("Which project answer is strongest?", ["“I built the payment API in Spring Boot. Duplicate payments were happening, so I added an idempotency key and the problem stopped.”", "“We made an e-commerce app with many features.”", "“It was a group project, so I am not sure about the backend.”", "“I mostly used tutorials.”"], "Specific ownership, a real problem and a result is what interviewers remember."),
-        points(["Own one hard problem per project", "Keep your self-introduction to 90 seconds", "Answer HR questions honestly", "Ask the interviewer one thoughtful question at the end"]),
-      ]),
-    ]),
-  ],
+  modules: SE_MODULES,
 };

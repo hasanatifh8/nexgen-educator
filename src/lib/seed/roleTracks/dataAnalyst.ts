@@ -1,9 +1,8 @@
 import type { Course, Program } from "../../catalog";
-import { kit, md } from "../kit";
+import { md } from "../kit";
+import { DA_MODULES } from "./daModules";
 import { HR_PREP, aptitudeSet, questions } from "./shared";
 
-const { lesson, mod, text, tip, warn, points, scenario, quiz, cards, activity, choices, sort } = kit();
-const code = (title: string, language: string, body: string) => ({ type: "code" as const, title, language, body: md(body) });
 const q = questions("da");
 
 export const DA_PROGRAM: Program = {
@@ -110,7 +109,7 @@ export const DA_COURSE: Course = {
   title: "Role-Ready Track: Data Analyst",
   category: "Role-Ready Tracks",
   subject: "computer",
-  hours: 4,
+  hours: 8,
   level: "Intermediate",
   instructor: { name: "NextGen Data Faculty", title: "Working data analysts and hiring managers" },
   blurb:
@@ -121,7 +120,7 @@ export const DA_COURSE: Course = {
     This track prepares you for how companies hire freshers as data analysts: an aptitude and SQL test, a live SQL round, a business case and an HR interview.
 
     **What you get**
-    - **The module:** 8 short lessons: what analysts do, Excel essentials, SQL from basics to window functions, the statistics that matter, dashboards and storytelling, Python and AI for analysis, and the case interview.
+    - **The module:** 20 lessons in 6 modules, about 8 hours, built around one sales dataset you work through in Excel, SQL and pandas: data interpretation; Excel cleaning, lookups and pivot tables; analyst SQL from joins to window functions, cohorts and funnels; pandas cleaning, groupby and charts; using AI assistants and checking them; statistics, A/B tests and a full business-case walk-through; Power BI and DAX; storytelling; and real interview questions with model answers.
     - **Mock exam 1 (practice):** 20 questions in 30 minutes, like a first-round online test. Every answer is explained.
     - **Mock exam 2 (role assessment):** 25 scenario questions in 40 minutes. Passing it unlocks your live mock interview.
     - **A live mock interview:** 30 minutes on video with our interviewer, including live SQL and a business case, with a written scorecard.
@@ -131,167 +130,12 @@ export const DA_COURSE: Course = {
     *This track prepares you for tests and interviews. It does not promise a job, an interview call or a salary.*
   `),
   outcomes: [
-    "Write SQL with joins, GROUP BY, HAVING and window functions",
-    "Use Excel pivot tables, lookups and cleaning tools with confidence",
-    "Apply the statistics analysts use every day, and avoid common traps",
-    "Design simple dashboards that lead with the decision",
-    "Use Python (pandas) and AI tools for analysis, and verify the results",
-    "Structure a business case answer and present your projects clearly",
+    "Answer data-interpretation questions quickly and accurately",
+    "Clean, look up and summarise data in Excel with pivot tables",
+    "Write analyst SQL: joins without double counting, window functions, cohorts and funnels",
+    "Clean, analyse and chart data in pandas",
+    "Use statistics, A/B tests and metric trees to explain what changed and why",
+    "Build Power BI measures and present findings as a clear decision",
   ],
-  modules: [
-    mod("da-m1", "Module 1 · The role and the tools", [
-      lesson("da-l1", "What a data analyst really does, and how they are hired", 12, [
-        text(`
-          A data analyst answers business questions with data: *Why did sales fall in Pune? Which customers are likely to leave? Is the new checkout working?* Most of the day goes into **getting, cleaning and checking data**, and the rest into explaining what it means.
-
-          **Skills that appear again and again in fresher postings:** SQL, Excel, a dashboard tool (Power BI or Tableau), basic statistics, Python with pandas, and clear communication. AI tools now help with all of these, but you still have to check the output.
-
-          **How hiring usually works:** an online test (aptitude plus SQL and Excel), a live SQL round, a business case (“a metric dropped, why?”) and an HR interview.
-        `),
-        sort("Which skill does each task need?", "Match each everyday task to its main tool.", ["SQL", "Excel", "Dashboard tool"], [
-          ["Pull last month’s orders from the company database", 0, "Data lives in databases; SQL gets it out."],
-          ["Quickly summarise a 5,000-row file sent by the sales team", 1, "A pivot table is the fastest way."],
-          ["Give the sales head a page they can check every morning", 2, "Dashboards in Power BI or Tableau refresh automatically."],
-          ["Join customers to their orders and count them", 0, "Joining tables is SQL’s core job."],
-        ]),
-        quiz("Where does most of a data analyst’s time usually go?", ["Getting, cleaning and checking data", "Building machine-learning models", "Designing logos", "Writing mobile apps"], "Clean, correct data comes before every insight. Interviewers like candidates who know this."),
-      ]),
-      lesson("da-l2", "Excel essentials for analysts", 14, [
-        text(`
-          Excel is still the first tool many teams reach for. Know these well:
-
-          - **Pivot tables:** summarise thousands of rows by region, month or product in seconds.
-          - **XLOOKUP** (or VLOOKUP and INDEX-MATCH): bring a value from another table using a key like customer ID.
-          - **IF, SUMIFS, COUNTIFS, AVERAGEIFS:** calculations with conditions.
-          - **Cleaning:** TRIM for extra spaces, PROPER or UPPER for consistent case, Remove Duplicates, Text to Columns, and checking date formats.
-          - **Conditional formatting:** highlight values above a target so problems jump out.
-        `),
-        scenario("Worked example", `
-          You get a sheet where the same city appears as “Mumbai”, “mumbai ” and “MUMBAI”. A pivot table shows three cities. Fix it first: add a helper column with =PROPER(TRIM(A2)), then build the pivot from the helper column. Now there is one Mumbai.
-        `),
-        quiz("A pivot table shows “Delhi” and “Delhi ” as two rows. What is the likely cause?", ["An extra trailing space in some cells", "Excel cannot handle city names", "The pivot table is corrupted", "Delhi has two districts"], "Hidden spaces create different text values. TRIM fixes them."),
-        quiz("Which formula counts orders above ₹1,000 in the North region?", ["=COUNTIFS(Region,\"North\",Amount,\">1000\")", "=SUM(North)", "=COUNT(Amount>1000)", "=IF(North,1000)"], "COUNTIFS counts rows that meet several conditions at once."),
-      ]),
-    ]),
-    mod("da-m2", "Module 2 · SQL for analysts", [
-      lesson("da-l3", "SQL foundations: filter, group, sort", 16, [
-        text(`
-          Most analyst questions are a version of *filter some rows, group them, add something up, sort the result*. The order you write SQL in is SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY, but the database runs FROM first, then WHERE, then GROUP BY.
-
-          **NULL means unknown.** Use IS NULL, never = NULL. COUNT(*) counts all rows; COUNT(column) skips NULLs.
-        `),
-        code("Total sales per city above ₹1 lakh, highest first", "sql", `
-          SELECT city, SUM(amount) AS total_sales
-          FROM Sales
-          WHERE order_date >= '2026-01-01'
-          GROUP BY city
-          HAVING SUM(amount) > 100000
-          ORDER BY total_sales DESC;
-        `),
-        quiz("Which line is correct for finding rows with no email?", ["WHERE email IS NULL", "WHERE email = NULL", "WHERE email == ''", "WHERE NULL(email)"], "Comparisons with NULL are never true; use IS NULL."),
-        quiz("Where does a condition on SUM(amount) go?", ["HAVING", "WHERE", "FROM", "SELECT DISTINCT"], "Aggregates are only known after grouping, so the filter goes in HAVING."),
-      ]),
-      lesson("da-l4", "Joins and window functions", 18, [
-        text(`
-          **Joins** combine tables: INNER keeps matches only; LEFT keeps every row of the left table. Watch for **double counting**: if one customer has many orders, joining to orders repeats the customer’s row for each order.
-
-          **Window functions** calculate across related rows without collapsing them: ranking (ROW_NUMBER, RANK, DENSE_RANK), running totals (SUM … OVER), and comparing with the previous row (LAG).
-        `),
-        code("Top product in each category", "sql", `
-          SELECT category, product, revenue
-          FROM (
-            SELECT category, product, revenue,
-                   ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) AS rn
-            FROM ProductSales
-          ) ranked
-          WHERE rn = 1;
-        `),
-        code("Month-on-month change with LAG", "sql", `
-          SELECT month, revenue,
-                 revenue - LAG(revenue) OVER (ORDER BY month) AS change
-          FROM MonthlyRevenue;
-        `),
-        quiz("You need customers with zero orders to appear with a count of 0. Which is right?", ["Customers LEFT JOIN Orders with COUNT(o.order_id)", "Customers INNER JOIN Orders with COUNT(*)", "Orders INNER JOIN Customers", "Customers CROSS JOIN Orders"], "LEFT JOIN keeps them; COUNT on an orders column gives 0 because their order columns are NULL."),
-        quiz("Which function compares a row with the previous row?", ["LAG", "LEAD to the same row", "COUNT", "COALESCE"], "LAG looks back one row (LEAD looks forward)."),
-      ]),
-    ]),
-    mod("da-m3", "Module 3 · Statistics and storytelling", [
-      lesson("da-l5", "The statistics analysts actually use", 15, [
-        text(`
-          - **Mean vs median:** one huge value pulls the mean up. Use the median for salaries, prices and delivery times.
-          - **Spread:** standard deviation tells you how much values vary around the average.
-          - **Percent vs percentage points:** 4% → 5% is +1 percentage point, or a 25% relative increase.
-          - **Correlation is not causation:** ice cream sales and drownings both rise in summer because of the heat.
-          - **Selection bias:** surveying only current users hides why others left.
-          - **A/B tests:** decide the sample size first; don’t stop the moment one version looks ahead.
-        `),
-        cards("Traps to avoid", [
-          ["Small sample", "Results swing by chance; wait for enough data"],
-          ["Outlier", "Check if it is an error before removing it"],
-          ["Simpson’s paradox", "A trend in every group can reverse when groups are combined; always segment"],
-          ["Survivorship bias", "Looking only at what remained (users, products) hides what failed"],
-        ]),
-        quiz("Average delivery time is 3 days, but a few deliveries took 30 days. Which number best describes a typical delivery?", ["The median", "The mean", "The maximum", "The total"], "The median isn’t pulled up by the few very late deliveries."),
-        quiz("Click-through rose from 2% to 3%. Which is correct?", ["+1 percentage point, a 50% relative increase", "+1%", "+50 percentage points", "+3%"], "(3 − 2) ÷ 2 = 50% relative; the absolute change is 1 percentage point."),
-      ]),
-      lesson("da-l6", "Dashboards and data storytelling", 14, [
-        text(`
-          A dashboard is for **a person making a decision**. Start by asking who uses it and what they decide.
-
-          - Lead with **3–5 KPIs**, each with a trend and a target.
-          - Pick the chart for the question: **line** for change over time, **sorted bars** for comparing categories, a **table** when exact values matter. Avoid 3D and pies with many slices.
-          - In Power BI, a **measure** (Total Sales = SUM(Sales[Amount])) recalculates when filters change; a calculated column is fixed for each row.
-
-          When you present, use **answer → evidence → action**: “Repeat orders fell 12% in Pune because delivery times doubled in March. I suggest we review the new courier partner.”
-        `),
-        choices("Presenting to a manager", "Your manager has 2 minutes. You found that repeat orders fell because delivery got slower. How do you start?", [
-          ["“Repeat orders fell 12%, mostly because deliveries got slower. Here is the chart, and here is what I suggest.”", "best", "Answer first, evidence second, action third. Busy managers love this."],
-          ["“First, let me explain how I cleaned the data…”", "okay", "Useful later, but it buries the finding."],
-          ["Share the spreadsheet and ask them to look", "risky", "That hands your job back to the manager."],
-        ]),
-        quiz("Which chart is clearest for comparing sales across 10 products?", ["A sorted horizontal bar chart", "A 10-slice pie chart", "A line chart", "A 3D cone chart"], "Sorted bars make ranking and differences easy to read."),
-      ]),
-    ]),
-    mod("da-m4", "Module 4 · Python, AI and the interview", [
-      lesson("da-l7", "Python (pandas) and AI tools for analysis", 15, [
-        text(`
-          Many analyst roles ask for basic Python. With **pandas**, you load a file, clean it, group it and chart it in a few lines.
-
-          AI assistants (ChatGPT, Copilot, Gemini) can draft SQL, explain errors and suggest charts. Two rules:
-          1. **Verify:** a query can run and still be wrong (a bad join double-counts). Check against a known total or a small manual count.
-          2. **Protect data:** don’t paste customer names, phone numbers or company data into tools your employer hasn’t approved. India’s DPDP Act protects personal data.
-        `),
-        code("Load, clean and summarise with pandas", "python", `
-          import pandas as pd
-
-          df = pd.read_csv("orders.csv")
-          df["city"] = df["city"].str.strip().str.title()      # " mumbai" -> "Mumbai"
-          df = df.drop_duplicates(subset="order_id")
-          big = df[df["amount"] > 1000]                         # filter rows
-          print(big.groupby("city")["amount"].sum().sort_values(ascending=False))
-        `),
-        warn("Verify before you share", "If an AI-written query says revenue grew 40% when the finance team reports 8%, the query is probably double-counting. Find the reason before anyone sees the number."),
-        quiz("Which pandas line gives the average amount per city?", ["df.groupby('city')['amount'].mean()", "df.mean('city')", "df['city'].mean()", "df.groupby('amount')['city'].mean()"], "Group by city, select amount, take the mean."),
-      ]),
-      lesson("da-l8", "The case interview and the HR round", 15, [
-        text(`
-          **The business case.** You’ll hear something like *“Our app’s orders fell 15% last month. How would you find out why?”* A strong answer has a structure:
-
-          1. **Clarify:** which metric exactly, compared with what, since when?
-          2. **Check the data:** a tracking bug or a missing day can look like a drop.
-          3. **Break it down:** by region, platform, product, channel, new vs repeat customers. Where is the drop concentrated?
-          4. **Hypotheses:** a price change, a competitor offer, an app update, a delivery problem, a holiday.
-          5. **Recommend:** what you would check next and what action you would suggest.
-
-          **HR round:** a 90-second self-introduction, *why data analysis*, and honest answers on relocation and shifts.
-        `),
-        tip("Have one project ready", "Pick one dataset you analysed (a Kaggle dataset counts). Be ready to say the question, the method, one surprising finding and what you would do next."),
-        quiz("What is the best first move in a “metric dropped” case?", ["Clarify the metric and period, and rule out a data or tracking problem", "Suggest a discount campaign", "Say the market is down", "Ask for a week to think"], "Clarifying and checking data quality first stops you solving the wrong problem."),
-        points(["Clarify, check data, break down, hypothesise, recommend", "Lead with the insight when presenting", "Prepare one project story", "Answer HR questions honestly"]),
-        activity("Practise the case", `
-          Set a 5-minute timer and answer out loud: “Website sign-ups dropped 20% this week. Walk me through how you would investigate.” Record it and check that you followed all five steps.
-        `),
-      ]),
-    ]),
-  ],
+  modules: DA_MODULES,
 };
