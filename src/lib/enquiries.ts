@@ -19,7 +19,7 @@ export type Enquiry = {
   courses?: { id: string; title: string }[];
   callTime: string;
   message?: string;
-  /** Where the enquiry was made: "home", "course-page", "course-finder" or "school-demo". */
+  /** Where the enquiry was made: "home", "course-page", "course-finder", "role-ready" or "school-demo". */
   source: string;
   /** School demo requests only: who is asking and for which school. */
   school?: { name: string; city: string; role: string; teachers: string };

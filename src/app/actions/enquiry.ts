@@ -21,7 +21,7 @@ export async function submitEnquiry(_prev: EnquiryState, fd: FormData): Promise<
   const message = str(fd, "message", 501);
   const courseIds = [...new Set(fd.getAll("courseId").map((v) => String(v).trim().slice(0, 80)))].filter(Boolean).slice(0, 3);
   const rawSource = str(fd, "source", 20);
-  const source = rawSource === "course-page" || rawSource === "course-finder" ? rawSource : "home";
+  const source = rawSource === "course-page" || rawSource === "course-finder" || rawSource === "role-ready" ? rawSource : "home";
 
   const e: Record<string, string> = {};
   const nameErr = nameError(name, "name", { min: 2, max: LIMITS.fullName });
