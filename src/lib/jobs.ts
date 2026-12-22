@@ -34,6 +34,13 @@ export type Job = {
 export const APPLICATION_STATUSES = ["new", "shortlisted", "interview", "offer", "rejected"] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
+/**
+ * Pauses hiring for every role and internship at once: /careers says so, job pages stop taking applications
+ * and drop their Google for Jobs data, and the server refuses new applications. Set to false to reopen
+ * (roles then follow their own validThrough dates again).
+ */
+export const HIRING_PAUSED = true;
+
 const POSTED = "2026-12-07";
 const UNTIL = "2027-03-31";
 
@@ -364,6 +371,9 @@ export const JOBS: Job[] = [
 ];
 
 export const jobById = (id: string) => JOBS.find((j) => j.id === id);
+
+/** Is this role taking applications today? (IST dates are close enough to UTC here: roles close at day end.) */
+export const isJobOpen = (j: Job) => !HIRING_PAUSED && j.validThrough >= new Date().toISOString().slice(0, 10);
 
 export const isInternship = (j: Job) => j.type === "Internship";
 

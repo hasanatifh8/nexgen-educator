@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { getJson, setJson, withLock } from "./store";
 import type { StoredFile } from "./users";
-import { JOBS, type ApplicationStatus } from "./jobs";
+import { JOBS, isJobOpen, type ApplicationStatus } from "./jobs";
 
-export { JOBS, jobById, APPLICATION_STATUSES, type ApplicationStatus, type Job } from "./jobs";
+export { JOBS, jobById, isJobOpen, HIRING_PAUSED, APPLICATION_STATUSES, type ApplicationStatus, type Job } from "./jobs";
 
 /** Job applications, stored as one document (Postgres in production, data/job-applications.json locally). */
 const KEY = "job-applications";
@@ -78,4 +78,4 @@ export async function updateApplication(id: string, patch: { status: Application
 }
 
 /** Openings currently accepting applications. */
-export const openJobs = () => JOBS.filter((j) => j.validThrough >= new Date().toISOString().slice(0, 10));
+export const openJobs = () => JOBS.filter(isJobOpen);

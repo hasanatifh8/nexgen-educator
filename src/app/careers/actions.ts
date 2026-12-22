@@ -1,6 +1,6 @@
 "use server";
 
-import { addApplication, hasRecentApplication, jobById, newApplicationId } from "@/lib/careers";
+import { HIRING_PAUSED, addApplication, hasRecentApplication, isJobOpen, jobById, newApplicationId } from "@/lib/careers";
 import { applicationReceivedEmail, newApplicationEmail } from "@/lib/emails";
 import { isInternship } from "@/lib/jobs";
 import { emailBrand, sendMail } from "@/lib/mailer";
@@ -15,7 +15,8 @@ export async function applyForJob(_prev: ApplyState, fd: FormData): Promise<Appl
   if (String(fd.get("website") ?? "")) return { ok: true };
 
   const job = jobById(String(fd.get("jobId") ?? ""));
-  if (!job || job.validThrough < new Date().toISOString().slice(0, 10)) return { error: "This role is no longer open. Please see our other openings." };
+  if (HIRING_PAUSED) return { error: "We’ve paused hiring for now, so we aren’t taking applications. Please check our Careers page again later." };
+  if (!job || !isJobOpen(job)) return { error: "This role is no longer open. Please see our other openings." };
 
   const f = readApplyForm(fd);
   const values = { ...f, consent: f.consent };

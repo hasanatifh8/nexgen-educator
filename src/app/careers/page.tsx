@@ -7,7 +7,7 @@ import { IconAlert, IconArrowRight, IconBadge, IconBuilding, IconClock, IconHome
 import JsonLd from "@/components/JsonLd";
 import CareersPromo from "@/components/roleReady/CareersPromo";
 import SiteHeader from "@/components/SiteHeader";
-import { openJobs } from "@/lib/careers";
+import { HIRING_PAUSED, openJobs } from "@/lib/careers";
 import { isInternship, type Job } from "@/lib/jobs";
 import { OTHER_OFFICES, PRIMARY_OFFICE } from "@/lib/organization";
 import { breadcrumbLd } from "@/lib/structuredData";
@@ -15,7 +15,9 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Careers — jobs and internships at NextGen Educator",
-  description: "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
+  description: HIRING_PAUSED
+    ? "Careers at NextGen Educator in Vadodara, Pune and Prayagraj. We’ve paused hiring for now and aren’t taking applications for any role or internship. Please check back later."
+    : "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
   path: "/careers",
 });
 
@@ -55,6 +57,21 @@ function JobCard({ job }: { job: Job }) {
         <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink">View role & apply <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
       </Link>
     </li>
+  );
+}
+
+/** Shown in place of the openings while hiring is paused (HIRING_PAUSED in lib/jobs.ts). */
+function HiringPaused() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="roles" aria-labelledby="hiring-paused" className="relative z-10 -mt-10 scroll-mt-20 rounded-2xl bg-white p-8 text-center shadow-card ring-1 ring-slate-200 sm:p-12">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-xl bg-amber-50 text-amber-700 ring-1 ring-amber-200"><IconClock className="h-6 w-6" /></span>
+        <h2 id="hiring-paused" className="mt-5 font-display text-2xl font-bold text-navy-900 sm:text-3xl">We’ve paused hiring for now</h2>
+        <p className="mx-auto mt-3 max-w-2xl text-slate-600">
+          We aren’t taking applications for any full-time role or internship at the moment. When we start hiring again, the roles will be listed here. If you have already applied, you don’t need to do anything: our team will contact you if there’s an update.
+        </p>
+      </section>
+    </div>
   );
 }
 
@@ -145,18 +162,26 @@ export default function CareersPage() {
               <span className="bg-gradient-to-r from-brand via-brand-teal to-violet-300 bg-clip-text text-transparent">learn AI the right way.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-slate-300">
-              We’re a fast-growing ed-tech team in Vadodara, Pune and Prayagraj. We’re hiring trainers, writers, analysts, engineers and counsellors — and paid interns from CSE, IT, MCA and MBA programmes.
+              {HIRING_PAUSED
+                ? "We’re an ed-tech team in Vadodara, Pune and Prayagraj. We’ve paused hiring for all roles and internships for now."
+                : "We’re a fast-growing ed-tech team in Vadodara, Pune and Prayagraj. We’re hiring trainers, writers, analysts, engineers and counsellors — and paid interns from CSE, IT, MCA and MBA programmes."}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="#roles" className="btn-primary px-6 py-3.5 text-base">See open roles <IconArrowRight className="h-4 w-4" /></a>
-              <a href="#internships" className="btn-ghost-dark px-6 py-3.5 text-base">Student internships</a>
-            </div>
+            {!HIRING_PAUSED && (
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#roles" className="btn-primary px-6 py-3.5 text-base">See open roles <IconArrowRight className="h-4 w-4" /></a>
+                <a href="#internships" className="btn-ghost-dark px-6 py-3.5 text-base">Student internships</a>
+              </div>
+            )}
           </div>
         </section>
 
-        <Suspense fallback={<div className="mx-auto -mt-10 h-96 max-w-7xl animate-pulse rounded-2xl bg-white" />}>
-          <Openings />
-        </Suspense>
+        {HIRING_PAUSED ? (
+          <HiringPaused />
+        ) : (
+          <Suspense fallback={<div className="mx-auto -mt-10 h-96 max-w-7xl animate-pulse rounded-2xl bg-white" />}>
+            <Openings />
+          </Suspense>
+        )}
 
         <section className="py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -176,7 +201,7 @@ export default function CareersPage() {
           </div>
         </section>
 
-        <section className="bg-slate-50 py-16 lg:py-20">
+        {!HIRING_PAUSED && <section className="bg-slate-50 py-16 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow">How we hire</span>
@@ -193,7 +218,7 @@ export default function CareersPage() {
               ))}
             </ol>
           </div>
-        </section>
+        </section>}
 
         <Suspense fallback={null}>
           <CareersPromo />
@@ -219,7 +244,7 @@ export default function CareersPage() {
               <p className="mt-2 text-sm leading-relaxed">
                 NextGen Educator never asks candidates for money — no registration fee, no training fee, no security deposit — at any stage. We only hire through this page and our official email. If someone asks you to pay for a job with us, please don’t pay, and let us know.
               </p>
-              <p className="mt-4 text-sm">Don’t see a role that fits? Apply to the closest one and tell us what you’d love to do in your note.</p>
+              {!HIRING_PAUSED && <p className="mt-4 text-sm">Don’t see a role that fits? Apply to the closest one and tell us what you’d love to do in your note.</p>}
             </div>
           </div>
         </section>

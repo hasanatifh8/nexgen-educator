@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import { IconArrowRight, IconBuilding, IconCalendar, IconCheck, IconClock, IconUsers, IconWallet } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import SiteHeader from "@/components/SiteHeader";
-import { JOBS, isInternship, jobById, type Job } from "@/lib/jobs";
+import { HIRING_PAUSED, JOBS, isInternship, isJobOpen, jobById, type Job } from "@/lib/jobs";
 import { ORG, OTHER_OFFICES, PRIMARY_OFFICE, SITE_URL } from "@/lib/organization";
 import { breadcrumbLd } from "@/lib/structuredData";
 import ApplyForm from "./ApplyForm";
@@ -23,6 +23,8 @@ export async function generateMetadata({ params }: PageProps<"/careers/[jobId]">
     title: `${job.title} — ${job.locations.join(", ")} | Careers`,
     description: `${job.summary} ${job.type}, ${job.workMode}, ${job.experience}. ${job.pay}.`,
     alternates: { canonical: `/careers/${job.id}` },
+    // Keep old links working, but take paused roles out of search results.
+    ...(HIRING_PAUSED ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -77,14 +79,18 @@ async function JobDetail({ params }: { params: PageProps<"/careers/[jobId]">["pa
   const job = jobById((await params).jobId);
   if (!job) notFound();
   await connection(); // closing date is checked against today
-  const open = job.validThrough >= new Date().toISOString().slice(0, 10);
+  const open = isJobOpen(job);
   const intern = isInternship(job);
   const facts = [
     { icon: IconBuilding, label: "Location", value: `${job.locations.join(" · ")} (${job.workMode})` },
     { icon: IconClock, label: intern ? "Who can apply" : "Experience", value: job.experience },
     { icon: IconWallet, label: intern ? "Stipend" : "Pay", value: job.pay },
-    { icon: IconUsers, label: "Openings", value: String(job.openings) },
-    { icon: IconCalendar, label: "Apply by", value: fmtDate(job.validThrough) },
+    ...(HIRING_PAUSED
+      ? []
+      : [
+          { icon: IconUsers, label: "Openings", value: String(job.openings) },
+          { icon: IconCalendar, label: "Apply by", value: fmtDate(job.validThrough) },
+        ]),
   ];
 
   return (
@@ -101,6 +107,7 @@ async function JobDetail({ params }: { params: PageProps<"/careers/[jobId]">["pa
           <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
             <span className="rounded-full bg-white/10 px-2.5 py-1 font-semibold text-sky-200 ring-1 ring-white/15">{job.team}</span>
             {!intern && <span className="rounded-full bg-white/10 px-2.5 py-1 font-semibold text-emerald-200 ring-1 ring-white/15">{job.type}</span>}
+            {HIRING_PAUSED && <span className="rounded-full bg-amber-400/15 px-2.5 py-1 font-semibold text-amber-200 ring-1 ring-amber-300/30">Hiring paused</span>}
             <span className="text-slate-400">Posted {fmtDate(job.posted)}</span>
           </div>
           <h1 className="mt-3 max-w-4xl font-display text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl">{job.title}</h1>
@@ -134,8 +141,9 @@ async function JobDetail({ params }: { params: PageProps<"/careers/[jobId]">["pa
               </>
             ) : (
               <div className="text-center">
-                <h2 className="font-display text-2xl font-bold text-navy-900">Applications for this role have closed</h2>
-                <Link href="/careers" className="btn-primary mt-6">See open roles</Link>
+                <h2 className="font-display text-2xl font-bold text-navy-900">{HIRING_PAUSED ? "We’ve paused hiring for now" : "Applications for this role have closed"}</h2>
+                {HIRING_PAUSED && <p className="mx-auto mt-2 max-w-md text-slate-600">We aren’t taking applications for this or any other role at the moment. Please check our Careers page again later.</p>}
+                <Link href="/careers" className="btn-primary mt-6">{HIRING_PAUSED ? "Back to Careers" : "See open roles"}</Link>
               </div>
             )}
           </section>
@@ -155,7 +163,7 @@ async function JobDetail({ params }: { params: PageProps<"/careers/[jobId]">["pa
               ))}
             </dl>
             {open && <a href="#apply" className="btn-primary mt-6 w-full py-3">Apply now</a>}
-            <Link href="/careers" className="mt-3 block text-center text-sm font-semibold text-brand-ink hover:underline">← All open roles</Link>
+            <Link href="/careers" className="mt-3 block text-center text-sm font-semibold text-brand-ink hover:underline">{HIRING_PAUSED ? "← Back to Careers" : "← All open roles"}</Link>
           </div>
           <p className="mt-4 rounded-xl bg-amber-50 p-4 text-xs leading-relaxed text-amber-900 ring-1 ring-amber-200">
             We never ask candidates for money at any stage. If anyone does, it isn’t us — please report it.
