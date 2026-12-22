@@ -35,7 +35,11 @@ export const metadata: Metadata = {
   // Add these in Vercel → Settings → Environment Variables once you register the site with Google / Bing.
   verification: {
     ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
-    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+    other: {
+      // Business profile ownership check (public token, safe to keep in code).
+      "business-profile-verification": "Lg4czK6-Z8vlphQobSXXdLOOgo3hmtUx2qF72jF_auI",
+      ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
+    },
   },
 };
 
