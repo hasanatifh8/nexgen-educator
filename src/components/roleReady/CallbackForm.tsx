@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { trackConversion } from "@/lib/adConversions";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import { IconCheck } from "@/components/Icons";
 import { CALL_TIMES } from "@/lib/enquiryOptions";
@@ -14,6 +15,10 @@ export default function CallbackForm({ roles }: { roles: { courseId: string; rol
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, {});
   const err = (k: string) => state.fieldErrors?.[k] && <p id={`cb-${k}-error`} className="mt-1.5 text-sm font-medium text-orange-200">{state.fieldErrors[k]}</p>;
   const described = (k: string) => (state.fieldErrors?.[k] ? { "aria-invalid": true, "aria-describedby": `cb-${k}-error` } : {});
+
+  useEffect(() => {
+    if (state.ok) trackConversion({ event: "lead_created", data: { type: "customer_action" } });
+  }, [state.ok]);
 
   if (state.ok) {
     return (

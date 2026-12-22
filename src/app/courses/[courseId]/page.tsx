@@ -20,6 +20,10 @@ import { getCurrentUser } from "@/lib/dal";
 import { notifyMeAction, requestAccessAction } from "../actions";
 import EnquiryDialog from "@/components/EnquiryDialog";
 import { onlinePaymentsEnabled } from "@/lib/paymentProvider";
+import TrackConversion from "@/components/TrackConversion";
+import { adTrackingAllowed, courseContents } from "@/lib/adConversions";
+import { getPaymentOrder } from "@/lib/onlinePayments";
+import { findUserById } from "@/lib/users";
 import { PROMPT_LIBRARIES } from "@/lib/promptLibraries";
 
 type P = PageProps<"/courses/[courseId]">;
@@ -47,7 +51,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
   const { courseId } = await params;
   await connection();
   const user = await getCurrentUser();
-  const { completed, requested, notify } = await searchParams;
+  const { completed, requested, notify, purchased } = await searchParams;
   const { courses, programs } = await getCatalog();
   const course = courses.find((c) => c.id === courseId);
   const program = course && programs.find((p) => p.id === course.programId);
@@ -66,6 +70,14 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
     const p = courseProgress(course, user.progress[course.id]);
     redirect(p.total > 0 && p.count === p.total ? `/certifications/${program.id}/exam` : `/courses/${course.id}/learn/${(p.next ?? p.lessons[0]).id}`);
   }
+
+  // Back from a payment that left the page (see /checkout/payment-return): record the purchase for ad
+  // measurement, only for this learner's own paid order and never for school-student or under-18 accounts.
+  const purchaseOrder = user && typeof purchased === "string" ? await getPaymentOrder(purchased.slice(0, 60)) : undefined;
+  const purchaseToTrack =
+    user && purchaseOrder && purchaseOrder.userId === user.id && purchaseOrder.status === "paid" && purchaseOrder.courseId === course.id && adTrackingAllowed((await findUserById(user.id)) ?? { accountType: "school" })
+      ? purchaseOrder
+      : null;
 
   const here = `/courses/${course.id}`;
   const paid = course.price > 0;
@@ -93,6 +105,14 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
 
   return (
     <>
+      {purchaseToTrack && (
+        <TrackConversion
+          conversion={{ event: "order_created", data: courseContents(course, purchaseToTrack.amount) }}
+          eventId={purchaseToTrack.orderId}
+          onceKey={`order:${purchaseToTrack.orderId}`}
+          clearParam="purchased"
+        />
+      )}
       {!course.disabled && (
         <JsonLd data={[courseLd(course, program), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Courses", path: "/courses" }, { name: course.title, path: `/courses/${course.id}` }])]} />
       )}

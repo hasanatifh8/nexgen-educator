@@ -1,6 +1,7 @@
 "use client";
 
-import { startTransition, useActionState, useRef, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
+import { trackConversion } from "@/lib/adConversions";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
 import { CALL_TIMES } from "@/lib/enquiryOptions";
 import { IconCheck, IconPhone, IconX } from "./Icons";
@@ -47,6 +48,10 @@ function EnquiryForm({ courses, source, onClose }: Omit<Props, "className" | "la
     for (const c of courses) fd.append("courseId", c.id);
     startTransition(() => dispatch(fd));
   };
+
+  useEffect(() => {
+    if (state.ok) trackConversion({ event: "lead_created", data: { type: "customer_action" } });
+  }, [state.ok]);
 
   if (state.ok) {
     return (

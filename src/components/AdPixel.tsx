@@ -3,27 +3,17 @@
 import Link from "next/link";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { AD_CONSENT_KEY, discardConversions, flushPendingConversions, isAdOffPath } from "@/lib/adConversions";
 
 /* OpenAI Ads pixel, loaded only after the visitor says yes (see /privacy#cookies). */
 const PIXEL_ID = process.env.NEXT_PUBLIC_OAI_PIXEL_ID || "K29iq4w534u344ad7S37He";
 const DEBUG = process.env.NODE_ENV !== "production";
 
-const KEY = "nge-ad-consent";
+const KEY = AD_CONSENT_KEY;
 const CHANGE = "nge-ad-consent-change";
 
 type Choice = "granted" | "denied" | "unset" | "server";
-
-/*
- * Never load or ask on pages meant for school students (DPDP Act s.9 bars tracking
- * and targeted ads aimed at children), on parental consent pages, in the signed-in
- * learning area or in admin.
- */
-const OFF_PREFIXES = ["/students", "/consent", "/my-learning", "/admin"];
-
-function isOff(path: string) {
-  return OFF_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
-}
 
 function read(): Choice {
   try {
@@ -54,19 +44,27 @@ export function setAdConsent(choice: "granted" | "denied" | null) {
   } catch {
     /* storage blocked: the banner simply shows again next visit */
   }
+  if (choice !== "granted") discardConversions();
   window.dispatchEvent(new Event(CHANGE));
 }
 
-const PIXEL_CODE = `!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:${JSON.stringify(PIXEL_ID)},debug:${DEBUG}});`;
+// The pixel only loads after "Allow"; consent(true) clears a denial it stored if the visitor once turned it off.
+const PIXEL_CODE = `!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:${JSON.stringify(PIXEL_ID)},debug:${DEBUG}});oaiq("consent",true);`;
 
 export default function AdPixel() {
   const choice = useAdConsent();
   const path = usePathname() ?? "/";
-  const off = isOff(path);
+  const off = isAdOffPath(path);
+  const live = choice === "granted" && !off;
+
+  // Events that happened before the visitor chose are sent once they allow the pixel.
+  useEffect(() => {
+    if (live) flushPendingConversions();
+  }, [live]);
 
   return (
     <>
-      {choice === "granted" && !off && (
+      {live && (
         <Script id="oai-ads-pixel" strategy="afterInteractive">
           {PIXEL_CODE}
         </Script>
@@ -79,8 +77,8 @@ export default function AdPixel() {
         >
           <p className="text-sm leading-relaxed text-slate-700">
             <strong className="text-[#0F2A4A]">Can we use an advertising cookie?</strong> It tells us which of our ads brought you here, so we
-            spend less on ads that don’t help. We don’t send your name, email or phone number with it. If you are under 18, please choose
-            “No thanks”.{" "}
+            spend less on ads that don’t help. If you fill in a form, OpenAI gets only a scrambled code made from your email or phone
+            number, never the details themselves. If you are under 18, please choose “No thanks”.{" "}
             <Link href="/privacy#cookies" className="font-semibold text-[#0F2A4A] underline underline-offset-2">
               Read more
             </Link>

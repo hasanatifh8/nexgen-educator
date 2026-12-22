@@ -28,7 +28,8 @@ async function Confirm({ searchParams }: { searchParams: P["searchParams"] }) {
       console.error("[cashfree] return-page confirmation failed", e);
       return null;
     });
-    if (r?.ok) redirect(`/courses/${r.courseId}`);
+    // ?purchased lets the course page record the purchase for ad measurement (it re-checks the order itself).
+    if (r?.ok) redirect(`/courses/${r.courseId}?purchased=${encodeURIComponent(order.orderId)}`);
     return (
       <Message
         title="Your payment isn’t confirmed yet"

@@ -1,6 +1,7 @@
 "use client";
 
-import { startTransition, useActionState, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { trackConversion } from "@/lib/adConversions";
 import { submitDemoRequest, type EnquiryState } from "@/app/actions/enquiry";
 import { CALL_TIMES, DEMO_ROLES, DEMO_TEACHER_COUNTS } from "@/lib/enquiryOptions";
 import { LIMITS, MOBILE_ERROR, emailError, nameError, normalizeMobile } from "@/lib/validation";
@@ -76,6 +77,10 @@ function DemoForm({ onClose }: { onClose: () => void }) {
     Object.entries({ ...v, consent: v.consent ? "on" : "" }).forEach(([k, val]) => fd.set(k, String(val)));
     startTransition(() => dispatch(fd));
   };
+
+  useEffect(() => {
+    if (state.ok) trackConversion({ event: "lead_created", data: { type: "customer_action" } });
+  }, [state.ok]);
 
   if (state.ok) {
     return (

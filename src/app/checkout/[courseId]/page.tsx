@@ -12,6 +12,7 @@ import { requireUser } from "@/lib/dal";
 import { activeProvider, onlinePaymentsEnabled, onlinePaymentsTestMode, providerName } from "@/lib/paymentProvider";
 import { findUserById } from "@/lib/users";
 import CheckoutWizard from "./CheckoutWizard";
+import { adTrackingAllowed } from "@/lib/adConversions";
 
 export const metadata: Metadata = { title: "Enroll", robots: { index: false, follow: false } };
 
@@ -44,6 +45,7 @@ async function Checkout({ params, searchParams }: { params: P["params"]; searchP
   return (
     <CheckoutWizard
       editing={!!request?.call}
+      adTracking={adTrackingAllowed(user)}
       learner={{
         name: `${user.firstName} ${user.lastName}`,
         email: user.email,

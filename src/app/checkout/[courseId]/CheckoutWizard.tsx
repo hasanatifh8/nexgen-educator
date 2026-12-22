@@ -8,9 +8,13 @@ import { GST_RATE, formatINR, gstOn, priceWithGst, type Category, type Level } f
 import { CATEGORY_ACCENT } from "@/lib/styles";
 import { CALL_SLOTS, discountedFee, type AppliedPromo, type CallPreference, type CallSlot } from "@/lib/enrollment";
 import PayOnline from "@/components/PayOnline";
+import TrackConversion from "@/components/TrackConversion";
+import { courseContents, toPaise, trackConversion } from "@/lib/adConversions";
 
 type Props = {
   editing: boolean;
+  /** Whether ad conversions may be recorded for this learner (never for school-student or under-18 accounts). */
+  adTracking: boolean;
   learner: {
     name: string;
     email: string;
@@ -50,7 +54,7 @@ function priceFor(list: number, promo: AppliedPromo | null): Price {
 
 
 
-export default function CheckoutWizard({ editing, learner, course, call, promo: initialPromo, online }: Props) {
+export default function CheckoutWizard({ editing, adTracking, learner, course, call, promo: initialPromo, online }: Props) {
   const [step, setStep] = useState(editing ? 2 : 0);
   // Online payment is the default when available; “Pay after a call” keeps the original flow.
   const [callMode, setCallMode] = useState(editing || !online.enabled);
@@ -86,6 +90,9 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
         <h1 className="font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">{editing ? "Update your call preference" : "Enroll in this course"}</h1>
       </div>
 
+      {adTracking && !editing && (
+        <TrackConversion conversion={{ event: "checkout_started", data: courseContents(course, toPaise(price.total)) }} onceKey={`checkout:${course.id}`} />
+      )}
       <Stepper step={paid ? 3 : step} steps={steps} />
 
       {/* Phones: the order summary collapses into a strip so the steps stay above the fold. */}
@@ -213,7 +220,11 @@ export default function CheckoutWizard({ editing, learner, course, call, promo: 
                     promoCode={promo?.code ?? ""}
                     label={`Pay ${formatINR(price.total)} securely`}
                     providerName={online.providerName}
-                    onPaid={() => { setPaid(true); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                    onPaid={() => {
+                      setPaid(true);
+                      if (adTracking) trackConversion({ event: "order_created", data: courseContents(course, toPaise(price.total)) });
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
                     onPromoError={() => setPromo(null)}
                   />
                   <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">

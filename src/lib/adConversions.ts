@@ -1,0 +1,114 @@
+/**
+ * Conversion events for the OpenAI Ads pixel (see components/AdPixel.tsx and /privacy#cookies).
+ *
+ * Nothing is sent unless the visitor chose "Allow" on the cookie banner. An event that happens before they
+ * choose waits in this tab's sessionStorage and is sent only if they then allow it; "No thanks" discards it.
+ * Never call these for under-18 learners (DPDP Act s.9).
+ *
+ * Event names and data shapes: https://developers.openai.com/ads/measurement-pixel
+ * Money is sent as integers in the currency's minor unit (paise for INR).
+ */
+
+type Oaiq = (...args: unknown[]) => void;
+declare global {
+  interface Window {
+    oaiq?: Oaiq;
+  }
+}
+
+export const AD_CONSENT_KEY = "nge-ad-consent";
+
+/*
+ * Pages where the pixel never loads and no event is recorded: pages for school students (DPDP Act s.9 bars
+ * tracking and targeted ads aimed at children), parental consent pages, the signed-in learning area and admin.
+ */
+const OFF_PREFIXES = ["/students", "/consent", "/my-learning", "/admin"];
+
+export function isAdOffPath(path: string) {
+  return OFF_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
+}
+
+const PENDING_KEY = "nge-ad-pending";
+const MAX_PENDING = 10;
+
+type Item = { id: string; name: string; content_type: "product"; quantity: 1; amount: number; currency: "INR" };
+
+export type Conversion =
+  | { event: "lead_created" | "registration_completed"; data: { type: "customer_action" } }
+  | { event: "checkout_started" | "order_created"; data: { type: "contents"; amount: number; currency: "INR"; contents: Item[] } };
+
+type Queued = Conversion & { options?: { event_id: string } };
+
+/** Rupees (may have paise, e.g. 588.82 with GST) to whole paise. */
+export const toPaise = (rupees: number) => Math.round(rupees * 100);
+
+/** The contents payload for one course. */
+export function courseContents(course: { id: string; title: string }, paise: number) {
+  return {
+    type: "contents" as const,
+    amount: paise,
+    currency: "INR" as const,
+    contents: [{ id: course.id, name: course.title, content_type: "product" as const, quantity: 1 as const, amount: paise, currency: "INR" as const }],
+  };
+}
+
+function consent(): "granted" | "denied" | "unset" {
+  try {
+    const v = window.localStorage.getItem(AD_CONSENT_KEY);
+    return v === "granted" || v === "denied" ? v : "unset";
+  } catch {
+    return "unset";
+  }
+}
+
+function readPending(): Queued[] {
+  try {
+    const list = JSON.parse(window.sessionStorage.getItem(PENDING_KEY) ?? "[]");
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+function writePending(list: Queued[]) {
+  try {
+    if (list.length) window.sessionStorage.setItem(PENDING_KEY, JSON.stringify(list.slice(-MAX_PENDING)));
+    else window.sessionStorage.removeItem(PENDING_KEY);
+  } catch {
+    /* storage blocked: the event is simply not measured */
+  }
+}
+
+/** Waits briefly for the pixel snippet to define window.oaiq (it loads after the page is interactive). */
+function send(q: Queued, tries = 0) {
+  if (window.oaiq) {
+    if (q.options) window.oaiq("measure", q.event, q.data, q.options);
+    else window.oaiq("measure", q.event, q.data);
+  } else if (tries < 40) {
+    window.setTimeout(() => send(q, tries + 1), 250);
+  }
+}
+
+export function trackConversion(c: Conversion, options?: { eventId?: string }) {
+  if (typeof window === "undefined" || isAdOffPath(window.location.pathname)) return;
+  const q: Queued = { ...c, ...(options?.eventId ? { options: { event_id: options.eventId } } : {}) };
+  const choice = consent();
+  if (choice === "granted") send(q);
+  else if (choice === "unset") writePending([...readPending(), q]);
+}
+
+/** Called once the visitor allows the pixel: sends events that happened before they chose. */
+export function flushPendingConversions() {
+  const list = readPending();
+  writePending([]);
+  list.forEach((q) => send(q));
+}
+
+/** Called when the visitor says no, or turns the pixel off: drops queued events and the pixel's cookies. */
+export function discardConversions() {
+  writePending([]);
+  window.oaiq?.("consent", false);
+}
+
+/** Whether a learner's actions may be measured at all: never for school-student or under-18 (guardian) accounts. */
+export const adTrackingAllowed = (u: { accountType?: string; guardian?: unknown }) => (u.accountType ?? "teacher") !== "school" && !u.guardian;

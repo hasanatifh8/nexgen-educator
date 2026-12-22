@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
 import { login, type LoginState } from "@/app/actions/auth";
 import { IconArrowRight } from "@/components/Icons";
+import TrackConversion from "@/components/TrackConversion";
 
 const input =
   "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-sky-100";
@@ -23,6 +24,10 @@ export default function LoginForm() {
         <p role="status" className="mb-5 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 ring-1 ring-emerald-200">
           Password updated. Log in with your new password.
         </p>
+      )}
+      {/* A new account (never an under-18 one waiting for a parent's consent) counts as a sign-up for ad measurement. */}
+      {justRegistered && params.get("consent") !== "1" && (
+        <TrackConversion conversion={{ event: "registration_completed", data: { type: "customer_action" } }} onceKey="registered" />
       )}
       {justRegistered && !state.error && (
         <div role="status" className="mb-5 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-800 ring-1 ring-emerald-200">

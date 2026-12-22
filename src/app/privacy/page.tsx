@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" updated="21 December 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" updated="22 December 2026">
       <section>
         <p>
           {ORG.name} is run by {ORG.parent.name} (“we”, “us”). This policy explains what personal data we collect when you use{" "}
@@ -118,7 +118,9 @@ export default function PrivacyPage() {
         <p>
           <strong>Optional advertising cookie.</strong> We advertise on ChatGPT. If you allow it, our pages load OpenAI’s advertising pixel,
           which tells us which of our ads brought you to the site and whether you then signed up or bought a course. This lets us stop
-          paying for ads that don’t help. We do not send your name, email or phone number with it. It loads only after you choose
+          paying for ads that don’t help. If you fill in a form on our site, the pixel may also send a scrambled code (a SHA-256
+          hash) made from the email address or phone number you typed, so OpenAI can match your visit to an ad you saw on ChatGPT.
+          Your actual email address and phone number are not sent. It loads only after you choose
           “Allow” on the banner, and never on our school-student pages, parental consent pages or inside your learning area. If you are
           under 18, please don’t allow it. We remember your choice in your browser’s local storage.
         </p>
