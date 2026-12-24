@@ -28,7 +28,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...openJobs().map((j) => page(`/careers/${j.id}`, 0.6, "weekly")),
     page("/verify", 0.5, "yearly"),
     page("/register", 0.5, "yearly"),
-    page("/login", 0.3, "yearly"),
     page("/privacy", 0.3, "yearly"),
     page("/terms", 0.3, "yearly"),
     page("/accessibility", 0.2, "yearly"),

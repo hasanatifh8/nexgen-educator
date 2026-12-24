@@ -5,15 +5,18 @@ import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import { IconArrowRight, IconBadge, IconBook, IconCheck, IconCode, IconShield, IconSparkles, IconTimer } from "@/components/Icons";
 import { priceShort } from "@/lib/catalog";
+import { pageMetadata } from "@/lib/seo";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { parsePickedIds } from "@/lib/courseFinder";
 import RegisterForm, { type PickedCourse } from "./RegisterForm";
 import StudentRegisterForm from "./StudentRegisterForm";
 
-export const metadata: Metadata = {
+/** Its own canonical, so /register?as=teacher and the other variants all point here. */
+export const metadata: Metadata = pageMetadata({
   title: "Create your account",
   description: "Register free as a teacher, school student, college student or developer and start self-paced AI courses with a verifiable certificate.",
-};
+  path: "/register",
+});
 
 type As = "teacher" | "school" | "college" | "developer";
 const AS_KEYS: As[] = ["teacher", "school", "college", "developer"];

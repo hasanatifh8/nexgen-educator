@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   title: { default: "NextGen Educator — AI Courses & Certification for Teachers and Students in India", template: "%s | NextGen Educator" },
   description: DESCRIPTION,
   applicationName: ORG.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: ORG.name,

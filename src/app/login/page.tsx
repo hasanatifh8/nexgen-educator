@@ -8,6 +8,9 @@ import LoginForm from "./LoginForm";
 export const metadata: Metadata = {
   title: "Log in",
   description: "Log in to access your courses, practice tests, and certifications.",
+  // A login form has nothing to rank for; keep it (and its ?next= variants) out of search, but let links be followed.
+  alternates: { canonical: "/login" },
+  robots: { index: false, follow: true },
 };
 
 export default function LoginPage() {

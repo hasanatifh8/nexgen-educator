@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -96,6 +97,9 @@ async function CourseGroups() {
     </div>
   );
 }
+
+/** Set here, not in the root layout: a layout canonical is inherited by every page that forgets its own, and tells Google that page is a copy of the home page. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
