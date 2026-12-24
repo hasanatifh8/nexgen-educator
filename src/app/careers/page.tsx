@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Careers — jobs and internships at NextGen Educator",
   description: HIRING_PAUSED
     ? "Careers at NextGen Educator in Vadodara, Pune and Prayagraj. We’ve paused hiring for now and aren’t taking applications for any role or internship. Please check back later."
-    : "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering, digital marketing (remote) and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
+    : "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering, marketing, advertising and brand promotion (many remote) and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
   path: "/careers",
 });
 
