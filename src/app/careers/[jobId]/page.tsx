@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/careers/[jobId]">
   if (!job) return {};
   return {
     title: `${job.title} — ${job.locations.join(", ")} | Careers`,
-    description: `${job.summary} ${job.type}, ${job.workMode}, ${job.experience}. ${job.pay}.`,
+    description: `${job.summary} ${job.type}, ${job.workMode}, ${job.experience}.${job.pay ? ` ${job.pay}.` : ""}`,
     alternates: { canonical: `/careers/${job.id}` },
     // Keep old links working, but take paused roles out of search results.
     ...(HIRING_PAUSED ? { robots: { index: false, follow: true } } : {}),
@@ -54,7 +54,10 @@ function jobLd(job: Job) {
       ? { jobLocation: offices.map((o) => ({ "@type": "Place", address: { "@type": "PostalAddress", streetAddress: o.street, addressLocality: o.locality, addressRegion: o.region, ...(o.postalCode ? { postalCode: o.postalCode } : {}), addressCountry: "IN" } })) }
       : {}),
     ...(job.workMode === "Remote" ? { jobLocationType: "TELECOMMUTE", applicantLocationRequirements: { "@type": "Country", name: "India" } } : {}),
-    baseSalary: { "@type": "MonetaryAmount", currency: "INR", value: { "@type": "QuantitativeValue", minValue: job.salary.min, maxValue: job.salary.max, unitText: job.salary.unit } },
+    ...(job.salary
+      ? { baseSalary: { "@type": "MonetaryAmount", currency: "INR", value: { "@type": "QuantitativeValue", minValue: job.salary.min, maxValue: job.salary.max, unitText: job.salary.unit } } }
+      : {}),
+    skills: job.skills.join(", "),
     directApply: true,
     url: `${SITE_URL}/careers/${job.id}`,
   };
@@ -84,7 +87,7 @@ async function JobDetail({ params }: { params: PageProps<"/careers/[jobId]">["pa
   const facts = [
     { icon: IconBuilding, label: "Location", value: `${job.locations.join(" · ")} (${job.workMode})` },
     { icon: IconClock, label: intern ? "Who can apply" : "Experience", value: job.experience },
-    { icon: IconWallet, label: intern ? "Stipend" : "Pay", value: job.pay },
+    ...(job.pay ? [{ icon: IconWallet, label: intern ? "Stipend" : "Pay", value: job.pay }] : []),
     ...(HIRING_PAUSED
       ? []
       : [

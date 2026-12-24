@@ -1,20 +1,21 @@
 /**
  * Open roles on /careers. Client-safe data — edit here to add, change or close a role (set validThrough in the
- * past to close it). Pay ranges are shown publicly and sent to Google for Jobs, so keep them accurate.
+ * past to close it). Pay ranges are shown publicly and sent to Google for Jobs, so keep them accurate; leave `pay` and
+ * `salary` out to post a role without a package.
  */
 
 export type Job = {
   id: string;
   title: string;
-  team: "Content" | "Research & Data" | "Engineering" | "Product" | "Training" | "Admissions" | "Internships";
+  team: "Content" | "Research & Data" | "Engineering" | "Product" | "Training" | "Marketing" | "Admissions" | "Internships";
   type: "Full-time" | "Internship" | "Contract";
   workMode: "On-site" | "Hybrid" | "Remote";
   locations: ("Vadodara" | "Pune" | "Prayagraj" | "Remote, India")[];
   experience: string;
-  /** Shown as written, e.g. “₹3.6–5.4 LPA”. */
-  pay: string;
-  /** Machine-readable pay for structured data. */
-  salary: { min: number; max: number; unit: "YEAR" | "MONTH" };
+  /** Shown as written, e.g. “₹3.6–5.4 LPA”. Optional: some roles don’t publish a package. */
+  pay?: string;
+  /** Machine-readable pay for structured data. Set together with `pay`. */
+  salary?: { min: number; max: number; unit: "YEAR" | "MONTH" };
   openings: number;
   /** YYYY-MM-DD */
   posted: string;
@@ -45,6 +46,40 @@ const POSTED = "2026-12-07";
 const UNTIL = "2027-03-31";
 
 export const JOBS: Job[] = [
+  {
+    id: "digital-marketing-manager",
+    title: "Digital Marketing Manager",
+    team: "Marketing",
+    type: "Full-time",
+    workMode: "Remote",
+    locations: ["Remote, India"],
+    experience: "3–6 years",
+    openings: 1,
+    posted: "2026-12-25",
+    validThrough: UNTIL,
+    summary: "Own digital marketing for two of our major units, Cliccx and DocSlot: SEO, paid ads, social media and content, working remotely from anywhere in India.",
+    about: [
+      "This role looks after marketing for two of our major units: Cliccx and DocSlot.",
+      "It is a fully remote, full-time role. You will work directly with the founders and own marketing results for both units, from planning to reporting.",
+    ],
+    responsibilities: [
+      "Plan and run digital marketing for Cliccx and DocSlot across search, social, email and paid channels.",
+      "Grow organic traffic with SEO: keyword research, on-page improvements, content briefs and link building.",
+      "Run and optimise Google Ads, Meta Ads and LinkedIn Ads campaigns, and report cost per lead.",
+      "Manage the social media calendar and content for LinkedIn, Instagram and YouTube.",
+      "Create landing pages and email campaigns with clear calls to action, and A/B test them.",
+      "Track results in Google Analytics 4 and Google Search Console, and share a clear monthly report.",
+    ],
+    requirements: [
+      "3–6 years in digital marketing, with hands-on SEO and paid ads experience.",
+      "Campaigns you have planned and run yourself, with results you can talk through.",
+      "Working knowledge of Google Analytics 4, Google Search Console, Google Ads and Meta Ads Manager.",
+      "Excellent written English.",
+      "Comfortable working remotely: organised, self-driven and clear in written updates.",
+    ],
+    niceToHave: ["B2B or SaaS marketing experience", "Using AI tools for content and campaign work", "MBA / PGDM in Marketing"],
+    skills: ["Digital marketing", "SEO", "Google Ads", "Meta Ads", "Social media marketing", "Content marketing", "Email marketing", "Google Analytics 4"],
+  },
   {
     id: "content-correction-specialist",
     title: "Content Correction Specialist — Course QA",

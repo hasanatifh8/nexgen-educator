@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Careers — jobs and internships at NextGen Educator",
   description: HIRING_PAUSED
     ? "Careers at NextGen Educator in Vadodara, Pune and Prayagraj. We’ve paused hiring for now and aren’t taking applications for any role or internship. Please check back later."
-    : "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
+    : "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering, digital marketing (remote) and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
   path: "/careers",
 });
 
@@ -25,7 +25,7 @@ const WHY = [
   { icon: IconSparkles, title: "Work that matters", body: "Every lesson you write, call you make or feature you ship helps a teacher keep their career or a student learn honestly with AI." },
   { icon: IconBadge, title: "Learn AI for real", body: "Use the newest AI tools every day, and take any of our certification courses free while you work here." },
   { icon: IconUsers, title: "Small team, big ownership", body: "No layers of managers. You own outcomes from day one and work directly with the founders." },
-  { icon: IconWallet, title: "Fair, transparent pay", body: "Every role lists its pay range. Interns are paid, and strong interns get pre-placement offers." },
+  { icon: IconWallet, title: "Fair, transparent pay", body: "Your written offer states your pay clearly. Interns are paid, and strong interns get pre-placement offers." },
 ];
 
 const PROCESS = [
@@ -52,7 +52,7 @@ function JobCard({ job }: { job: Job }) {
         <dl className="mt-5 grid gap-1.5 text-sm text-slate-600">
           <div className="flex items-center gap-2"><IconBuilding className="h-4 w-4 shrink-0 text-slate-400" /><dt className="sr-only">Location</dt><dd>{job.locations.join(" · ")} · {job.workMode}</dd></div>
           <div className="flex items-center gap-2"><IconClock className="h-4 w-4 shrink-0 text-slate-400" /><dt className="sr-only">Experience</dt><dd>{job.experience}</dd></div>
-          <div className="flex items-center gap-2"><IconWallet className="h-4 w-4 shrink-0 text-slate-400" /><dt className="sr-only">Pay</dt><dd className="font-semibold text-navy-900">{job.pay}</dd></div>
+          {job.pay && <div className="flex items-center gap-2"><IconWallet className="h-4 w-4 shrink-0 text-slate-400" /><dt className="sr-only">Pay</dt><dd className="font-semibold text-navy-900">{job.pay}</dd></div>}
         </dl>
         <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink">View role & apply <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span>
       </Link>
