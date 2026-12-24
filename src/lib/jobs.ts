@@ -39,7 +39,7 @@ export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
  * and drop their Google for Jobs data, and the server refuses new applications. Set to false to reopen
  * (roles then follow their own validThrough dates again).
  */
-export const HIRING_PAUSED = true;
+export const HIRING_PAUSED = false;
 
 const POSTED = "2026-12-07";
 const UNTIL = "2027-03-31";
