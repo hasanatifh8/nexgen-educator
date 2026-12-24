@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { IconArrowRight, IconCode, IconInfo, IconSignal, IconSparkles, IconTarget, IconTimer, IconUsers } from "@/components/Icons";
 import { launchLabel, priceShort } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
-import { TRACKS_PATH } from "@/lib/roleTracks";
+import { INTERVIEWER, TRACKS_PATH } from "@/lib/roleTracks";
 
 /** An icon per role; a new track falls back to the target mark. */
 const ROLE_ICON: Record<string, typeof IconTarget> = {
@@ -13,17 +13,23 @@ const ROLE_ICON: Record<string, typeof IconTarget> = {
 };
 
 const POINTS = [
-  { icon: IconTarget, text: "Lessons on what the role’s tests and interviews ask" },
+  { icon: IconUsers, text: `A live 1:1 mock interview with ${INTERVIEWER.short}` },
+  { icon: IconTarget, text: "Lessons on exactly what the role’s tests and interviews ask" },
   { icon: IconTimer, text: "Two timed mock exams in the IT-company format" },
-  { icon: IconUsers, text: "A live 1:1 mock interview with a written scorecard" },
 ];
 
+const FOOTNOTE = {
+  careers:
+    "Role-Ready Tracks is a paid course and is separate from hiring at NextGen Educator. You never need to buy it to apply for a job or internship here, and it has no effect on your application. It helps you prepare for interviews; it is not a job offer or a placement guarantee.",
+  home: "Role-Ready Tracks help you prepare for IT interviews. They are not a job offer or a placement guarantee, and NextGen Educator is not affiliated with any employer.",
+} as const;
+
 /**
- * Careers-page banner for Role-Ready Tracks. Job seekers read this page, so it promotes interview practice,
- * and it says plainly that the course is separate from our own hiring: the page also promises we never ask
- * candidates for money, and a paid course next to job ads must never look like a fee to apply.
+ * Banner for Role-Ready Tracks on the home and careers pages. On the careers page it says plainly that the course
+ * is separate from our own hiring: that page promises we never ask candidates for money, and a paid course next to
+ * job ads must never look like a fee to apply.
  */
-export default async function CareersPromo() {
+export default async function RoleReadyPromo({ variant }: { variant: keyof typeof FOOTNOTE }) {
   await connection();
   const { programs, courses } = await getPublicCatalog();
   const tracks = programs.flatMap((p) => {
@@ -43,13 +49,13 @@ export default async function CareersPromo() {
           <div className="relative grid gap-10 p-7 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14 lg:p-14">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-orange-200">
-                <IconTarget className="h-4 w-4 text-accent" /> New · Role-Ready Tracks
+                <IconTarget className="h-4 w-4 text-accent" /> New · Role-Ready Tracks for IT jobs
               </span>
               <h2 id="role-ready-promo" className="mt-5 font-display text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl">
-                Preparing for IT job interviews? <span className="text-accent">Practise before the real one.</span>
+                Preparing for IT job interviews? <span className="text-accent">Practise with a senior industry expert.</span>
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Pick a target role, learn exactly what its tests ask, take two mock exams, then face a live mock interview with our interviewer and get honest feedback on what to fix.
+                Learn exactly what your target role is tested on, take two mock exams, then face a live 1:1 mock interview led by {INTERVIEWER.who}. You get a written scorecard and an honest view of what to fix.
               </p>
               <ul className="mt-6 space-y-3">
                 {POINTS.map(({ icon: Icon, text }) => (
@@ -59,9 +65,12 @@ export default async function CareersPromo() {
                   </li>
                 ))}
               </ul>
-              <Link href={TRACKS_PATH} className="btn-primary mt-8 px-7 py-3.5 text-base">
-                Explore Role-Ready Tracks <IconArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link href={TRACKS_PATH} className="btn-primary px-7 py-3.5 text-base">
+                  Explore Role-Ready Tracks <IconArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href={`${TRACKS_PATH}#interview`} className="btn-ghost-dark px-7 py-3.5 text-base">How the interview works</Link>
+              </div>
             </div>
 
             <div className="flex flex-col justify-center gap-3">
@@ -90,9 +99,7 @@ export default async function CareersPromo() {
 
           <p className="relative flex gap-2.5 border-t border-white/10 bg-black/20 px-7 py-4 text-xs leading-relaxed text-slate-300 sm:px-10 lg:px-14">
             <IconInfo className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-            <span>
-              Role-Ready Tracks is a paid course and is separate from hiring at NextGen Educator. You never need to buy it to apply for a job or internship here, and it has no effect on your application. It helps you prepare for interviews; it is not a job offer or a placement guarantee.
-            </span>
+            <span>{FOOTNOTE[variant]}</span>
           </p>
         </div>
       </div>

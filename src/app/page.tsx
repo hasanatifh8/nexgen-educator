@@ -2,13 +2,15 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
-import { IconArrowRight, IconBook, IconCheck, IconCode, IconShield, IconSparkles } from "@/components/Icons";
+import { IconArrowRight, IconBook, IconCheck, IconCode, IconShield, IconSparkles, IconUsers } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
 import LearnTestCertify from "@/components/home/LearnTestCertify";
 import LeadersOnAi from "@/components/home/LeadersOnAi";
 import LearnerReviews from "@/components/home/LearnerReviews";
+import RoleReadyPromo from "@/components/roleReady/RoleReadyPromo";
 import { audienceOf, priceShort, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
+import { TRACKS_PATH } from "@/lib/roleTracks";
 import AudienceJsonLd from "@/components/AudienceJsonLd";
 
 /**
@@ -50,6 +52,9 @@ const DOORS = [
     cta: "See the AI engineering course",
     tone: "from-emerald-500/25 to-cyan-400/10 ring-emerald-300/30",
     icon: IconCode,
+    sub: [
+      ["New · IT job interview prep", TRACKS_PATH],
+    ],
   },
 ] as const;
 
@@ -106,6 +111,16 @@ export default function Home() {
           <div className="absolute -right-24 -bottom-48 h-[26rem] w-[26rem] rounded-full bg-violet-500/25 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto max-w-7xl px-4 pt-16 pb-20 sm:px-6 lg:px-8 lg:pt-24 lg:pb-24">
             <div className="mx-auto max-w-3xl text-center">
+              <Link
+                href={TRACKS_PATH}
+                className="group mb-4 inline-flex min-h-10 items-center gap-2 rounded-full bg-accent/15 py-1 pr-3 pl-1 text-xs font-semibold text-orange-100 ring-1 ring-accent/40 transition hover:bg-accent/25 sm:text-sm"
+              >
+                <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold tracking-wide text-white uppercase">New</span>
+                <IconUsers className="h-4 w-4 text-accent" aria-hidden="true" />
+                Live 1:1 mock interviews for IT jobs
+                <IconArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+              <br />
               <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold tracking-wide text-sky-200">
                 <IconSparkles className="h-4 w-4 text-accent" /> AI skills for India’s classrooms
               </span>
@@ -149,6 +164,10 @@ export default function Home() {
             </ul>
           </div>
         </section>
+
+        <Suspense fallback={null}>
+          <RoleReadyPromo variant="home" />
+        </Suspense>
 
         <LearnTestCertify />
 

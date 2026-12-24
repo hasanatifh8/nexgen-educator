@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import { IconAlert, IconArrowRight, IconBadge, IconBuilding, IconClock, IconHome, IconSparkles, IconUsers, IconWallet } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
-import CareersPromo from "@/components/roleReady/CareersPromo";
+import RoleReadyPromo from "@/components/roleReady/RoleReadyPromo";
 import SiteHeader from "@/components/SiteHeader";
 import { HIRING_PAUSED, openJobs } from "@/lib/careers";
 import { isInternship, type Job } from "@/lib/jobs";
@@ -221,7 +221,7 @@ export default function CareersPage() {
         </section>}
 
         <Suspense fallback={null}>
-          <CareersPromo />
+          <RoleReadyPromo variant="careers" />
         </Suspense>
 
         <section className="bg-slate-50 py-16 lg:py-20">

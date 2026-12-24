@@ -19,6 +19,19 @@ export const practiceKey = (programId: string) => `${programId}:practice`;
 /** Mock exam 1 shows answers after every attempt, so attempts are capped to stop it being scraped as an answer list. */
 export const PRACTICE_ATTEMPT_POLICY = { maxAttempts: 5, windowMs: 24 * 60 * 60 * 1000 };
 
+/**
+ * Who runs the live mock interview, as marketing pages describe it. Truth rule (see lib/marketing.ts): every line
+ * must stay true of every interviewer we assign: a senior industry expert with more than 10 years' experience who works
+ * on agentic AI systems today. If an interviewer does not fit, change this copy before assigning them. Never name a specific employer or show company logos: we are not affiliated with any.
+ */
+export const INTERVIEWER = {
+  short: "a senior industry expert, not AI",
+  who: "a senior industry expert with 10+ years’ experience",
+  expertise: "10+ years in the industry, building agentic AI systems today",
+  pitch:
+    "Your interviewer is a senior industry expert with more than 10 years’ experience, who builds agentic AI systems today. They know what interviewers listen for, which answers impress and which ones quietly cost you the offer, and they tell you honestly.",
+} as const;
+
 export const isTrack = (p: Pick<Program, "track">) => !!p.track;
 
 export const VERDICT_LABEL = { ready: "Interview-ready", almost: "Almost there", "not-yet": "Needs more practice" } as const;
