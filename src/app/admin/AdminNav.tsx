@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
-  IconBadge, IconBook, IconBuilding, IconTarget, IconChevronDown, IconFile, IconGrid, IconImage, IconLifebuoy, IconMail, IconNotes, IconPencil, IconPhone, IconShield, IconSignal, IconStar, IconTag, IconUsers,
+  IconBadge, IconBarChart, IconBook, IconBuilding, IconTarget, IconChevronDown, IconFile, IconGrid, IconImage, IconLifebuoy, IconMail, IconNotes, IconPencil, IconPhone, IconShield, IconSignal, IconStar, IconTag, IconUsers, IconWallet,
 } from "@/components/Icons";
 
 export type NavCounts = Partial<Record<"enquiries" | "careers" | "users" | "support" | "reviews" | "interviews", number>>;
@@ -12,6 +12,13 @@ type NavItem = { href: string; label: string; icon: (p: { className?: string }) 
 
 const GROUPS: { title: string; items: NavItem[] }[] = [
   { title: "Overview", items: [{ href: "/admin", label: "Dashboard", icon: IconSignal }] },
+  {
+    title: "Reports",
+    items: [
+      { href: "/admin/payments", label: "Payments", icon: IconWallet },
+      { href: "/admin/reports/courses", label: "Course report", icon: IconBarChart },
+    ],
+  },
   {
     title: "Leads",
     items: [

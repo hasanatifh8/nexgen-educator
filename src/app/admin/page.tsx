@@ -111,7 +111,7 @@ async function Dashboard() {
           <Sparkline values={o.trends.certificates.last14} stroke="#f59e0b" className="mt-2 h-9 w-full" />
           <Trend now={o.trends.certificates.now} before={o.trends.certificates.before} label="vs last week" />
         </StatCard>
-        <StatCard label="Fees received" value={formatINR(o.totals.revenue)} icon={IconWallet} tone="bg-emerald-50 text-emerald-600">
+        <StatCard label="Fees received" value={formatINR(o.totals.revenue)} href="/admin/payments" icon={IconWallet} tone="bg-emerald-50 text-emerald-600">
           <Sparkline values={o.trends.revenue.last14} stroke="#10b981" className="mt-2 h-9 w-full" />
           <p className="text-xs text-slate-500">{o.totals.paidCount} paid course{o.totals.paidCount === 1 ? "" : "s"} · incl. GST</p>
         </StatCard>
