@@ -74,7 +74,7 @@ const VALUE = [
 
 const STEPS = [
   { icon: IconTarget, title: "Pick your target role", body: "Software Engineer, Data Analyst or AI Engineer, chosen from LinkedIn’s 2026 Jobs on the Rise list and fresher hiring data." },
-  { icon: IconBook, title: "Learn what the role is tested on", body: "8 short lessons with worked examples, real SQL and code, and how each hiring round works at IT companies." },
+  { icon: IconBook, title: "Learn what the role is tested on", body: "18 to 21 short lessons with worked examples, real SQL and code, and how each hiring round works at IT companies." },
   { icon: IconTimer, title: "Take two mock exams", body: "A practice paper with every answer explained, then a strict role assessment that unlocks your live interview." },
   { icon: IconUsers, title: "Face a real interviewer", body: "Pick times that suit you, meet a senior industry expert on video, then get your written scorecard by email." },
 ];
