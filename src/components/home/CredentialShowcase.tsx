@@ -129,7 +129,7 @@ export default function CredentialShowcase({ programs, courses, settings }: Prop
           <div className="lg:sticky lg:top-24 lg:self-start">
             <Certificate
               settings={settings}
-              data={{ name: "Your Name Here", title: program.title, score: 9, total: 10, credentialId: `SAMPLE-${year}-PREVIEW`, issuedOn: `Issued ${year}`, sample: true }}
+              data={{ name: "Your Name Here", title: program.title, score: 9, total: 10, credentialId: `SAMPLE-${year}-PREVIEW`, issuedOn: String(year), sample: true }}
             />
             <p className="mt-4 text-center text-sm text-slate-600">
               Live preview · your certificate carries your name, score, issue date and a unique QR code employers can scan.
