@@ -40,7 +40,18 @@ async function Applications({ searchParams }: { searchParams: PageProps<"/admin/
 
   return (
     <>
-      <AdminTitle title="Job applications" subtitle="Applications from the Careers page. Times are shown in IST." action={<Link href="/careers" className="btn-secondary">View careers page</Link>} />
+      <AdminTitle
+        title="Job applications"
+        subtitle="Applications from the Careers page. Times are shown in IST."
+        action={
+          <div className="flex flex-wrap gap-2">
+            <a href={`/admin/careers/export?${new URLSearchParams({ status: openId ? "all" : status, ...(job ? { job } : {}), ...(q ? { q } : {}) })}`} className="btn-primary py-2.5" title="Every detail except the CV, for the applications shown by the filters below">
+              <IconDownload className="h-4 w-4" /> Download CSV ({openId ? all.filter((a) => (!job || a.jobId === job) && (!q || `${a.name} ${a.email} ${a.phone} ${a.city} ${a.college ?? ""} ${a.currentRole ?? ""}`.toLowerCase().includes(q))).length : shown.length})
+            </a>
+            <Link href="/careers" className="btn-secondary">View careers page</Link>
+          </div>
+        }
+      />
 
       <div className="mt-6 flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <nav className="flex gap-2 overflow-x-auto pb-1">
