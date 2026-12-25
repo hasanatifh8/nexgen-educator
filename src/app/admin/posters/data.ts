@@ -1,6 +1,6 @@
 import { audienceOf, type Catalog } from "@/lib/catalog";
 import { getCatalog } from "@/lib/catalogStore";
-import { SITE_URL, absoluteUrl } from "@/lib/organization";
+import { ORG, SITE_URL, absoluteUrl } from "@/lib/organization";
 import { pngRatio, type PosterCourse, type PosterRenderData } from "@/lib/posters/render";
 import { getPosterLogo } from "@/lib/posters/store";
 import type { PosterInput } from "@/lib/posters/types";
@@ -17,7 +17,7 @@ export function posterCourseOptions({ courses, programs }: Catalog) {
 export type PosterCourseOption = ReturnType<typeof posterCourseOptions>[number];
 
 /** The number people call with questions about a poster. */
-export const DEFAULT_POSTER_PHONE = "70219 90239";
+export const DEFAULT_POSTER_PHONE = ORG.phone.label.replace(/^\+91\s*/, "");
 
 /** New posters start with the school courses, the usual partner offer. */
 export const defaultPosterCourses = (options: PosterCourseOption[]) => options.filter((c) => c.audience === "school").slice(0, 2).map((c) => c.id);

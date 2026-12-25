@@ -325,7 +325,7 @@ export const ORIENTATION_COURSE: Course = {
         text(`
           ## You are never on your own
           - Tap **Talk to an advisor** on any course page, or **Request a call back**, and our team will call you.
-          - Call us on **+91 91296 04415**.
+          - Call or WhatsApp us on **+91 90052 34996**, or email **nextgen.support@nextgeneducator.in**.
           - Stuck on a lesson? Go back to *Your next step* in My Learning.
 
           ## What happens now

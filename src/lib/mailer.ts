@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import type { Brand } from "./emails";
-import { SITE_URL } from "./organization";
+import { ORG, SITE_URL } from "./organization";
 import { getSettings } from "./settings";
 
 type Mail = {
@@ -33,7 +33,7 @@ export async function sendMail(mail: Mail): Promise<MailResult> {
     try {
       // Replies go to mail.replyTo, else the support inbox set in Admin → Site & certificate, never the sending address.
       const { supportEmail } = await getSettings();
-      const replyTo = mail.replyTo || supportEmail;
+      const replyTo = mail.replyTo || supportEmail || ORG.email;
       const to = Array.isArray(mail.to) ? mail.to : [mail.to];
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -92,5 +92,6 @@ export async function emailBrand(): Promise<Brand | null> {
   const base = await appUrl();
   if (!base) return null;
   const { organizationName, supportEmail, supportPhone } = await getSettings();
-  return { base, organizationName, supportEmail, supportPhone };
+  // The signature shows the public contact details unless Site & certificate overrides them.
+  return { base, organizationName, supportEmail: supportEmail || ORG.email, supportPhone: supportPhone || ORG.phone.label };
 }

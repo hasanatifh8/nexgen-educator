@@ -275,7 +275,7 @@ export default function PosterEditor({ initial, savedId, courses }: { initial: P
         <h2 className="border-t border-slate-100 pt-5 font-display text-lg font-bold text-navy-900">Footer</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field id="phone" label="Phone for queries" error={errors.phone}>
-            <input id="phone" value={v.phone} onChange={(e) => set("phone", e.target.value)} placeholder="70219 90239" className={inputCls(!!errors.phone)} />
+            <input id="phone" value={v.phone} onChange={(e) => set("phone", e.target.value)} placeholder="90052 34996" className={inputCls(!!errors.phone)} />
           </Field>
           <Field id="footerNote" label="Small line at the bottom">
             <input id="footerNote" value={v.footerNote} maxLength={POSTER_LIMITS.footerNote} onChange={(e) => set("footerNote", e.target.value)} className={inputCls()} />

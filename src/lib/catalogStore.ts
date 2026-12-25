@@ -91,7 +91,19 @@ function retire(catalog: Catalog, r: (typeof RETIREMENTS)[number]) {
  * One-time content updates to courses already in the stored catalog (same once-only bookkeeping as packs).
  * Each edit only applies if the field still has its original text, so admin changes always win.
  */
-const CONTENT_UPDATES: { id: string; edits: ContentEdit[] }[] = [{ id: "personalised-stories-2026-12", edits: PERSONALISED_STORIES }];
+const ORIENTATION_HELP_BLOCK = "or-l8-1";
+const orientationHelp = (ORIENTATION_COURSE.modules ?? []).flatMap((m) => m.lessons).flatMap((l) => l.blocks).find((b) => b.id === ORIENTATION_HELP_BLOCK) as Block & { body: string };
+/** The orientation's “Getting help” text as first shipped, with the old phone number. */
+const ORIENTATION_HELP_WAS = orientationHelp.body.replace(
+  "- Call or WhatsApp us on **+91 90052 34996**, or email **nextgen.support@nextgeneducator.in**.",
+  "- Call us on **+91 91296 04415**.",
+);
+
+const CONTENT_UPDATES: { id: string; edits: ContentEdit[] }[] = [
+  { id: "personalised-stories-2026-12", edits: PERSONALISED_STORIES },
+  // New public phone number and support email in the orientation's “Getting help” lesson.
+  { id: "orientation-contact-2026-12", edits: [{ course: ORIENTATION_COURSE.id, block: ORIENTATION_HELP_BLOCK, body: [ORIENTATION_HELP_WAS, orientationHelp.body] }] },
+];
 
 /**
  * Order-independent JSON (Postgres jsonb does not keep key order), hashed: tells whether stored content is unchanged.

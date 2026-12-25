@@ -11,9 +11,10 @@ export const ORG = {
   tagline: "Train. Test. Certify.",
   description:
     "NextGen Educator is an Indian online learning platform for teachers and students. For teachers it offers self-paced courses on using AI in teaching, assessment design, classroom management, early years and primary teaching, and subject teaching for CBSE and ICSE schools. For school students (Classes 6–12) and college students it offers courses on using AI to study smarter, safely and honestly, and on building real AI skills. For engineering and IT students, developers and job seekers it offers Ship AI: Zero to Production, a hands-on course in production AI engineering. For IT job seekers it offers Role-Ready Tracks: interview preparation for a target role with two mock exams and a live mock interview (no certificate). Courses are online and self-paced; each certification programme ends with a timed online exam and a verifiable digital certificate. Under-18 students need a parent’s consent.",
-  phone: { label: "+91 91296 04415", e164: "+919129604415" },
-  /** Second contact number, shown alongside the main one. */
-  altPhone: { label: "+91 96579 26597", e164: "+919657926597" },
+  /** The one public contact number (calls and WhatsApp). */
+  phone: { label: "+91 90052 34996", e164: "+919005234996" },
+  /** The public support inbox. */
+  email: "nextgen.support@nextgeneducator.in",
   logo: "/logo-512.png",
   parent: { name: "Cliccx.com IT & AI Research", url: "https://cliccx.com/" },
   areaServed: "India",

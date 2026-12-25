@@ -39,7 +39,7 @@ export function LegalContact() {
     <>
       <p>
         Raise a request on our <Link href="/support">Help &amp; Support</Link> page (sign in first so we can find your account), or call{" "}
-        <a href={`tel:${ORG.phone.e164}`}>{ORG.phone.label}</a> or <a href={`tel:${ORG.altPhone.e164}`}>{ORG.altPhone.label}</a>.
+        <a href={`tel:${ORG.phone.e164}`}>{ORG.phone.label}</a>, or email <a href={`mailto:${ORG.email}`}>{ORG.email}</a>.
       </p>
       <p>
         By post: {ORG.name} ({ORG.parent.name}), {PRIMARY_OFFICE.lines.join(", ")}.

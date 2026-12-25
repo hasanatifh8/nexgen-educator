@@ -7,7 +7,7 @@ import { SUPPORT_LIMITS, SUPPORT_TOPICS, type SupportTopic } from "@/lib/support
 import { raiseTicketAction, type RaiseTicketState } from "./actions";
 import { MESSAGE_HINT, QUICK_ANSWERS } from "./content";
 
-export type SupportContacts = { phone?: string; phoneHref?: string; altPhone?: string; altPhoneHref?: string; whatsappHref?: string; email?: string };
+export type SupportContacts = { phone?: string; phoneHref?: string; whatsappHref?: string; email?: string };
 export type MyTicket = { id: string; number: string; topic: string; status: string; resolved: boolean; updated: string };
 
 const TOPIC_ICON: Record<SupportTopic, (p: { className?: string }) => ReactNode> = {
@@ -321,7 +321,7 @@ export function ContactCard({ contacts }: { contacts: SupportContacts }) {
     <section className="rounded-2xl bg-navy-900 p-5 text-white shadow-sm">
       <h2 className="font-display text-lg font-bold">Prefer to talk?</h2>
       <p className="mt-1 text-sm text-slate-300">Reach our support team directly.</p>
-      <div className="mt-4 grid gap-2.5">
+      <div className="mt-4 grid grid-cols-1 gap-2.5">
         {contacts.whatsappHref && (
           <a href={contacts.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl bg-[#25D366] px-4 py-3 font-semibold text-[#052e16] transition hover:brightness-105">
             <WhatsAppIcon className="h-5 w-5" /> WhatsApp us
@@ -332,14 +332,9 @@ export function ContactCard({ contacts }: { contacts: SupportContacts }) {
             <IconPhone className="h-5 w-5 text-orange-300" /> Call {contacts.phone}
           </a>
         )}
-        {contacts.altPhone && (
-          <a href={contacts.altPhoneHref} className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 font-semibold ring-1 ring-white/15 transition hover:bg-white/15">
-            <IconPhone className="h-5 w-5 text-orange-300" /> Call {contacts.altPhone}
-          </a>
-        )}
         {contacts.email && (
           <a href={`mailto:${contacts.email}`} className="flex items-center gap-3 rounded-xl bg-white/10 px-4 py-3 font-semibold ring-1 ring-white/15 transition hover:bg-white/15">
-            <IconMail className="h-5 w-5 text-sky-300" /> <span className="truncate">{contacts.email}</span>
+            <IconMail className="h-5 w-5 shrink-0 text-sky-300" /> <span className="min-w-0 break-all">{contacts.email}</span>
           </a>
         )}
       </div>

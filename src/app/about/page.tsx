@@ -151,8 +151,12 @@ export default function AboutPage() {
                 <dt className="font-medium text-slate-600">Phone</dt>
                 <dd className="mt-1">
                   <a href={`tel:${ORG.phone.e164}`} className="inline-flex min-h-8 items-center underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.phone.label}</a>
-                  <br />
-                  <a href={`tel:${ORG.altPhone.e164}`} className="inline-flex min-h-8 items-center underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.altPhone.label}</a>
+                </dd>
+              </div>
+              <div>
+                <dt className="font-medium text-slate-600">Email</dt>
+                <dd className="mt-1">
+                  <a href={`mailto:${ORG.email}`} className="inline-flex min-h-8 items-center break-all underline decoration-slate-300 underline-offset-2 hover:text-slate-700">{ORG.email}</a>
                 </dd>
               </div>
               <div>

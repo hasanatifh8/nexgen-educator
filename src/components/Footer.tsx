@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import { ORG } from "@/lib/organization";
 import Logo from "./Logo";
 
 const columns = [
@@ -25,6 +26,10 @@ export default function Footer() {
             <p className="mt-5 max-w-xs text-sm leading-relaxed">
               Practical professional development, rigorous assessment, and verifiable credentials for the modern educator.
             </p>
+            <ul className="mt-5 text-sm">
+              <li><a href={`mailto:${ORG.email}`} className="inline-flex min-h-10 items-center break-all transition-colors hover:text-brand">{ORG.email}</a></li>
+              <li><a href={`tel:${ORG.phone.e164}`} className="inline-flex min-h-10 items-center transition-colors hover:text-brand">{ORG.phone.label}</a></li>
+            </ul>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">

@@ -82,6 +82,6 @@ export function validatePoster(p: PosterInput, courseIds: string[]): PosterError
   else if (p.courseIds.some((id) => !courseIds.includes(id))) e.courseIds = "One of the chosen courses is no longer available.";
   if (p.promoCode && !PROMO_CODE_RE.test(p.promoCode)) e.promoCode = "3–20 letters, numbers, dashes or underscores.";
   if (p.promoCode && (p.percent < 1 || p.percent > 100)) e.percent = "Enter a discount from 1 to 100%.";
-  if (p.phone && !/^[+\d][\d\s-]{6,}$/.test(p.phone)) e.phone = "Enter a phone number, e.g. 70219 90239.";
+  if (p.phone && !/^[+\d][\d\s-]{6,}$/.test(p.phone)) e.phone = "Enter a phone number, e.g. 90052 34996.";
   return e;
 }

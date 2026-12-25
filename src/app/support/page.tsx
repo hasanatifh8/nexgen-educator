@@ -3,7 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
-import { IconClock, IconPhone } from "@/components/Icons";
+import { IconClock, IconMail, IconPhone } from "@/components/Icons";
 import JsonLd from "@/components/JsonLd";
 import SiteHeader from "@/components/SiteHeader";
 import { getCatalog } from "@/lib/catalogStore";
@@ -61,9 +61,9 @@ async function HeroContacts() {
       <a href={c.phoneHref} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/15">
         <IconPhone className="h-4 w-4" /> {c.phone}
       </a>
-      {c.altPhone && (
-        <a href={c.altPhoneHref} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/15">
-          <IconPhone className="h-4 w-4" /> {c.altPhone}
+      {c.email && (
+        <a href={`mailto:${c.email}`} className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm font-bold text-white ring-1 ring-white/20 transition hover:bg-white/15">
+          <IconMail className="h-4 w-4 shrink-0" /> <span className="min-w-0 break-all">{c.email}</span>
         </a>
       )}
     </div>

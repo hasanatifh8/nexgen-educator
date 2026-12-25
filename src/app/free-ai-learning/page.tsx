@@ -121,7 +121,7 @@ export default function FreeAiLearningPage() {
             <h2 id="trademarks" className="text-xs font-bold tracking-wide text-slate-500 uppercase">Trademark and copyright notice</h2>
             <div className="mt-3 space-y-2 text-xs leading-relaxed text-slate-500">
               {TRADEMARK_NOTICE.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
-              <p>Contact: {ORG.phone.label} / {ORG.altPhone.label}</p>
+              <p>Contact: {ORG.phone.label} / {ORG.email}</p>
             </div>
           </div>
         </section>
