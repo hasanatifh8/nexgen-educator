@@ -4,6 +4,7 @@ import { createHash, randomBytes, randomUUID, scrypt as scryptCb, timingSafeEqua
 import { promisify } from "node:util";
 import type { AppliedPromo, CallPreference } from "./enrollment";
 import { getJson, setJson, withLock } from "./store";
+import type { Location } from "./location";
 
 const scrypt = promisify(scryptCb) as (pw: string, salt: string, keylen: number) => Promise<Buffer>;
 
@@ -19,6 +20,8 @@ export type StoredUser = {
   /** Registration answer: working, not-working, tutor or student. Absent for accounts created before it was asked. */
   workStatus?: "working" | "not-working" | "tutor" | "student";
   institution: string;
+  /** City, state and PIN code from the sign-up form. Absent for accounts created before it was asked. */
+  location?: Location;
   newsletter: boolean;
   passwordHash: string;
   createdAt: string;

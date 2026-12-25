@@ -8,6 +8,7 @@ import { emailBrand, sendMail } from "@/lib/mailer";
 import { clientIp, hit } from "@/lib/rateLimit";
 import { getCurrentUser } from "@/lib/dal";
 import { sendGuardianConsent } from "@/lib/guardianConsent";
+import { toLocation } from "@/lib/location";
 import { createUser } from "@/lib/users";
 import { normalisePhone, readStudentForm, validateStudent, type StudentState } from "./studentValidation";
 
@@ -36,6 +37,7 @@ export async function registerStudent(_prev: StudentState, fd: FormData): Promis
     email: f.email,
     role: f.track === "school" ? "School student" : f.track === "developer" ? f.jobRole : "College student",
     institution: f.track === "school" ? f.school : f.track === "developer" ? f.organisation : f.college,
+    location: toLocation(f),
     // No marketing to children.
     newsletter: false,
     password: f.password,

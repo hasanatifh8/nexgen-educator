@@ -1,3 +1,4 @@
+import { readLocation, validateLocation, type LocationFields } from "@/lib/location";
 import { LIMITS, emailError, nameError } from "@/lib/validation";
 
 export const ROLES = [
@@ -18,7 +19,7 @@ export const WORK_STATUSES = {
 export type WorkStatus = keyof typeof WORK_STATUSES;
 export const isWorkStatus = (v: string): v is WorkStatus => v in WORK_STATUSES;
 
-export type RegisterFields = {
+export type RegisterFields = LocationFields & {
   firstName: string;
   lastName: string;
   email: string;
@@ -62,6 +63,7 @@ export function validateRegistration(f: RegisterFields): FieldErrors {
   if (!isWorkStatus(f.workStatus)) e.workStatus = "Select what you are doing at the moment.";
   else if (!WORK_STATUSES[f.workStatus].optional && f.institution.length < 2) e.institution = "Enter the name of your school or institution.";
   if (f.institution.length > 120) e.institution = "Keep this under 120 characters.";
+  Object.assign(e, validateLocation(f));
   const failed = PASSWORD_RULES.filter((r) => !r.test(f.password));
   if (failed.length) e.password = `Password needs: ${failed.map((r) => r.label.toLowerCase()).join(", ")}.`;
   else if (f.password.length > LIMITS.password) e.password = `Keep your password under ${LIMITS.password} characters.`;
@@ -79,6 +81,7 @@ export function readRegisterForm(fd: FormData): RegisterFields {
     role: s("role"),
     workStatus: s("workStatus"),
     institution: s("institution").trim(),
+    ...readLocation(fd),
     password: s("password"),
     confirmPassword: s("confirmPassword"),
     terms: fd.get("terms") === "on",

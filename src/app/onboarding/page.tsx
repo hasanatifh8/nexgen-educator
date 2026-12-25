@@ -79,6 +79,7 @@ async function Onboarding({ searchParams }: { searchParams: PageProps<"/onboardi
           <ProfileForm
             next={dest ?? ""}
             existing={p ? { phone: p.phone, city: p.city, state: p.state, qualification: p.qualification, experienceYears: p.experienceYears } : null}
+            prefill={user.location ? { city: user.location.city, state: user.location.state } : undefined}
           />
         </div>
       </section>

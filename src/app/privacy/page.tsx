@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" updated="22 December 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" updated="25 December 2026">
       <section>
         <p>
           {ORG.name} is run by {ORG.parent.name} (“we”, “us”). This policy explains what personal data we collect when you use{" "}
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <section aria-labelledby="collect">
         <h2 id="collect">What we collect</h2>
         <ul>
-          <li><strong>Account details:</strong> your name, email address, mobile number, password (stored only as a secure hash), the type of account you choose and, if you give them, your school, college or workplace.</li>
+          <li><strong>Account details:</strong> your name, email address, mobile number, password (stored only as a secure hash), the type of account you choose, your city or town, state and PIN code (no street address), and, if you give them, your school, college or workplace. We use your city, state and PIN code to understand which areas our learners come from.</li>
           <li><strong>Teacher profile:</strong> city, state, highest qualification and years of teaching experience. We do not ask for ID documents, a photo or a CV.</li>
           <li><strong>Student details:</strong> class and school, or programme and college. For learners under 18, the name and email address of a parent or guardian.</li>
           <li><strong>Learning records:</strong> courses you request or are given, lesson progress, exam attempts, scores and certificates.</li>

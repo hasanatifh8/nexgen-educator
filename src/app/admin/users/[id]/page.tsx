@@ -8,6 +8,7 @@ import { PAYMENT_LABEL, learnerFee, paymentRows, resumeStage } from "@/lib/learn
 import { isCourseComplete } from "@/lib/access";
 import { getCatalog } from "@/lib/catalogStore";
 import { isAdminEmail, requireAdmin } from "@/lib/dal";
+import { placeOf } from "@/lib/location";
 import { findUserById } from "@/lib/users";
 import { ACCOUNT_TYPES, ageOn } from "@/lib/accounts";
 import { WORK_STATUSES } from "@/app/register/validation";
@@ -136,6 +137,7 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
               {user.workStatus && ` · ${WORK_STATUSES[user.workStatus].label}`}
               {user.institution && ` · ${user.institution}`}
             </p>
+            {placeOf(user) && <p className="text-sm text-slate-500">{placeOf(user)}</p>}
           </div>
         </div>
         <ProfileBadge user={user} />

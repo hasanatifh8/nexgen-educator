@@ -1,11 +1,12 @@
 import { COLLEGE_YEARS, DEV_EXPERIENCE, GUARDIAN_RELATIONS, SCHOOL_BOARDS, SCHOOL_CLASSES, ageOn, isMinor } from "@/lib/accounts";
+import { readLocation, validateLocation, type LocationFields } from "@/lib/location";
 import { LIMITS, MOBILE_ERROR, emailError, nameError, normalizeMobile } from "@/lib/validation";
 import { PASSWORD_RULES } from "./validation";
 
 export type StudentTrack = "school" | "college" | "developer";
 export const isStudentTrack = (v: unknown): v is StudentTrack => v === "school" || v === "college" || v === "developer";
 
-export type StudentFields = {
+export type StudentFields = LocationFields & {
   track: StudentTrack;
   firstName: string;
   lastName: string;
@@ -56,6 +57,7 @@ export function readStudentForm(fd: FormData): StudentFields {
     organisation: s("organisation"),
     jobRole: s("jobRole"),
     experience: s("experience"),
+    ...readLocation(fd),
     next: s("next"),
     guardianName: s("guardianName"),
     guardianRelation: s("guardianRelation"),
@@ -95,6 +97,7 @@ export function validateStudent(f: StudentFields): StudentErrors {
     if (!phoneOk(f.phone)) e.phone = MOBILE_ERROR;
   }
   if (f.track === "school" && f.phone && !phoneOk(f.phone)) e.phone = "Enter a valid 10-digit Indian mobile number, or leave it blank.";
+  Object.assign(e, validateLocation(f));
   // Under 18: a parent or guardian must consent.
   if (age !== null && isMinor(f.dob)) {
     const g = nameError(f.guardianName, "parent’s name", { min: 2, max: LIMITS.fullName });

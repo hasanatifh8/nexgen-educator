@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import LocationFields from "@/components/LocationFields";
 import PasswordInput from "@/components/PasswordInput";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useState, type FormEvent, type ReactNode } from "react";
@@ -164,6 +165,8 @@ export default function RegisterForm({ picks = [] }: { picks?: PickedCourse[] })
       >
         <input id="institution" name="institution" autoComplete="organization" maxLength={120} placeholder={ws?.placeholder} defaultValue={v.institution} className={inputClass(!!errors.institution)} {...aria("institution")} />
       </Field>
+
+      <LocationFields values={v} errors={errors} />
 
       <Field id="password" label="Password" error={errors.password}>
         <PasswordInput

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { IconSearch } from "@/components/Icons";
 import { isAdminEmail, requireAdmin } from "@/lib/dal";
 import { SEGMENTS, SEGMENT_META, isSegment, segmentOfAccount } from "@/lib/segments";
+import { placeOf } from "@/lib/location";
 import { listUsers } from "@/lib/users";
 import { AccessDenied, AdminTitle, EmptyState, FilterPills, Pagination, SegmentBadge, adminSkeleton, one, paginate } from "../ui";
 import { ProfileBadge } from "./badges";
@@ -32,7 +33,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
     f === "review" ? !!u.profile && u.verification.status === "pending" : f === "requests" ? u.requests.length > 0 : f === "incomplete" ? !u.profile && !u.student?.completedAt : true;
   const shown = inSegment
     .filter((u) => match(u, filter))
-    .filter((u) => !q || `${u.firstName} ${u.lastName} ${u.email} ${u.profile?.phone ?? u.student?.phone ?? ""} ${u.id}`.toLowerCase().includes(q));
+    .filter((u) => !q || `${u.firstName} ${u.lastName} ${u.email} ${u.profile?.phone ?? u.student?.phone ?? ""} ${placeOf(u) ?? ""} ${u.id}`.toLowerCase().includes(q));
   const p = paginate(shown, sp.page);
 
   const qs = (patch: Record<string, string>) => {
@@ -70,7 +71,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
           <label className="relative">
             <span className="sr-only">Search learners</span>
             <IconSearch className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input name="q" defaultValue={q} placeholder="Search name, email, phone, ID" className="w-64 rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-sky-100" />
+            <input name="q" defaultValue={q} placeholder="Search name, email, phone, city, PIN" className="w-64 rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-sky-100" />
           </label>
           <button className="btn-secondary py-2">Search</button>
         </form>
@@ -88,7 +89,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
               <tbody className="divide-y divide-slate-100">
                 {p.items.map((u) => {
                   const seg = segmentOfAccount(u.accountType);
-                  const place = u.profile ? `${u.profile.city}, ${u.profile.state}` : u.student?.school ?? "";
+                  const place = placeOf(u) ?? u.student?.school ?? "";
                   return (
                     <tr key={u.id} className="hover:bg-slate-50/60">
                       <td className="px-5 py-3.5">

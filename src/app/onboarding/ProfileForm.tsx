@@ -28,6 +28,8 @@ function Field({ id, label, error, hint, children }: { id: string; label: ReactN
 
 type Props = {
   existing: Existing;
+  /** City and state from the sign-up form, used until the profile has its own. */
+  prefill?: { city: string; state: string };
   next?: string;
   /** "admin": an administrator fills the profile in for a learner (wording changes, plus a verify-now option). */
   mode?: "learner" | "admin";
@@ -38,14 +40,14 @@ type Props = {
 };
 
 /** The teacher profile: contact and teaching details only. No ID document, CV or photo is asked for. */
-export default function ProfileForm({ existing, next = "", mode = "learner", action = saveProfileAction, hidden = {}, learnerName = "the learner" }: Props) {
+export default function ProfileForm({ existing, prefill, next = "", mode = "learner", action = saveProfileAction, hidden = {}, learnerName = "the learner" }: Props) {
   const admin = mode === "admin";
   const [verifyNow, setVerifyNow] = useState(false);
   const [state, dispatch, pending] = useActionState<ProfileState, FormData>(action, {});
   const [v, setV] = useState<Values>({
     phone: existing?.phone ?? "",
-    city: existing?.city ?? "",
-    state: existing?.state ?? "",
+    city: existing?.city ?? prefill?.city ?? "",
+    state: existing?.state ?? prefill?.state ?? "",
     qualification: existing?.qualification ?? "",
     experienceYears: String(existing?.experienceYears ?? ""),
   });

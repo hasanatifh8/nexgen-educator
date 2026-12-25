@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useState, type FormEvent, type ReactNode } from "react";
+import LocationFields from "@/components/LocationFields";
 import PasswordInput from "@/components/PasswordInput";
 import { IconArrowRight, IconCheck, IconShield } from "@/components/Icons";
 import { COLLEGE_YEARS, DEV_EXPERIENCE, GUARDIAN_RELATIONS, SCHOOL_BOARDS, SCHOOL_CLASSES, ageOn } from "@/lib/accounts";
@@ -156,6 +157,8 @@ export default function StudentRegisterForm({ track }: { track: StudentTrack }) 
           </div>
         </>
       )}
+
+      <LocationFields values={v} errors={errors} />
 
       {minor && (
         <fieldset className="rounded-2xl border border-violet-200 bg-violet-50/60 p-4 sm:p-5">

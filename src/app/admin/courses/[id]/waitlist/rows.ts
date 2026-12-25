@@ -1,5 +1,6 @@
 import { WORK_STATUSES } from "@/app/register/validation";
 import { getWaitlist } from "@/lib/launchInterest";
+import { placeOf } from "@/lib/location";
 import { listUsers } from "@/lib/users";
 
 export type WaitlistRow = {
@@ -31,7 +32,7 @@ export async function waitlistRows(courseId: string): Promise<WaitlistRow[]> {
       name: `${u.firstName} ${u.lastName}`,
       email: u.email,
       phone: u.profile?.phone,
-      location: u.profile ? `${u.profile.city}, ${u.profile.state}` : undefined,
+      location: placeOf(u),
       workStatus: u.workStatus ? WORK_STATUSES[u.workStatus].label : undefined,
       institution: u.institution || undefined,
       profile: !u.profile ? "Incomplete" : v === "verified" ? "Verified" : v === "rejected" ? "Needs changes" : "Awaiting review",

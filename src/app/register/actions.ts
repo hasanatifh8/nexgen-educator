@@ -6,6 +6,7 @@ import { emailBrand, sendMail } from "@/lib/mailer";
 import { safeNextPath } from "@/lib/sessionToken";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { MAX_PICKS } from "@/lib/courseFinder";
+import { toLocation } from "@/lib/location";
 import { createUser } from "@/lib/users";
 import { readRegisterForm, validateRegistration, type RegisterState, type WorkStatus } from "./validation";
 
@@ -18,6 +19,9 @@ export async function register(_prev: RegisterState, formData: FormData): Promis
     role: fields.role,
     workStatus: fields.workStatus,
     institution: fields.institution,
+    city: fields.city,
+    state: fields.state,
+    pin: fields.pin,
     terms: fields.terms,
     newsletter: fields.newsletter,
   };
@@ -39,6 +43,7 @@ export async function register(_prev: RegisterState, formData: FormData): Promis
     role: fields.role,
     workStatus: fields.workStatus as WorkStatus,
     institution: fields.institution,
+    location: toLocation(fields),
     newsletter: fields.newsletter,
     password: fields.password,
     ...(interestedCourses.length ? { interestedCourses } : {}),
