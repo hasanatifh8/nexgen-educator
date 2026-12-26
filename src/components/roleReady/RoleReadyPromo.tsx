@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { IconArrowRight, IconCode, IconInfo, IconSignal, IconSparkles, IconTarget, IconTimer, IconUsers } from "@/components/Icons";
+import { IconArrowRight, IconCode, IconInfo, IconShield, IconSignal, IconSparkles, IconTarget, IconTimer, IconUsers } from "@/components/Icons";
 import { launchLabel, priceShort } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
 import { INTERVIEWER, TRACKS_PATH } from "@/lib/roleTracks";
@@ -10,6 +10,7 @@ const ROLE_ICON: Record<string, typeof IconTarget> = {
   "role-ready-software-engineer": IconCode,
   "role-ready-data-analyst": IconSignal,
   "role-ready-ai-engineer": IconSparkles,
+  "role-ready-soc-analyst": IconShield,
 };
 
 const POINTS = [

@@ -73,8 +73,8 @@ const VALUE = [
 ];
 
 const STEPS = [
-  { icon: IconTarget, title: "Pick your target role", body: "Software Engineer, Data Analyst or AI Engineer, chosen from LinkedIn’s 2026 Jobs on the Rise list and fresher hiring data." },
-  { icon: IconBook, title: "Learn what the role is tested on", body: "18 to 21 short lessons with worked examples, real SQL and code, and how each hiring round works at IT companies." },
+  { icon: IconTarget, title: "Pick your target role", body: "Software Engineer, Data Analyst, AI Engineer or SOC Analyst: roles in demand for freshers, chosen from 2026 hiring and industry data." },
+  { icon: IconBook, title: "Learn what the role is tested on", body: "18 to 22 short lessons with worked examples, real code, queries and logs, and how each hiring round works at IT companies." },
   { icon: IconTimer, title: "Take two mock exams", body: "A practice paper with every answer explained, then a strict role assessment that unlocks your live interview." },
   { icon: IconUsers, title: "Face a real interviewer", body: "Pick times that suit you, meet a senior industry expert on video, then get your written scorecard by email." },
 ];
@@ -105,7 +105,7 @@ const FAQ = [
   },
   {
     q: "Which track should I choose?",
-    a: "Software Engineer suits B.Tech, BCA and MCA graduates. AI Engineer is a tech track that needs Python. Data Analyst is open to any degree, including B.Com, B.Sc and BBA. Not sure? Ask for a call below and we’ll help you choose.",
+    a: "Software Engineer suits B.Tech, BCA and MCA graduates. AI Engineer is a tech track that needs Python. SOC Analyst suits IT and computer science graduates (BCA, B.Sc IT, B.Tech, MCA) who want a cybersecurity career. Data Analyst is open to any degree, including B.Com, B.Sc and BBA. Not sure? Ask for a call below and we’ll help you choose.",
   },
   { q: "Do I get a certificate?", a: "No. Role-Ready Tracks are interview preparation, not a certificate course. What you get is real practice, a written scorecard and an honest view of how ready you are." },
   {
@@ -119,6 +119,7 @@ const AUDIENCE: Record<string, string> = {
   "role-ready-software-engineer": "Tech track · B.Tech, BCA, MCA",
   "role-ready-data-analyst": "Any degree · B.Com, B.Sc, BBA, B.Tech",
   "role-ready-ai-engineer": "Tech track · Python required",
+  "role-ready-soc-analyst": "IT track · BCA, B.Sc IT, B.Tech",
 };
 
 const tracksIn = ({ programs, courses }: Catalog) =>
@@ -132,7 +133,7 @@ async function TrackCards() {
   const tracks = tracksIn(await getPublicCatalog());
   if (!tracks.length) return <p className="text-slate-600">New tracks are being prepared. Please check back soon.</p>;
   return (
-    <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
       {tracks.map(({ p, c, track }, i) => {
         const lessons = c.modules.reduce((n, m) => n + m.lessons.length, 0);
         const inside = [
@@ -326,11 +327,11 @@ export default function RoleReadyPage() {
           <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <Eyebrow>Choose your role</Eyebrow>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">Three tracks, built around how IT companies hire.</h2>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">Four tracks, built around how IT companies hire.</h2>
               <p className="mt-3 text-slate-600">Every track includes the lessons, both mock exams and the live mock interview. The price you see is the price you pay, with GST shown.</p>
             </div>
             <div className="mt-12">
-              <Suspense fallback={<div className="grid gap-8 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="h-[34rem] animate-pulse rounded-3xl bg-white ring-1 ring-slate-200" />)}</div>}>
+              <Suspense fallback={<div className="grid gap-8 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-[34rem] animate-pulse rounded-3xl bg-white ring-1 ring-slate-200" />)}</div>}>
                 <TrackCards />
               </Suspense>
             </div>
