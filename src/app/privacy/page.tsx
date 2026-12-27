@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" updated="25 December 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" updated="28 December 2026">
       <section>
         <p>
           {ORG.name} is run by {ORG.parent.name} (“we”, “us”). This policy explains what personal data we collect when you use{" "}
@@ -31,6 +31,7 @@ export default function PrivacyPage() {
           <li><strong>Learning records:</strong> courses you request or are given, lesson progress, exam attempts, scores and certificates.</li>
           <li><strong>Payments:</strong> the amount, status and reference of each payment. Card, UPI and bank details are entered on our payment partner’s page; we never see or store them.</li>
           <li><strong>Messages:</strong> enquiries, demo requests, support requests and any files you attach to them, and the call time you prefer.</li>
+          <li><strong>Guru, the AI course guide:</strong> if you ask Guru a question in a lesson, the questions you type are sent to answer them. We don’t keep your questions or the answers. We store only how many questions you asked each day and how much answering them cost, so we can apply the daily limit.</li>
         </ul>
       </section>
 
@@ -64,6 +65,7 @@ export default function PrivacyPage() {
           <li><strong>Payments:</strong> Cashfree Payments and Razorpay, which process online payments.</li>
           <li><strong>Email:</strong> Resend, which delivers the emails the site sends.</li>
           <li><strong>Advertising measurement:</strong> OpenAI, only if you allow the advertising cookie. See “Cookies and browser storage” below.</li>
+          <li><strong>Guru, the AI course guide:</strong> Anthropic, which provides the Claude AI model behind Guru. When you ask a question, Anthropic receives your question, your recent questions and answers in that chat, and the course’s lesson text. It does not receive your name, email address or other account details. Under Anthropic’s commercial terms, it does not use this data to train its AI models and deletes it after a limited period (currently up to 30 days, unless it is needed for a safety review).</li>
         </ul>
         <p>
           Some of these providers may store data outside India. When a certificate is verified, the verification page shows the holder’s
@@ -113,7 +115,8 @@ export default function PrivacyPage() {
         <h2 id="cookies-title">Cookies and browser storage</h2>
         <p>
           We use one essential cookie, <code>nge_session</code>, to keep you signed in. Lessons may also save your answers and ticks in your
-          browser’s local storage so you don’t lose them.
+          browser’s local storage so you don’t lose them. If you use Guru, the AI course guide, your chat is kept in your browser tab’s session
+          storage, so it stays while you move between lessons and is deleted when you close the tab.
         </p>
         <p>
           <strong>Optional advertising cookie.</strong> We advertise on ChatGPT. If you allow it, our pages load OpenAI’s advertising pixel,

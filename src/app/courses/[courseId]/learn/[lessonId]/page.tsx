@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import LessonContent from "@/components/learn/LessonContent";
+import TutorPanel from "@/components/learn/TutorPanel";
 import { courseProgress } from "@/components/learn/progress";
 import { IconArrowRight, IconCheck, IconChevronDown, IconClock } from "@/components/Icons";
 import { audienceOf, type Course } from "@/lib/catalog";
@@ -14,6 +15,7 @@ import { ORIENTATION_COURSE_ID, ORIENTATION_PROGRAM_ID } from "@/lib/orientation
 import { STAGES, TEACH_SUBJECTS, personaliseBlocks } from "@/lib/personalise";
 import { minReadSeconds } from "@/lib/readTime";
 import { issueReadTicket } from "@/lib/readTicket";
+import { tutorEnabled } from "@/lib/tutor/config";
 import { completeLesson } from "../../actions";
 import CompleteButton from "./CompleteButton";
 
@@ -181,6 +183,7 @@ async function LessonView({ params, searchParams }: { params: P["params"]; searc
           </div>
         </article>
       </div>
+      {tutorEnabled() && <TutorPanel courseId={course.id} courseTitle={course.title} lessonId={lesson.id} storageKey={`nge-tutor:${user.id}:${course.id}`} />}
     </>
   );
 }
