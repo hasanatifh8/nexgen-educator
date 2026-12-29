@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy" updated="29 December 2026">
+    <LegalPage title="Privacy Policy" path="/privacy" updated="30 December 2026">
       <section>
         <p>
           {ORG.name} is run by {ORG.parent.name} (“we”, “us”). This policy explains what personal data we collect when you use{" "}
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
           <li><strong>Hosting and database:</strong> Vercel (website hosting) and Neon (database).</li>
           <li><strong>Payments:</strong> Cashfree Payments and Razorpay, which process online payments.</li>
           <li><strong>Email:</strong> Resend, which delivers the emails the site sends.</li>
-          <li><strong>Advertising measurement:</strong> Meta (Facebook and Instagram) and OpenAI, only if you allow advertising cookies. See “Cookies and browser storage” below.</li>
+          <li><strong>Advertising and site measurement:</strong> Google (through Google Tag Manager, for example Google Analytics and Google Ads), Meta (Facebook and Instagram) and OpenAI, only if you allow advertising cookies. See “Cookies and browser storage” below.</li>
           <li><strong>Guru, the AI course guide:</strong> Anthropic, which provides the Claude AI model behind Guru. When you ask a question, Anthropic receives your question, your recent questions and answers in that chat, and the course’s lesson text. It does not receive your name, email address or other account details. Under Anthropic’s commercial terms, it does not use this data to train its AI models and deletes it after a limited period (currently up to 30 days, unless it is needed for a safety review).</li>
         </ul>
         <p>
@@ -119,12 +119,13 @@ export default function PrivacyPage() {
           storage, so it stays while you move between lessons and is deleted when you close the tab.
         </p>
         <p>
-          <strong>Optional advertising cookies.</strong> We advertise on Facebook, Instagram and ChatGPT. If you allow it, our pages load
-          Meta’s pixel and OpenAI’s advertising pixel, which tell us which of our ads brought you to the site, which pages you viewed and
+          <strong>Optional advertising cookies.</strong> We advertise online, for example on Facebook, Instagram and ChatGPT. If you allow it, our pages
+          load Google Tag Manager (which runs Google’s measurement tools, such as Google Analytics), Meta’s pixel and OpenAI’s
+          advertising pixel. Together they tell us which of our ads brought you to the site, which pages you viewed and
           whether you then signed up or bought a course. This lets us stop paying for ads that don’t help. If you fill in a form on our
-          site, a pixel may also send a scrambled code (a SHA-256 hash) made from the email address or phone number you typed, so Meta
-          or OpenAI can match your visit to an ad you saw. Your actual email address and phone number are not sent. Meta may also use
-          this information to show you our ads later. The pixels load only after you choose
+          site, a pixel may also send a scrambled code (a SHA-256 hash) made from the email address or phone number you typed, so Google,
+          Meta or OpenAI can match your visit to an ad you saw. Your actual email address and phone number are not sent. Google and Meta may also
+          use this information to show you our ads later. The pixels load only after you choose
           “Allow” on the banner, and never on our school-student pages, parental consent pages or inside your learning area. If you are
           under 18, please don’t allow it. We remember your choice in your browser’s local storage.
         </p>

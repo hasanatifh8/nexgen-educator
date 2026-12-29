@@ -16,12 +16,15 @@ declare global {
   interface Window {
     oaiq?: Oaiq;
     fbq?: Fbq;
+    /** Google Tag Manager's command function, defined by the GTM snippet in components/AdPixel.tsx. */
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
 export const AD_CONSENT_KEY = "nge-ad-consent";
 
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1186357890953180";
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TVXGT4WZ";
 
 /*
  * Pages where the pixel never loads and no event is recorded: pages for school students (DPDP Act s.9 bars
@@ -142,6 +145,16 @@ export function metaPause() {
   window.fbq?.("consent", "revoke");
 }
 
+/*
+ * Google consent mode for the tags inside Tag Manager. Granted on pages where measurement is allowed, denied on the
+ * others (and after "No thanks"). Google's own tags obey it; a custom HTML tag added in GTM does not, so keep those
+ * out of the container.
+ */
+export function googleConsent(granted: boolean) {
+  const v = granted ? "granted" : "denied";
+  window.gtag?.("consent", "update", { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
+}
+
 export function trackConversion(c: Conversion, options?: { eventId?: string }) {
   if (typeof window === "undefined" || isAdOffPath(window.location.pathname)) return;
   const q: Queued = { ...c, ...(options?.eventId ? { options: { event_id: options.eventId } } : {}) };
@@ -162,6 +175,7 @@ export function discardConversions() {
   writePending([]);
   window.oaiq?.("consent", false);
   window.fbq?.("consent", "revoke");
+  googleConsent(false);
 }
 
 /** Whether a learner's actions may be measured at all: never for school-student or under-18 (guardian) accounts. */
