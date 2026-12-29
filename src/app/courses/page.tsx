@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import SiteHeader from "@/components/SiteHeader";
+import BrainMapPromo from "@/components/brainmap/BrainMapPromo";
 import CourseCatalog from "@/components/CourseCatalog";
 import Footer from "@/components/Footer";
 import PageHeader, { GridSkeleton } from "@/components/PageHeader";
@@ -77,6 +78,12 @@ export default function CoursesPage({ searchParams }: PageProps<"/courses">) {
             ))}
           </ul>
         </PageHeader>
+
+        <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+          <Suspense fallback={null}>
+            <BrainMapPromo />
+          </Suspense>
+        </div>
 
         <Suspense fallback={<GridSkeleton />}>
           <Catalog searchParams={searchParams} />

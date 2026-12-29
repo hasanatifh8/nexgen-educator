@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { DEFAULT_PREMIUM_PRICE, GST_RATE, LEVELS, SUBJECTS, courseSubject, formatINR, gstOn, priceWithGst, type CourseSummary } from "@/lib/catalog";
+import { DEFAULT_PREMIUM_PRICE, LEVELS, SUBJECTS, chargeOn, courseSubject, formatINR, totalPayable, type CourseSummary } from "@/lib/catalog";
 import { SEGMENT_META, segmentOfCourse } from "@/lib/segments";
 import { saveCourseAction, type FormState } from "../actions";
 import { Field, FormError, inputCls } from "../fields";
@@ -15,6 +15,7 @@ export default function CourseForm({ course, programs }: { course?: CourseSummar
   const [free, setFree] = useState(course ? course.price === 0 : true);
   const [price, setPrice] = useState(String(course && course.price > 0 ? course.price : DEFAULT_PREMIUM_PRICE));
   const amount = Number(price);
+  const charge = chargeOn(amount, course?.platformFee);
   const [availability, setAvailability] = useState<"open" | "soon" | "date">(course?.launch ? (course.launch.on ? "date" : "soon") : "open");
 
   return (
@@ -80,9 +81,9 @@ export default function CourseForm({ course, programs }: { course?: CourseSummar
           <div className="mt-3 max-w-xs">
             <Field
               id="price"
-              label="Fee in ₹ (before GST)"
+              label={course?.platformFee === undefined ? "Fee in ₹ (before GST)" : "Fee in ₹ (before the platform fee, no GST)"}
               error={fe.price}
-              hint={amount > 0 ? `${formatINR(amount)} + ${formatINR(gstOn(amount))} GST (${Math.round(GST_RATE * 100)}%) = ${formatINR(priceWithGst(amount))} total` : undefined}
+              hint={amount > 0 ? `${formatINR(amount)} + ${formatINR(charge.amount)} ${charge.label} = ${formatINR(totalPayable(amount, course?.platformFee))} total` : undefined}
             >
               <div className="relative">
                 <span className="absolute top-1/2 left-3.5 mt-0.75 -translate-y-1/2 text-sm text-slate-500">₹</span>

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- rendered to PNG by ImageResponse (Satori), never by the browser */
+import { BRAINMAP_MINUTES } from "../brainmap/config";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
@@ -28,6 +29,7 @@ export type PosterCourse = {
   hours: number;
   questions: number;
   price: number;
+  platformFee?: number;
   /** Full course URL the QR code opens. */
   link: string;
 };
@@ -171,8 +173,8 @@ function Poster({ d, s, brand }: { d: PosterRenderData; s: number; brand: string
           const now = offer ? discountedFee(c.price, p.percent) : c.price;
           const stats = [
             { icon: "book", value: c.lessons, label: "lessons" },
-            { icon: "clock", value: c.hours, label: c.hours === 1 ? "hour" : "hours" },
-            ...(c.questions ? [{ icon: "check", value: c.questions, label: "MCQ exam" }] : []),
+            c.hours < 1 ? { icon: "clock", value: BRAINMAP_MINUTES, label: "minutes" } : { icon: "clock", value: c.hours, label: c.hours === 1 ? "hour" : "hours" },
+            ...(c.questions ? [{ icon: "check", value: c.questions, label: c.lessons ? "MCQ exam" : "questions" }] : []),
           ].filter((x) => x.value);
           const qr = (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
@@ -190,7 +192,7 @@ function Poster({ d, s, brand }: { d: PosterRenderData; s: number; brand: string
                   ...(offer ? [<div key="was" style={{ display: "flex", fontSize: u(t.price * 0.46), fontWeight: 500, color: "#94a3b8", textDecoration: "line-through" }}>{formatINR(c.price)}</div>] : []),
                   <div key="now" style={{ display: "flex", alignItems: "flex-end" }}>
                     <div style={{ display: "flex", fontSize: u(t.price), fontWeight: 700, lineHeight: 1, letterSpacing: u(-1) }}>{formatINR(now)}</div>
-                    <div style={{ display: "flex", marginLeft: u(8), marginBottom: u(4), fontSize: u(t.price * 0.38), fontWeight: 500, color: SLATE }}>+ GST</div>
+                    <div style={{ display: "flex", marginLeft: u(8), marginBottom: u(4), fontSize: u(t.price * 0.38), fontWeight: 500, color: SLATE }}>{c.platformFee === undefined ? "+ GST" : `+ ${formatINR(c.platformFee)} fee`}</div>
                   </div>,
                   ...(offer && n < 3
                     ? [

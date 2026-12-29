@@ -1,12 +1,12 @@
 import { isCourseComplete } from "./access";
-import { gstOn, priceWithGst, type Catalog, type Program } from "./catalog";
+import { chargeOn, totalPayable, type Catalog, type Program } from "./catalog";
 import { discountedFee, type AppliedPromo } from "./enrollment";
 import type { PaymentRecord, PaymentStatus, StoredUser } from "./users";
 
 /** Derived learner state shared by the learner portal and the admin learner page. */
 
 export type PaymentRow = {
-  course: { id: string; title: string; price: number };
+  course: { id: string; title: string; price: number; platformFee?: number };
   program?: Program;
   /** Assigned (enrolled) or only requested so far. */
   assigned: boolean;
@@ -16,11 +16,11 @@ export type PaymentRow = {
   record?: PaymentRecord;
 };
 
-/** What this learner pays for a course: the listed fee, less any promo code applied at checkout, plus GST. */
-export function learnerFee(user: Pick<StoredUser, "promos">, course: { id: string; price: number }) {
+/** What this learner pays for a course: the listed fee, less any promo code applied at checkout, plus GST (or the flat platform fee). */
+export function learnerFee(user: Pick<StoredUser, "promos">, course: { id: string; price: number; platformFee?: number }) {
   const promo: AppliedPromo | undefined = course.price > 0 ? user.promos?.[course.id] : undefined;
   const fee = discountedFee(course.price, promo?.percent);
-  return { listPrice: course.price, promo, discount: course.price - fee, fee, gst: gstOn(fee), total: priceWithGst(fee) };
+  return { listPrice: course.price, promo, discount: course.price - fee, fee, charge: chargeOn(fee, course.platformFee), total: totalPayable(fee, course.platformFee) };
 }
 
 /**
@@ -35,7 +35,7 @@ export function paymentRows(user: Pick<StoredUser, "assignedCourses" | "requests
       const record = user.payments?.[c.id] ?? user.payments?.[c.programId];
       const status: PaymentStatus = record?.status ?? (user.purchases.includes(c.programId) ? "paid" : "pending");
       return {
-        course: { id: c.id, title: c.title, price: c.price },
+        course: { id: c.id, title: c.title, price: c.price, ...(c.platformFee === undefined ? {} : { platformFee: c.platformFee }) },
         program: programs.find((p) => p.id === c.programId),
         assigned: user.assignedCourses.includes(c.id),
         amountDue: learnerFee(user, c).total,

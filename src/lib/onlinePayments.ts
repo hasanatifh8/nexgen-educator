@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import * as cashfree from "./cashfree";
-import { formatINR, priceWithGst } from "./catalog";
+import { formatINR, totalPayable } from "./catalog";
 import { getCourse } from "./catalogStore";
 import { paymentReceivedEmail } from "./emails";
 import { discountedFee, type AppliedPromo } from "./enrollment";
@@ -26,7 +26,7 @@ export type PaymentOrder = {
   userId: string;
   courseId: string;
   courseTitle: string;
-  /** Amount in paise, including GST. */
+  /** Amount in paise: everything the learner pays, including GST or the platform fee. */
   amount: number;
   promo?: AppliedPromo;
   /** Whether the promo code is new to this learner and course (so its use must be counted on payment). */
@@ -61,12 +61,14 @@ export async function startCoursePayment(input: {
   courseId: string;
   courseTitle: string;
   price: number;
+  /** Flat fee charged instead of GST (see Course.platformFee). */
+  platformFee?: number;
   promo?: AppliedPromo;
   promoIsNew?: boolean;
   customer: { name: string; email: string; phone: string };
   origin?: string;
 }): Promise<StartedPayment> {
-  const total = priceWithGst(discountedFee(input.price, input.promo?.percent));
+  const total = totalPayable(discountedFee(input.price, input.promo?.percent), input.platformFee);
   const amount = Math.round(total * 100);
   let orderId: string;
   let paymentSessionId: string | undefined;
@@ -184,7 +186,7 @@ export async function fulfilOrder(orderId: string, paymentId?: string): Promise<
       const unlocked = !!course && !!result?.user.assignedCourses.includes(course.id);
       await sendMail({
         to: user.email,
-        ...paymentReceivedEmail(user.firstName, brand, { courseTitle: order.courseTitle, amount: formatINR(order.amount / 100), reference, date, orderId, ...(unlocked ? { courseId: order.courseId } : {}) }),
+        ...paymentReceivedEmail(user.firstName, brand, { courseTitle: order.courseTitle, amount: formatINR(order.amount / 100), reference, date, orderId, taxNote: course?.platformFee === undefined ? "including GST" : `including ${formatINR(course.platformFee)} platform fee`, ...(unlocked ? { courseId: order.courseId } : {}) }),
       }).catch(() => {});
     }
   } catch (e) {

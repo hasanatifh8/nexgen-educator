@@ -2,7 +2,7 @@ import { isProfileComplete } from "@/lib/accounts";
 import Link from "next/link";
 import { Suspense } from "react";
 import { IconCheck, IconClock, IconInfo, IconWallet } from "@/components/Icons";
-import { formatINR, gstOn } from "@/lib/catalog";
+import { chargeOn, formatINR } from "@/lib/catalog";
 import { discountedFee } from "@/lib/enrollment";
 import { PAYMENT_LABEL, fmtDate, paymentRows, type PaymentRow } from "@/lib/learner";
 import type { PaymentStatus } from "@/lib/users";
@@ -123,7 +123,7 @@ async function Payments() {
       <div className="mt-6 flex gap-3 rounded-2xl bg-sky-50 p-5 text-sm text-sky-900 ring-1 ring-sky-100">
         <IconInfo className="mt-0.5 h-5 w-5 shrink-0" />
         <p>
-          Paid courses are a one-time fee per course, plus 18% GST. {onlinePaymentsEnabled() ? "Pay securely online by UPI, card or netbanking and the course unlocks instantly — or, if you prefer, our representative can call you and share the payment details." : "After you enroll, our representative calls you for a short telephonic round and shares the payment details (UPI or bank transfer)."} Once a payment is confirmed, its status updates here.
+          Paid courses are a one-time fee per course, plus 18% GST (BrainMap AI has a flat platform fee and no GST). {onlinePaymentsEnabled() ? "Pay securely online by UPI, card or netbanking and the course unlocks instantly — or, if you prefer, our representative can call you and share the payment details." : "After you enroll, our representative calls you for a short telephonic round and shares the payment details (UPI or bank transfer)."} Once a payment is confirmed, its status updates here.
         </p>
       </div>
       <p className="mt-4 text-sm text-slate-600">
@@ -136,7 +136,8 @@ async function Payments() {
 /** “₹450 + ₹81 GST”, or the discounted fee and the promo code used. */
 function feeBreakdown(r: PaymentRow) {
   const fee = discountedFee(r.course.price, r.promo?.percent);
-  return `${formatINR(fee)} + ${formatINR(gstOn(fee))} GST${r.promo ? ` · ${r.promo.code} (${r.promo.percent}% off)` : ""}`;
+  const charge = chargeOn(fee, r.course.platformFee);
+  return `${formatINR(fee)} + ${formatINR(charge.amount)} ${charge.short}${r.promo ? ` · ${r.promo.code} (${r.promo.percent}% off)` : ""}`;
 }
 
 export default function PaymentsPage() {

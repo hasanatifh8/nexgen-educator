@@ -161,7 +161,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/my-learnin
                 <li key={c.id} className="flex flex-col rounded-xl p-4 ring-1 ring-slate-200">
                   <span className={`h-1.5 w-12 rounded-full bg-gradient-to-r ${CATEGORY_ACCENT[c.category]}`} />
                   <p className="mt-3 font-semibold leading-snug text-navy-900">{c.title}</p>
-                  <p className="mt-1 text-xs text-slate-500">{c.hours} hrs · {priceShort(c.price)}</p>
+                  <p className="mt-1 text-xs text-slate-500">{c.hours} hrs · {priceShort(c.price, c.platformFee)}</p>
                   <div className="mt-auto pt-4">
                     {requested ? (
                       <Pill tone="blue">Request sent — under review</Pill>

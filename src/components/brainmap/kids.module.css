@@ -1,0 +1,74 @@
+/* The BrainMap landing page: chunky outlines and toy-like buttons, for children. Used only on /brainmap. */
+.world {
+  --ink: #0f2a4a;
+  --sun: #ffd43b;
+  --sky: #9bdcff;
+  --mint: #a8f0cf;
+  --pink: #ffc2e0;
+  --cream: #fff9e8;
+  --grape: #6d28d9;
+  /* One rounded, friendly typeface for the whole page. */
+  --font-poppins: var(--font-kids);
+  --font-inter: var(--font-kids);
+  --font-display: var(--font-kids), sans-serif;
+  --font-sans: var(--font-kids), sans-serif;
+  font-family: var(--font-kids), sans-serif;
+  color: var(--ink);
+  overflow-x: clip;
+}
+.pop {
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 7px 0 var(--ink);
+}
+.toy,
+.join :is(a, button):is([class*="btn-primary"], [class*="btn-secondary"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--ink);
+  font-weight: 700;
+  font-size: 1.125rem;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.toy:hover,
+.join :is(a, button):is([class*="btn-primary"], [class*="btn-secondary"]):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--ink);
+}
+.toy:active,
+.join :is(a, button):is([class*="btn-primary"], [class*="btn-secondary"]):active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.join [class*="btn-primary"] {
+  background: #d6156b;
+  color: #fff;
+}
+/* Scalloped edge that drips from the section above (its colour is --from). */
+.drip {
+  height: 26px;
+  background: radial-gradient(circle at 24px 0, var(--from) 20px, var(--ink) 20.5px 23px, transparent 23.5px) 0 0 / 48px 26px repeat-x;
+}
+.dots {
+  background-image: radial-gradient(#0f2a4a1f 2px, transparent 2.5px);
+  background-size: 26px 26px;
+}
+.bob { animation: bob 4s ease-in-out infinite; }
+.wave { transform-origin: 222px 246px; animation: wave 1.6s ease-in-out infinite; }
+.blink { transform-origin: 160px 152px; animation: blink 4.5s infinite; }
+.boing { animation: boing 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.burst { animation: burst 0.7s ease-out both; }
+@keyframes bob { 50% { translate: 0 -12px; } }
+@keyframes wave { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(13deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes boing { 0% { transform: scale(0.85); } 100% { transform: scale(1); } }
+@keyframes burst { from { transform: translate(0, 0) scale(0.2); opacity: 1; } to { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bob, .wave, .blink, .boing { animation: none; }
+  .burst { display: none; }
+}

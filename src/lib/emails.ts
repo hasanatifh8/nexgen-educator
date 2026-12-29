@@ -125,7 +125,7 @@ export function passwordResetEmail(firstName: string, brand: Brand, link: string
 export function paymentReceivedEmail(
   firstName: string,
   brand: Brand,
-  p: { courseTitle: string; amount: string; reference?: string; date: string; orderId?: string; courseId?: string },
+  p: { courseTitle: string; amount: string; reference?: string; date: string; orderId?: string; courseId?: string; taxNote?: string },
 ): Email {
   const { base } = brand;
   // One email after an online payment: the receipt, and the course is already open to learn.
@@ -134,7 +134,7 @@ export function paymentReceivedEmail(
       greeting: `Dear ${firstName},`,
       paragraphs: [
         `Thank you. We have received your payment of ${p.amount} on ${p.date}, and your course is now open. You can start learning right away.`,
-        [`Course: ${p.courseTitle}`, `Amount paid: ${p.amount} (including GST)`, p.reference ? `Payment reference: ${p.reference}` : "", p.orderId ? `Order ID: ${p.orderId}` : ""].filter(Boolean).join("\n"),
+        [`Course: ${p.courseTitle}`, `Amount paid: ${p.amount} (${p.taxNote ?? "including GST"})`, p.reference ? `Payment reference: ${p.reference}` : "", p.orderId ? `Order ID: ${p.orderId}` : ""].filter(Boolean).join("\n"),
         "Please keep this email as your receipt. You can also see all your payments in My Learning → Payments.",
       ],
       button: { label: "Start learning", url: `${base}/courses/${p.courseId}` },

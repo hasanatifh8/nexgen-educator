@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { IconCheck, IconDownload, IconImage, IconX } from "@/components/Icons";
-import { formatINR } from "@/lib/catalog";
+import { priceShort } from "@/lib/catalog";
 import { POSTER_LIMITS, defaultEyebrow, type PosterErrors, type PosterInput } from "@/lib/posters/types";
 import { Field, FormError, inputCls } from "../fields";
 import { createPosterCodeAction, posterCodeStatusAction, savePosterAction, uploadPosterLogoAction } from "./actions";
@@ -237,7 +237,7 @@ export default function PosterEditor({ initial, savedId, courses }: { initial: P
                     <label key={c.id} className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm ring-1 transition ${at >= 0 ? "bg-sky-50 ring-sky-300" : "bg-white ring-slate-200 hover:bg-slate-50"} ${full ? "cursor-not-allowed opacity-50" : ""}`}>
                       <input type="checkbox" checked={at >= 0} disabled={full} onChange={() => toggleCourse(c.id)} className="h-4 w-4 accent-sky-700" />
                       <span className="min-w-0 flex-1 font-medium text-navy-900">{c.title}</span>
-                      <span className="shrink-0 text-xs text-slate-500">{c.price ? `${formatINR(c.price)} + GST` : "Free"}</span>
+                      <span className="shrink-0 text-xs text-slate-500">{priceShort(c.price, c.platformFee)}</span>
                       {at >= 0 && <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-navy-900 text-xs font-bold text-white">{at + 1}</span>}
                     </label>
                   );

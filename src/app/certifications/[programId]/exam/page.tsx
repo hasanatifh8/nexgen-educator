@@ -8,6 +8,7 @@ import PageHeader from "@/components/PageHeader";
 import { IconBadge, IconCheck, IconLock } from "@/components/Icons";
 import { canAccessCourse, examEligibility, isCourseComplete } from "@/lib/access";
 import { activeCourses, coursesFor } from "@/lib/catalog";
+import { BRAINMAP_PROGRAM_ID, BRAINMAP_TEST_PATH } from "@/lib/brainmap/config";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireLearner, requireUser } from "@/lib/dal";
 import { assessmentPath } from "@/lib/roleTracks";
@@ -26,6 +27,7 @@ async function ExamContent({ params }: { params: Params }) {
   if (!program) notFound();
   // Role-Ready Tracks give no certificate: their exam is mock exam 2, inside the track.
   if (program.track) redirect(assessmentPath(program.id));
+  if (program.id === BRAINMAP_PROGRAM_ID) redirect(BRAINMAP_TEST_PATH);
   // The orientation quiz is open before the profile is complete; certification exams need the profile.
   const here = `/certifications/${programId}/exam`;
   const user = program.orientation ? await requireUser(here) : await requireLearner(here);

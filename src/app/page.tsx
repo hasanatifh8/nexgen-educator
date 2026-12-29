@@ -41,6 +41,7 @@ const DOORS = [
     icon: IconSparkles,
     sub: [
       ["School · Classes 6–12", "/students#school"],
+      ["New · BrainMap AI test (up to Class 10)", "/brainmap"],
       ["College · Any degree", "/students#college"],
     ],
   },

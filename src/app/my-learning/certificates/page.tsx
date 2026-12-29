@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import CertificateDownload from "@/components/CertificateDownload";
 import { IconBadge, IconStar, IconTimer } from "@/components/Icons";
 import LinkedInAddButton from "@/components/LinkedInAddButton";
+import { BRAINMAP_REPORT_PATH } from "@/lib/brainmap/config";
 import { examEligibility } from "@/lib/access";
 import { formatCertDate } from "@/lib/certificate/design";
+import { certificateData } from "@/lib/certificate/data";
 import { reviewsByUser } from "@/lib/reviews";
 import { loadLearner } from "../data";
 import { Empty, PageTitle, Panel, Pill, portalSkeleton } from "../ui";
@@ -56,7 +58,7 @@ async function Certificates() {
                   <Pill tone="green">Verified</Pill>
                 </div>
                 <dl className="grid grid-cols-3 divide-x divide-slate-100 border-b border-slate-100 text-center">
-                  <div className="p-4"><dt className="text-xs text-slate-500">Score</dt><dd className="mt-0.5 font-display font-bold text-navy-900">{cert.total ? `${Math.round((cert.score / cert.total) * 100)}%` : "Awarded"}</dd></div>
+                  <div className="p-4"><dt className="text-xs text-slate-500">{cert.brainMap ? "Brain Style" : "Score"}</dt><dd className="mt-0.5 font-display font-bold text-navy-900">{cert.total ? `${Math.round((cert.score / cert.total) * 100)}%` : cert.brainMap ? cert.brainMap.style : "Awarded"}</dd></div>
                   <div className="p-4"><dt className="text-xs text-slate-500">Issued</dt><dd className="mt-0.5 font-display font-bold text-navy-900">{formatCertDate(cert.issuedAt)}</dd></div>
                   <div className="p-4"><dt className="text-xs text-slate-500">Credential ID</dt><dd className="mt-0.5 truncate font-mono text-sm font-bold text-navy-900">{cert.credentialId}</dd></div>
                 </dl>
@@ -65,9 +67,9 @@ async function Certificates() {
                     className="btn-primary w-full"
                     label="Download certificate"
                     settings={settings}
-                    data={{ name: cert.holderName ?? `${user.firstName} ${user.lastName}`, title: cert.programTitle, score: cert.score, total: cert.total, credentialId: cert.credentialId, issuedOn: formatCertDate(cert.issuedAt) }}
+                    data={certificateData(cert, `${user.firstName} ${user.lastName}`)}
                   />
-                  <LinkedInAddButton certificate={cert} settings={settings} className="btn-secondary w-full" />
+                  {cert.brainMap ? <Link href={BRAINMAP_REPORT_PATH} className="btn-secondary w-full">Report card &amp; WhatsApp</Link> : <LinkedInAddButton certificate={cert} settings={settings} className="btn-secondary w-full" />}
                   <Link href={`/verify/${cert.credentialId}`} className="btn-secondary w-full sm:col-span-2">Open public verification page</Link>
                 </div>
                 <ReviewPrompt status={reviews.get(cert.credentialId)?.status} href={`/my-learning/review/${cert.credentialId}`} />

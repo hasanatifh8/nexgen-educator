@@ -159,6 +159,8 @@ export type Course = {
   programId: string;
   /** Course fee in rupees before GST; 0 = free. */
   price: number;
+  /** Set = the learner pays the fee plus this flat amount in rupees, and no GST is added (BrainMap AI). */
+  platformFee?: number;
   /** Hidden from the public site and can't be requested; learners already assigned keep access. */
   disabled?: boolean;
   /**
@@ -393,8 +395,19 @@ export const formatINR = (amount: number) => {
 };
 export const gstOn = (price: number) => Math.round(price * GST_RATE * 100) / 100;
 export const priceWithGst = (price: number) => Math.round((price + gstOn(price)) * 100) / 100;
-/** Compact label for badges: "Free" or "₹450 + GST". */
-export const priceShort = (price: number) => (price === 0 ? "Free" : `${formatINR(price)} + GST`);
+/**
+ * What is added on top of a fee: 18% GST, or the course's flat platform fee when it has one (then no GST at all).
+ * Every page, order and receipt uses this, so the amount shown is always the amount charged.
+ */
+export const chargeOn = (price: number, platformFee?: number) =>
+  platformFee === undefined
+    ? { label: `GST (${Math.round(GST_RATE * 100)}%)`, short: "GST", amount: gstOn(price) }
+    : { label: "Platform fee", short: "platform fee", amount: platformFee };
+/** The full amount a learner pays. */
+export const totalPayable = (price: number, platformFee?: number) => Math.round((price + chargeOn(price, platformFee).amount) * 100) / 100;
+/** Compact label for badges: "Free", "₹450 + GST" or "₹99 + ₹10 platform fee". */
+export const priceShort = (price: number, platformFee?: number) =>
+  price === 0 ? "Free" : platformFee === undefined ? `${formatINR(price)} + GST` : `${formatINR(price)} + ${formatINR(platformFee)} platform fee`;
 /** Full label: "₹450 + 18% GST (₹531 total)". */
 export const priceFull = (price: number) =>
   price === 0 ? "Free" : `${formatINR(price)} + ${Math.round(GST_RATE * 100)}% GST (${formatINR(priceWithGst(price))} total)`;

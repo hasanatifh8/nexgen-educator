@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { isProfileComplete } from "@/lib/accounts";
+import { BRAINMAP_COURSE_ID, brainMapEligibility } from "@/lib/brainmap/config";
 import { cashfreeMode } from "@/lib/cashfree";
 import { getCourse } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
@@ -57,6 +58,10 @@ export async function startOnlinePaymentAction(courseId: string, promoCode: stri
   const [user, course] = await Promise.all([findUserById(session.id), getCourse(String(courseId))]);
   if (!user || !isProfileComplete(user)) return { ok: false, error: "Please complete your profile before paying." };
   if (!course || course.disabled || course.launch || course.price <= 0) return { ok: false, error: "This course is not available for online payment." };
+  if (course.id === BRAINMAP_COURSE_ID) {
+    const eligible = brainMapEligibility(user);
+    if (!eligible.ok) return { ok: false, error: eligible.message };
+  }
   if (user.payments?.[course.id]?.status === "paid" || user.payments?.[course.id]?.status === "waived") {
     return { ok: false, error: "You have already paid for this course." };
   }
@@ -75,7 +80,8 @@ export async function startOnlinePaymentAction(courseId: string, promoCode: stri
   }
 
   const name = `${user.firstName} ${user.lastName}`.trim();
-  const phone = String(user.profile?.phone ?? user.student?.phone ?? "").replace(/\D/g, "").slice(-10);
+  // School students may leave their own number blank; their parent’s number is on the account then.
+  const phone = String(user.profile?.phone || user.student?.phone || user.guardian?.phone || "").replace(/\D/g, "").slice(-10);
   // Cashfree needs a 10-digit mobile number on every order.
   if (provider === "cashfree" && phone.length !== 10) return { ok: false, error: "Please add your 10-digit mobile number to your profile before paying." };
 
@@ -87,6 +93,7 @@ export async function startOnlinePaymentAction(courseId: string, promoCode: stri
         courseId: course.id,
         courseTitle: course.title,
         price: course.price,
+        platformFee: course.platformFee,
         promo,
         promoIsNew,
         customer: { name, email: user.email, phone },

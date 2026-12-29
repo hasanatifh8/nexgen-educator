@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { IconCheck, IconDownload, IconPhone, IconX } from "@/components/Icons";
-import { coursesFor, formatINR, priceWithGst } from "@/lib/catalog";
+import { chargeOn, coursesFor, formatINR, totalPayable } from "@/lib/catalog";
 import { CALL_SLOTS } from "@/lib/enrollment";
 import { PAYMENT_LABEL, learnerFee, paymentRows, resumeStage } from "@/lib/learner";
 import { isCourseComplete } from "@/lib/access";
@@ -105,6 +105,7 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
       id: c.id,
       title: c.title,
       price: c.price,
+      platformFee: c.platformFee,
       disabled: c.disabled,
       lessons: c.modules.reduce((n, m) => n + m.lessons.length, 0),
       done: (user.progress[c.id] ?? []).length,
@@ -162,7 +163,7 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
                     <p className="text-xs text-slate-500">
                       {(() => {
                         const f = learnerFee(user, r.course!);
-                        return f.promo ? `${formatINR(f.total)} incl. GST after promo ${f.promo.code} (${f.promo.percent}% off ${formatINR(priceWithGst(r.course!.price))})` : `${formatINR(f.total)} incl. GST`;
+                        return f.promo ? `${formatINR(f.total)} incl. ${f.charge.short} after promo ${f.promo.code} (${f.promo.percent}% off ${formatINR(totalPayable(r.course!.price, r.course!.platformFee))})` : `${formatINR(f.total)} incl. ${f.charge.short}`;
                       })()} · enrolled {fmtDate(r.at)} · {r.call ? `prefers ${CALL_SLOTS[r.call.slot]}` : "no call time chosen"}
                     </p>
                     {r.call?.note && <p className="mt-1 text-sm text-slate-600">“{r.call.note}”</p>}
@@ -424,7 +425,7 @@ async function UserDetail({ params, searchParams }: { params: P["params"]; searc
                     <div>
                       <p className="text-sm font-semibold text-navy-900">{r.course.title}</p>
                       <p className="text-xs text-slate-500">{r.program?.title}{r.assigned ? "" : " · requested"}</p>
-                      <p className="text-xs text-slate-500">Fee {formatINR(r.amountDue)} incl. GST{r.promo ? ` (promo ${r.promo.code}, ${r.promo.percent}% off)` : ""} · {PAYMENT_LABEL[r.status]}{r.record?.updatedAt ? ` · updated ${fmtDate(r.record.updatedAt)}` : ""}</p>
+                      <p className="text-xs text-slate-500">Fee {formatINR(r.amountDue)} incl. {chargeOn(0, r.course.platformFee).short}{r.promo ? ` (promo ${r.promo.code}, ${r.promo.percent}% off)` : ""} · {PAYMENT_LABEL[r.status]}{r.record?.updatedAt ? ` · updated ${fmtDate(r.record.updatedAt)}` : ""}</p>
                       {(r.record?.method === "razorpay" || r.record?.method === "cashfree") && (
                         <p className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
                           <IconCheck className="h-3.5 w-3.5" /> Paid online via {r.record.method === "cashfree" ? "Cashfree" : "Razorpay"} · {r.record.reference}

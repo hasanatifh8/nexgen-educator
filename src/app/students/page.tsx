@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import CourseProductCard from "@/components/CourseProductCard";
 import { IconArrowRight, IconBadge, IconBook, IconCheck, IconChevronDown, IconShield, IconSparkles } from "@/components/Icons";
 import SiteHeader from "@/components/SiteHeader";
+import BrainMapPromo from "@/components/brainmap/BrainMapPromo";
 import StudentHeroArt from "@/components/students/StudentHeroArt";
 import { audienceOf, type Audience } from "@/lib/catalog";
 import { getPublicCatalog } from "@/lib/catalogStore";
@@ -145,6 +146,11 @@ export default function StudentsPage() {
                   </Suspense>
                 </div>
               </div>
+              {t.id === "school" && (
+                <Suspense fallback={null}>
+                  <BrainMapPromo className="mt-10" />
+                </Suspense>
+              )}
             </div>
           </section>
         ))}

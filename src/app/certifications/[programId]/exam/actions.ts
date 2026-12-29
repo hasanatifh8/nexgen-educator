@@ -2,6 +2,7 @@
 
 import { randomBytes, randomInt } from "node:crypto";
 import { EXAM_ATTEMPT_POLICY as ATTEMPT_POLICY, examEligibility } from "@/lib/access";
+import { BRAINMAP_PROGRAM_ID } from "@/lib/brainmap/config";
 import { getCatalog } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
 import { addressByName, personaliseText, varsFor } from "@/lib/personalise";
@@ -59,6 +60,7 @@ async function loadForUser(programId: string) {
   if (!program) return { error: "This program no longer exists." } as const;
   // Role-Ready Tracks are interview preparation and give no certificate: their exam runs as mock exam 2 in the track.
   if (program.track) return { error: "This track has no certificate exam. Take mock exam 2 from your track page." } as const;
+  if (program.id === BRAINMAP_PROGRAM_ID) return { error: "BrainMap AI has its own test page." } as const;
   // Exam opens only for identity-verified learners who finished every course in the program.
   const eligible = examEligibility(user, program.id, courses);
   if (!eligible.ok) {

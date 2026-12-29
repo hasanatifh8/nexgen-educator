@@ -122,7 +122,7 @@ async function CourseReport({ searchParams }: { searchParams: PageProps<"/admin/
                       <td className="max-w-[340px] py-3 pr-4 pl-5">
                         <Link href={`/admin/reports/courses/${r.course.id}`} className="line-clamp-2 font-semibold text-navy-900 underline decoration-slate-300 underline-offset-2 hover:text-brand-ink hover:decoration-brand-ink">{r.course.title}</Link>
                         <span className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                          <SegmentBadge segment={r.segment} short /> {priceShort(r.course.price)}
+                          <SegmentBadge segment={r.segment} short /> {priceShort(r.course.price, r.course.platformFee)}
                           {r.course.disabled && <span className="rounded bg-slate-100 px-1.5 py-0.5 font-semibold text-slate-600">Retired</span>}
                         </span>
                       </td>

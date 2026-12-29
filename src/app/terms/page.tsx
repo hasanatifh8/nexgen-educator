@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" path="/terms" updated="16 December 2026">
+    <LegalPage title="Terms of Service" path="/terms" updated="30 December 2026">
       <section>
         <p>
           These terms apply when you use nextgeneducator.in, which {ORG.parent.name} runs as {ORG.name} (“we”, “us”). By creating an
@@ -34,6 +34,7 @@ export default function TermsPage() {
         <h2 id="fees">Course fees and payment</h2>
         <ul>
           <li>Registration is free. Each paid course has a one-time fee, shown on the course page, plus 18% GST. There is no subscription.</li>
+          <li>The BrainMap AI test has a one-time fee plus a flat platform fee, both shown before you pay. No GST is added on top.</li>
           <li>You can pay online by UPI, card or net banking through our payment partners, or ask our representative to call you first.</li>
           <li>A paid course unlocks after we receive your payment.</li>
           <li>If a payment fails or you are charged twice, contact us and we will put it right.</li>
@@ -45,6 +46,7 @@ export default function TermsPage() {
         <h2 id="exams">Exams and certificates</h2>
         <ul>
           <li>Exams are timed and taken online. You may attempt an exam up to 3 times in any 24 hours.</li>
+          <li>The BrainMap AI test can be taken once per payment, so that ranks are fair. It is for self-discovery and fun. It is not a medical, psychological or IQ assessment, and “All India Rank” means the rank among students of the same class who have taken this test.</li>
           <li>Exams must be your own work. We may cancel results or withdraw a certificate if we find cheating or impersonation.</li>
           <li>Every certificate has a credential ID and QR code that anyone can check on our <Link href="/verify">verify page</Link>.</li>
           <li>

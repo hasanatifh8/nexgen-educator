@@ -258,7 +258,7 @@ export const monthLabel = (m: string, style: "short" | "long" = "short") =>
 // ---------- Course-wise report ----------
 
 export type CourseReportRow = {
-  course: Pick<Course, "id" | "title" | "price" | "category" | "disabled">;
+  course: Pick<Course, "id" | "title" | "price" | "platformFee" | "category" | "disabled">;
   segment: Segment;
   enrolled: number;
   /** Asked to join, not enrolled yet. */

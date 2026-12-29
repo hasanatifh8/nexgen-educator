@@ -9,6 +9,7 @@ import { courseProgress } from "@/components/learn/progress";
 import { IconArrowRight, IconCheck, IconChevronDown, IconClock } from "@/components/Icons";
 import { audienceOf, type Course } from "@/lib/catalog";
 import { canAccessCourse, readyExamPath } from "@/lib/access";
+import { BRAINMAP_COURSE_ID, BRAINMAP_TEST_PATH } from "@/lib/brainmap/config";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireUser } from "@/lib/dal";
 import { ORIENTATION_COURSE_ID, ORIENTATION_PROGRAM_ID } from "@/lib/orientation";
@@ -63,6 +64,7 @@ function Curriculum({ course, currentId, done }: { course: Course; currentId: st
 
 async function LessonView({ params, searchParams }: { params: P["params"]; searchParams: P["searchParams"] }) {
   const { courseId, lessonId } = await params;
+  if (courseId === BRAINMAP_COURSE_ID) redirect(BRAINMAP_TEST_PATH);
   const { wait } = await searchParams;
   const here = `/courses/${courseId}/learn/${lessonId}`;
   const user = await requireUser(here);

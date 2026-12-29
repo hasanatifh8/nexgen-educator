@@ -46,7 +46,7 @@ async function CourseDetail({ params, searchParams }: { params: PageProps<"/admi
       <Link href="/admin/reports/courses" className="text-sm font-semibold text-brand-ink hover:underline">← Course report</Link>
       <div className="mt-3 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <p className="flex flex-wrap items-center gap-2 text-sm text-slate-500"><SegmentBadge segment={segmentOfCourse(course)} /> {priceShort(course.price)}{course.disabled && " · retired"}</p>
+          <p className="flex flex-wrap items-center gap-2 text-sm text-slate-500"><SegmentBadge segment={segmentOfCourse(course)} /> {priceShort(course.price, course.platformFee)}{course.disabled && " · retired"}</p>
           <h1 className="mt-2 font-display text-2xl font-bold text-navy-900 sm:text-3xl">{course.title}</h1>
         </div>
         <div className="flex flex-wrap gap-2">

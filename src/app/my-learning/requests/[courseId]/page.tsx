@@ -125,7 +125,7 @@ async function RequestSent({ params }: { params: P["params"] }) {
                   <p className="font-semibold text-navy-900">{total} one-time course fee</p>
                   <p className="text-xs text-slate-500">
                     {price.promo && <><span className="line-through">{formatINR(course.price)}</span>{" "}</>}
-                    {formatINR(price.fee)} + {formatINR(price.gst)} GST · payable after the call
+                    {formatINR(price.fee)} + {formatINR(price.charge.amount)} {price.charge.short} · payable after the call
                   </p>
                   {price.promo && <p className="mt-1 text-xs font-semibold text-emerald-700">Promo code {price.promo.code} applied: {price.promo.percent}% off (you save {formatINR(price.discount)})</p>}
                 </div>

@@ -13,6 +13,7 @@ import { canAccessCourse, examEligibility } from "@/lib/access";
 import { trackHubPath } from "@/lib/roleTracks";
 import { GST_RATE, formatINR, launchLabel, priceShort, priceWithGst, signupAsFor, REPLACED_BY } from "@/lib/catalog";
 import { getLaunchInterest } from "@/lib/launchInterest";
+import { BRAINMAP_COURSE_ID, BRAINMAP_PATH } from "@/lib/brainmap/config";
 import { getCatalog, getPublicCatalog } from "@/lib/catalogStore";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, courseLd } from "@/lib/structuredData";
@@ -50,6 +51,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 async function CourseOverview({ params, searchParams }: { params: P["params"]; searchParams: P["searchParams"] }) {
   const { courseId } = await params;
   await connection();
+  if (courseId === BRAINMAP_COURSE_ID) redirect(`${BRAINMAP_PATH}#join`);
   const user = await getCurrentUser();
   const { completed, requested, notify, purchased } = await searchParams;
   const { courses, programs } = await getCatalog();

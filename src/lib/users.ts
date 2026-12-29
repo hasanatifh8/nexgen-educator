@@ -173,6 +173,8 @@ export type EarnedCertificate = {
   awardedBy?: string;
   /** Admin-only reason, e.g. “Completed offline workshop”. Never shown to the public. */
   awardNote?: string;
+  /** BrainMap AI only: the Brain Style, and the class and school printed on the student's own copy. */
+  brainMap?: { style: string; className: string; school: string };
 };
 
 async function readUsers(): Promise<StoredUser[]> {
@@ -394,6 +396,13 @@ export async function markLessonComplete(userId: string, courseId: string, lesso
         await writeUsers(users);
       }
       return done;
+  });
+}
+
+/** Forgets a course's completed lessons (used when a BrainMap AI test is reset). */
+export async function clearLessonProgress(userId: string, courseId: string) {
+  return updateUser(userId, (u) => {
+    delete u.progress[courseId];
   });
 }
 

@@ -1,4 +1,5 @@
 import { audienceOf, type Catalog } from "@/lib/catalog";
+import { BRAINMAP_COURSE_ID, BRAINMAP_PATH, BRAINMAP_QUESTIONS } from "@/lib/brainmap/config";
 import { getCatalog } from "@/lib/catalogStore";
 import { ORG, SITE_URL, absoluteUrl } from "@/lib/organization";
 import { pngRatio, type PosterCourse, type PosterRenderData } from "@/lib/posters/render";
@@ -12,7 +13,7 @@ export function posterCourseOptions({ courses, programs }: Catalog) {
   const orientation = new Set(programs.filter((p) => p.orientation).map((p) => p.id));
   return courses
     .filter((c) => !c.disabled && !orientation.has(c.programId))
-    .map((c) => ({ id: c.id, title: c.title, price: c.price, audience: audienceOf(c.category) }));
+    .map((c) => ({ id: c.id, title: c.title, price: c.price, platformFee: c.platformFee, audience: audienceOf(c.category) }));
 }
 export type PosterCourseOption = ReturnType<typeof posterCourseOptions>[number];
 
@@ -29,7 +30,7 @@ export async function posterRenderData(input: PosterInput): Promise<PosterRender
     const c = courses.find((x) => x.id === id);
     if (!c) return [];
     const card = toProductCard(c, programs.find((p) => p.id === c.programId));
-    return [{ id: c.id, name: card.name, grade: card.grade, level: card.level, certificate: card.certificate, blurb: card.blurb, lessons: card.lessons, hours: card.hours, questions: card.questions, price: card.price, link: absoluteUrl(`/courses/${c.id}`) }];
+    return [{ id: c.id, name: card.name, grade: card.grade, level: card.level, certificate: card.certificate, blurb: card.blurb, ...(c.id === BRAINMAP_COURSE_ID ? { lessons: 0, questions: BRAINMAP_QUESTIONS } : { lessons: card.lessons, questions: card.questions }), hours: card.hours, price: card.price, platformFee: c.platformFee, link: absoluteUrl(c.id === BRAINMAP_COURSE_ID ? BRAINMAP_PATH : `/courses/${c.id}`) }];
   });
   const png = input.logoKey ? await getPosterLogo(input.logoKey) : null;
   return {

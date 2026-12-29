@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { IconSearch } from "@/components/Icons";
-import { allLessons, formatINR, launchLabel, priceShort, priceWithGst } from "@/lib/catalog";
+import { allLessons, formatINR, launchLabel, priceShort, totalPayable } from "@/lib/catalog";
 import { getCatalog } from "@/lib/catalogStore";
 import { isAdminEmail, requireAdmin } from "@/lib/dal";
 import { getLaunchInterest } from "@/lib/launchInterest";
@@ -190,8 +190,8 @@ async function Courses({ searchParams }: { searchParams: PageProps<"/admin/cours
                           <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-100">Free</span>
                         ) : (
                           <>
-                            <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-orange-700 ring-1 ring-orange-100">{priceShort(c.price)}</span>
-                            <span className="mt-1 block text-xs whitespace-nowrap text-slate-500">{formatINR(priceWithGst(c.price))} incl. GST</span>
+                            <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-orange-700 ring-1 ring-orange-100">{priceShort(c.price, c.platformFee)}</span>
+                            <span className="mt-1 block text-xs whitespace-nowrap text-slate-500">{formatINR(totalPayable(c.price, c.platformFee))} {c.platformFee === undefined ? "incl. GST" : "in total"}</span>
                           </>
                         )}
                       </td>

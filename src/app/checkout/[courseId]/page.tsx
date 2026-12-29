@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { IconArrowRight, IconLock, IconShield } from "@/components/Icons";
 import Logo from "@/components/Logo";
 import { allLessons } from "@/lib/catalog";
+import { BRAINMAP_COURSE_ID, BRAINMAP_PATH } from "@/lib/brainmap/config";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireUser } from "@/lib/dal";
 import { activeProvider, onlinePaymentsEnabled, onlinePaymentsTestMode, providerName } from "@/lib/paymentProvider";
@@ -22,6 +23,8 @@ async function Checkout({ params, searchParams }: { params: P["params"]; searchP
   const { courseId } = await params;
   const { edit } = await searchParams;
   await connection();
+  // BrainMap AI is paid for on its own page.
+  if (courseId === BRAINMAP_COURSE_ID) redirect(`${BRAINMAP_PATH}#join`);
   const here = `/checkout/${courseId}`;
   const session = await requireUser(here);
   const { courses, programs } = await getCatalog();

@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Certificate from "@/components/Certificate";
 import { IconAlert, IconCheck, IconShield, IconX } from "@/components/Icons";
 import { formatCertDate } from "@/lib/certificate/design";
+import { certificateData } from "@/lib/certificate/data";
 import { getSettings } from "@/lib/settings";
 import { findCertificate } from "@/lib/users";
 
@@ -68,13 +69,15 @@ async function Result({ params }: { params: P["params"] }) {
         </div>
       </div>
       <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr]">
-        <Certificate data={{ name: holderName, title: cert.programTitle, score: cert.score, total: cert.total, credentialId: cert.credentialId, issuedOn }} settings={settings} />
+        <Certificate data={certificateData(cert, holderName, { publicView: true })} settings={settings} />
         <section className="card p-6">
           <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-navy-900"><IconShield className="h-5 w-5 text-brand-ink" /> Credential details</h2>
           <dl className="mt-3 divide-y divide-slate-100">
             <Row label="Awarded to">{holderName}</Row>
             <Row label="Program">{cert.programTitle}</Row>
-            {cert.total ? (
+            {cert.brainMap ? (
+              <Row label="Brain Style">{cert.brainMap.style}</Row>
+            ) : cert.total ? (
               <Row label="Score">{cert.score}/{cert.total} ({Math.round((cert.score / cert.total) * 100)}%)</Row>
             ) : (
               <Row label="Assessment">Awarded directly by {settings.organizationName}</Row>

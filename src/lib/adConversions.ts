@@ -26,7 +26,7 @@ export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID || "GTM-TVXGT4WZ";
  * Pages where the pixel never loads and no event is recorded: pages for school students (DPDP Act s.9 bars
  * tracking and targeted ads aimed at children), parental consent pages, the signed-in learning area and admin.
  */
-const OFF_PREFIXES = ["/students", "/consent", "/my-learning", "/admin"];
+const OFF_PREFIXES = ["/students", "/brainmap", "/consent", "/my-learning", "/admin"];
 
 export function isAdOffPath(path: string) {
   return OFF_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));

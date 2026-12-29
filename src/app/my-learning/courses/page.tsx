@@ -6,7 +6,8 @@ import CertificateDownload from "@/components/CertificateDownload";
 import LinkedInAddButton from "@/components/LinkedInAddButton";
 import { canAccessCourse, examEligibility, isCourseComplete } from "@/lib/access";
 import { activeCourses, coursesFor } from "@/lib/catalog";
-import { formatCertDate } from "@/lib/certificate/design";
+import { certificateData } from "@/lib/certificate/data";
+import { BRAINMAP_REPORT_PATH } from "@/lib/brainmap/config";
 import { fmtDate } from "@/lib/learner";
 import { CATEGORY_ACCENT } from "@/lib/styles";
 import { loadLearner } from "../data";
@@ -174,10 +175,10 @@ async function Courses() {
                             className="btn-primary w-full"
                             label="Download certificate"
                             settings={settings}
-                            data={{ name: cert.holderName ?? `${user.firstName} ${user.lastName}`, title: cert.programTitle, score: cert.score, total: cert.total, credentialId: cert.credentialId, issuedOn: formatCertDate(cert.issuedAt) }}
+                            data={certificateData(cert, `${user.firstName} ${user.lastName}`)}
                           />
-                          <LinkedInAddButton certificate={cert} settings={settings} className="btn-secondary w-full" />
-                          <Link href={`/verify/${cert.credentialId}`} className="btn-secondary w-full sm:col-span-2">Public verification page — share with employers</Link>
+                          {cert.brainMap ? <Link href={BRAINMAP_REPORT_PATH} className="btn-secondary w-full">Open report card</Link> : <LinkedInAddButton certificate={cert} settings={settings} className="btn-secondary w-full" />}
+                          <Link href={`/verify/${cert.credentialId}`} className="btn-secondary w-full sm:col-span-2">{cert.brainMap ? "Public verification page" : "Public verification page — share with employers"}</Link>
                           <p className="text-xs text-slate-500 sm:col-span-2">Credential ID <span className="font-mono font-semibold text-navy-900">{cert.credentialId}</span>{cert.total ? ` · ${cert.score}/${cert.total}` : ""}</p>
                         </div>
                       ) : eligible && p.exam.questions.length > 0 ? (

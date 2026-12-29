@@ -1,4 +1,5 @@
 import type { Catalog } from "@/lib/catalog";
+import { BRAINMAP_COURSE_ID } from "@/lib/brainmap/config";
 import { appUrl } from "@/lib/mailer";
 import { ORG, OFFICES, PRIMARY_OFFICE, SITE_URL, absoluteUrl } from "@/lib/organization";
 import type { OutreachBrand } from "@/lib/outreach/emailHtml";
@@ -15,7 +16,7 @@ export const courseLink = (courseId: string) => absoluteUrl(LANDING[courseId] ??
 export function outreachCourses({ courses, programs }: Catalog) {
   const orientation = new Set(programs.filter((p) => p.orientation).map((p) => p.id));
   return courses
-    .filter((c) => !c.disabled && !orientation.has(c.programId))
+    .filter((c) => !c.disabled && !orientation.has(c.programId) && c.id !== BRAINMAP_COURSE_ID)
     .map((c) => ({ id: c.id, title: c.title, price: c.price, link: courseLink(c.id) }));
 }
 export type OutreachCourse = ReturnType<typeof outreachCourses>[number];

@@ -1,10 +1,11 @@
+import { BRAINMAP_PROGRAM_ID } from "../brainmap/config";
 import { launchLabel, type Catalog } from "../catalog";
 import type { ProposalProgram, ProposalStats } from "./pdf";
 
 /** Programs as the proposal shows them: public courses only (disabled ones removed), in catalog order. */
 export function proposalPrograms({ programs, courses }: Catalog): ProposalProgram[] {
   return programs
-    .filter((p) => !p.orientation)
+    .filter((p) => !p.orientation && p.id !== BRAINMAP_PROGRAM_ID)
     .map((p) => ({
       id: p.id,
       title: p.title,

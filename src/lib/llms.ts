@@ -80,6 +80,7 @@ function whichPage() {
     `- Free, copy-ready AI prompts (ChatGPT, Gemini, Claude, Copilot) for Indian teachers and students — lesson plans, worksheets, question papers, parent messages, board exam preparation, college study: ${url("/prompts")}`,
     ...PROMPT_COLLECTIONS.map((c) => `  - ${c.h1}: ${url(`/prompts/${c.slug}`)}`),
     `- Free AI courses for teachers from Anthropic (Claude), OpenAI (ChatGPT), Google (Gemini) and Microsoft (Copilot): ${url("/free-ai-learning")}`,
+    `- A fun brain-strength and AI-readiness test for school students up to Class 10: ${url("/brainmap")} — BrainMap AI, 20 questions in 25 minutes, with a Brain Style, a rank within the student’s class, a 2-page report card and a certificate. ₹99 plus a ₹10 platform fee (₹109 in total, no GST added). It is for self-discovery, not a medical, psychological or IQ test.`,
     `- Not sure which course fits: ${url("/find-my-course")} (four quick questions).`,
     "",
   ];

@@ -42,6 +42,7 @@ const COURSE_GROUPS: { title: string; tag: string; tone: string; links: CourseLi
     links: [
       { label: "For school teachers", href: "/teachers", blurb: "Use AI for lesson plans, checking work and everyday teaching", icon: IconBook },
       { label: "For school students", href: "/students#school", blurb: "Classes 6–12: a smart, safe and honest study buddy", icon: IconLightbulb },
+      { label: "BrainMap AI test", href: "/brainmap", blurb: "Up to Class 10: 20 fun questions, your Brain Style and rank", icon: IconSparkles },
     ],
   },
   {
@@ -56,7 +57,7 @@ const COURSE_GROUPS: { title: string; tag: string; tone: string; links: CourseLi
   },
 ];
 
-const COURSE_PATHS = ["/teachers", "/students", "/engineering", "/role-ready"];
+const COURSE_PATHS = ["/teachers", "/students", "/brainmap", "/engineering", "/role-ready"];
 
 export type NavUser = { firstName: string; lastName: string; plan: "free" | "pro"; isAdmin?: boolean } | null;
 

@@ -14,6 +14,7 @@ import { SHIP_AI_COURSE, SHIP_AI_PROGRAM } from "./seed/shipAi";
 import { ROLE_TRACK_COURSES, ROLE_TRACK_PROGRAMS } from "./seed/roleTracks";
 import { AI_COURSE, AI_PROGRAM } from "./seed/roleTracks/aiEngineer";
 import { DA_COURSE, DA_PROGRAM } from "./seed/roleTracks/dataAnalyst";
+import { BRAINMAP_COURSE, BRAINMAP_PROGRAM } from "./seed/brainmap";
 import { SOC_COURSE, SOC_PROGRAM } from "./seed/roleTracks/socAnalyst";
 import { SE_COURSE, SE_PROGRAM } from "./seed/roleTracks/softwareEngineer";
 import { PERSONALISED_STORIES, type ContentEdit } from "./seed/personalisedStories";
@@ -63,6 +64,7 @@ const PACKS: { id: string; programs: Program[]; courses: Course[]; before?: stri
   { id: "teacher-flagship-2026-12", programs: [FLAGSHIP_PROGRAM], courses: [FLAGSHIP_COURSE], before: INTRO_AI_COURSE_ID },
   { id: "role-ready-tracks-2026-12", programs: ROLE_TRACK_PROGRAMS, courses: ROLE_TRACK_COURSES },
   { id: "role-ready-soc-analyst-2026-12", programs: [SOC_PROGRAM], courses: [SOC_COURSE] },
+  { id: "brainmap-ai-2026-12", programs: [BRAINMAP_PROGRAM], courses: [BRAINMAP_COURSE] },
 ];
 
 /** Adds a pack's programs and courses that aren't there yet; courses go just before `pack.before` when it is listed. */
@@ -238,13 +240,14 @@ async function writeCatalog(catalog: Catalog) {
 export const getCatalog = cache(readCatalog);
 
 /**
- * What the public site shows: disabled courses removed, and programs with no course on offer hidden.
+ * What the public course lists show: disabled courses removed, and programs with no course on offer hidden.
+ * BrainMap AI is a test, not a course, so it is left out here and promoted through its own page (/brainmap).
  * Memoized per request.
  */
 export const getPublicCatalog = cache(async (): Promise<Catalog> => {
   const { programs, courses } = await getCatalog();
   // The mandatory orientation is reached from My Learning, never listed or sold.
-  const hidden = new Set(programs.filter((p) => p.orientation).map((p) => p.id));
+  const hidden = new Set(programs.filter((p) => p.orientation || p.id === BRAINMAP_PROGRAM.id).map((p) => p.id));
   const offered = courses.filter((c) => !c.disabled && !hidden.has(c.programId));
   return { programs: programs.filter((p) => !hidden.has(p.id) && offered.some((c) => c.programId === p.id)), courses: offered };
 });

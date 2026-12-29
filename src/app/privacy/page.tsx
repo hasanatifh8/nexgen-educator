@@ -28,7 +28,7 @@ export default function PrivacyPage() {
           <li><strong>Account details:</strong> your name, email address, mobile number, password (stored only as a secure hash), the type of account you choose, your city or town, state and PIN code (no street address), and, if you give them, your school, college or workplace. We use your city, state and PIN code to understand which areas our learners come from.</li>
           <li><strong>Teacher profile:</strong> city, state, highest qualification and years of teaching experience. We do not ask for ID documents, a photo or a CV.</li>
           <li><strong>Student details:</strong> class and school, or programme and college. For learners under 18, the name and email address of a parent or guardian.</li>
-          <li><strong>Learning records:</strong> courses you request or are given, lesson progress, exam attempts, scores and certificates.</li>
+          <li><strong>Learning records:</strong> courses you request or are given, lesson progress, exam attempts, scores and certificates. For the BrainMap AI test, also your answers, skill scores, time taken and rank in your class. Only you and our team can see your report and rank.</li>
           <li><strong>Payments:</strong> the amount, status and reference of each payment. Card, UPI and bank details are entered on our payment partner’s page; we never see or store them.</li>
           <li><strong>Messages:</strong> enquiries, demo requests, support requests and any files you attach to them, and the call time you prefer.</li>
           <li><strong>Guru, the AI course guide:</strong> if you ask Guru a question in a lesson, the questions you type are sent to answer them. We don’t keep your questions or the answers. We store only how many questions you asked each day and how much answering them cost, so we can apply the daily limit.</li>
@@ -69,7 +69,7 @@ export default function PrivacyPage() {
         </ul>
         <p>
           Some of these providers may store data outside India. When a certificate is verified, the verification page shows the holder’s
-          name, the programme, the score and the issue date. It never shows contact details or documents. We may also disclose data
+          name, the programme, the score (or the Brain Style, for BrainMap AI) and the issue date. A student’s class and school are never shown there. It never shows contact details or documents. We may also disclose data
           when the law requires it.
         </p>
       </section>

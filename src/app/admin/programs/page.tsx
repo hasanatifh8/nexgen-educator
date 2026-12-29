@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { coursesFor, formatINR, priceShort, priceWithGst } from "@/lib/catalog";
+import { chargeOn, coursesFor, formatINR, priceShort, totalPayable } from "@/lib/catalog";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireAdmin } from "@/lib/dal";
 import { deleteProgramAction } from "../actions";
@@ -12,6 +12,7 @@ async function Programs({ searchParams }: { searchParams: PageProps<"/admin/prog
   if (!(await requireAdmin("/admin/programs"))) return <AccessDenied />;
   const sp = await searchParams;
   const { programs: allPrograms, courses } = await getCatalog();
+  const feeOf = (programId: string) => courses.find((c) => c.programId === programId && c.platformFee !== undefined)?.platformFee;
   const segParam = one(sp.segment);
   const segment = isSegment(segParam) ? segParam : "all";
   const programs = allPrograms
@@ -63,8 +64,8 @@ async function Programs({ searchParams }: { searchParams: PageProps<"/admin/prog
                       <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-100">Free</span>
                     ) : (
                       <>
-                        <span className="font-semibold text-navy-900">{priceShort(p.price)}</span>
-                        <span className="block text-xs text-slate-500">{formatINR(priceWithGst(p.price))} incl. GST · all courses</span>
+                        <span className="font-semibold text-navy-900">{priceShort(p.price, feeOf(p.id))}</span>
+                        <span className="block text-xs text-slate-500">{formatINR(totalPayable(p.price, feeOf(p.id)))} incl. {chargeOn(0, feeOf(p.id)).short} · all courses</span>
                       </>
                     )}
                   </td>

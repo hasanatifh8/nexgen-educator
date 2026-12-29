@@ -18,6 +18,8 @@ export type CertificateData = {
   total: number;
   credentialId: string;
   issuedOn: string;
+  /** BrainMap AI: shows the Brain Style instead of a mark, and the student's class and school when given. */
+  brainMap?: { style: string; className?: string; school?: string };
   /** Watermark as a sample (home-page diagnostic). */
   sample?: boolean;
 };
@@ -168,6 +170,11 @@ export function certificateLayout(d: CertificateData, s: SiteSettings) {
   const cx = w / 2;
   const pct = d.total ? Math.round((d.score / d.total) * 100) : 0;
   const two = !!s.secondSignatoryName.trim();
+  const bm = d.brainMap;
+  // “Class 7 · Delhi Public School”, on the student's own copy only (the public verify page leaves it out).
+  const classLine = bm ? [bm.className && `Class ${bm.className}`, bm.school].filter(Boolean).join("   ·   ") : "";
+  // The site-wide note is about teaching licences, which makes no sense on a child's certificate.
+  const note = bm ? "BrainMap AI is for fun and self-discovery. It is not an academic, IQ, medical or psychological assessment." : s.certificateNote;
   const text: TextItem[] = [
     { text: s.organizationName || "NextGen Educator", x: 37, y: 25, size: 13, font: "sans", style: "bold", color: C.navy, align: "left" },
     { text: "TRAIN · TEST · CERTIFY", x: 37, y: 29.5, size: 6.5, font: "sans", style: "bold", color: C.muted, align: "left", spacing: 0.6 },
@@ -177,9 +184,10 @@ export function certificateLayout(d: CertificateData, s: SiteSettings) {
     { text: "OF ACHIEVEMENT", x: cx, y: 57, size: 11, font: "sans", style: "bold", color: C.teal, align: "center", spacing: 2.4 },
     { text: "This is proudly presented to", x: cx, y: 72, size: 11, font: "sans", style: "normal", color: C.muted, align: "center" },
     { text: d.name, x: cx, y: 89, size: fitSize(d.name, 34, 18, 200, "serif"), font: "serif", style: "bolditalic", color: C.navy, align: "center" },
-    { text: "for successfully completing the certification program", x: cx, y: 104, size: 11, font: "sans", style: "normal", color: C.ink, align: "center" },
+    ...(classLine ? [{ text: classLine, x: cx, y: 99.5, size: fitSize(classLine, 11, 7, 190, "sans"), font: "sans" as const, style: "bold" as const, color: C.ink, align: "center" as const }] : []),
+    { text: bm ? "for completing the online test" : "for successfully completing the certification program", x: cx, y: classLine ? 106.5 : 104, size: 11, font: "sans", style: "normal", color: C.ink, align: "center" },
     { text: d.title, x: cx, y: 115, size: fitSize(d.title, 19, 12, 220, "sans"), font: "sans", style: "bold", color: C.sky, align: "center" },
-    { text: d.total ? `Score ${d.score}/${d.total} (${pct}%)   ·   Issued ${d.issuedOn}` : `Issued ${d.issuedOn}`, x: cx, y: 125, size: 10, font: "sans", style: "normal", color: C.ink, align: "center" },
+    { text: bm ? `Brain Style: ${bm.style}   ·   Issued ${d.issuedOn}` : d.total ? `Score ${d.score}/${d.total} (${pct}%)   ·   Issued ${d.issuedOn}` : `Issued ${d.issuedOn}`, x: cx, y: 125, size: 10, font: "sans", style: "normal", color: C.ink, align: "center" },
     // Issuer block: a scannable barcode of the credential ID instead of a handwritten signature
     { text: d.credentialId, x: 62, y: 161.5, size: 7, font: "sans", style: "bold", color: C.navy, align: "center", spacing: 0.9 },
     { text: s.signatoryName, x: 62, y: 168, size: 9, font: "sans", style: "bold", color: C.navy, align: "center" },
@@ -193,7 +201,7 @@ export function certificateLayout(d: CertificateData, s: SiteSettings) {
       : []),
     // QR caption
     { text: "SCAN TO VERIFY", x: QR_BOX.x + QR_BOX.size / 2, y: QR_BOX.y + QR_BOX.size + 5, size: 6.5, font: "sans", style: "bold", color: C.navy, align: "center", spacing: 0.5 },
-    ...(s.certificateNote ? [{ text: s.certificateNote, x: cx, y: 191, size: 6.5, font: "sans" as const, style: "normal" as const, color: C.muted, align: "center" as const }] : []),
+    ...(note ? [{ text: note, x: cx, y: 191, size: 6.5, font: "sans" as const, style: "normal" as const, color: C.muted, align: "center" as const }] : []),
   ];
   const lines: Line[] = [
     { x1: cx - 60, x2: cx + 60, y: 94, color: C.gold, width: 0.35 },
