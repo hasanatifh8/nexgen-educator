@@ -9,7 +9,7 @@ import { IconArrowRight } from "@/components/Icons";
 import TrackConversion from "@/components/TrackConversion";
 
 const input =
-  "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-sky-100";
+  "mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-3.5 text-base text-navy-900 outline-none transition placeholder:text-slate-400 focus:border-navy-700 focus:ring-4 focus:ring-sky-100";
 
 export default function LoginForm() {
   const [state, formAction, pending] = useActionState<LoginState, FormData>(login, {});
@@ -54,26 +54,30 @@ export default function LoginForm() {
           </p>
         )}
         <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-navy-900">Email</label>
+          <label htmlFor="email" className="block text-base font-medium text-navy-900">Email <span className="text-slate-500" aria-hidden="true">*</span></label>
           <input id="email" name="email" type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="email" required maxLength={254} defaultValue={state.email} placeholder="you@example.com" className={input} />
         </div>
         <div>
-          <div className="flex items-center justify-between">
-            <label htmlFor="password" className="block text-sm font-semibold text-navy-900">Password</label>
-            <Link href="/forgot-password" className="-my-2 py-2 text-sm font-semibold text-brand-ink hover:underline sm:text-xs">Forgot password?</Link>
-          </div>
+          <label htmlFor="password" className="block text-base font-medium text-navy-900">Password <span className="text-slate-500" aria-hidden="true">*</span></label>
           <PasswordInput id="password" name="password" autoComplete="current-password" required maxLength={128} className={input} />
+          <div className="mt-3 text-right">
+            <Link href="/forgot-password" className="-my-2 inline-block py-2 text-base font-medium text-brand-ink hover:underline">Forgot or reset password</Link>
+          </div>
         </div>
-        <button type="submit" disabled={pending} className="btn-primary w-full py-3 text-base">
-          {pending ? "Signing in…" : <>Log In <IconArrowRight className="h-4 w-4" /></>}
+        <button
+          type="submit"
+          disabled={pending}
+          className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-8 text-lg font-semibold text-white transition-colors hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:min-w-56"
+        >
+          {pending ? "Logging in…" : <>Log in <IconArrowRight className="h-5 w-5" /></>}
         </button>
-        <p className="text-center text-sm text-slate-600">
-          New to NextGen Educator?{" "}
-          <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="font-semibold text-brand-ink hover:underline">
-            Create a free account
-          </Link>
-        </p>
       </form>
+      <p className="mt-12 rounded-lg bg-slate-100 px-6 py-7 text-lg text-slate-700">
+        Don’t have an account?{" "}
+        <Link href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"} className="font-bold whitespace-nowrap text-accent-strong hover:underline">
+          Sign up free
+        </Link>
+      </p>
     </>
   );
 }
