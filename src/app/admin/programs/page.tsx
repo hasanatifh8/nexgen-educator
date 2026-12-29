@@ -54,7 +54,7 @@ async function Programs({ searchParams }: { searchParams: PageProps<"/admin/prog
                     <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500"><SegmentBadge segment={segmentOfCourse(p)} short /> {p.category} · {p.level}</p>
                     {p.orientation && (
                       <p className="mt-1 inline-flex rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-accent-strong ring-1 ring-orange-200">
-                        Mandatory orientation · no certificate · hidden from the public catalog
+                        Mandatory for teachers only · no certificate · hidden from the public catalog
                       </p>
                     )}
                   </td>

@@ -26,6 +26,7 @@ async function Progress({ searchParams }: { searchParams: PageProps<"/admin/prog
   const rows = applyFilters(all, f);
   const learners = new Set(all.map((r) => r.userId)).size;
   const orientationPassed = all.filter((r) => r.orientation && r.exam === "passed").length;
+  const teachers = all.filter((r) => r.orientation).length;
   const regular = all.filter((r) => !r.orientation);
   const filterQs = new URLSearchParams(Object.entries(f).filter(([, v]) => v) as [string, string][]).toString();
   const exportHref = `/admin/progress/export?${filterQs}`;
@@ -34,7 +35,7 @@ async function Progress({ searchParams }: { searchParams: PageProps<"/admin/prog
 
   const tiles = [
     { label: "Learners", value: learners, sub: "with at least one course", icon: IconUsers, tone: "bg-sky-50 text-brand-ink" },
-    { label: "Orientation passed", value: `${orientationPassed}/${learners}`, sub: "mandatory first step", icon: IconCheck, tone: "bg-orange-50 text-accent-strong" },
+    { label: "Orientation passed", value: `${orientationPassed}/${teachers}`, sub: "mandatory for teachers", icon: IconCheck, tone: "bg-orange-50 text-accent-strong" },
     { label: "Courses completed", value: regular.filter((r) => r.status === "completed").length, sub: `${regular.filter((r) => r.status === "in-progress").length} in progress`, icon: IconBook, tone: "bg-violet-50 text-violet-600" },
     { label: "Exams passed", value: regular.filter((r) => r.exam === "passed").length, sub: `${regular.filter((r) => r.exam === "failed").length} attempted, not passed yet`, icon: IconTimer, tone: "bg-emerald-50 text-emerald-600" },
     { label: "Certificates", value: new Set(regular.filter((r) => r.credentialId).map((r) => r.credentialId)).size, sub: "issued", icon: IconBadge, tone: "bg-amber-50 text-amber-600" },
@@ -75,7 +76,7 @@ async function Progress({ searchParams }: { searchParams: PageProps<"/admin/prog
               <tr key={s.courseId}>
                 <td className="px-5 py-3">
                   <Link href={`/admin/progress?course=${s.courseId}`} className="font-semibold text-navy-900 hover:text-brand-ink">{s.title}</Link>
-                  {s.orientation && <span className="ml-2 rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-accent-strong ring-1 ring-orange-200">Mandatory</span>}
+                  {s.orientation && <span className="ml-2 rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-accent-strong ring-1 ring-orange-200">Teachers only</span>}
                 </td>
                 <td className="px-3 py-3 text-right tabular-nums">{s.learners}</td>
                 <td className="px-3 py-3 text-right tabular-nums">{s.started}</td>

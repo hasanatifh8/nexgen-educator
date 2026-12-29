@@ -18,14 +18,15 @@ export type AccessUser = {
   accountType?: AccountType;
 };
 
+/** Anyone who isn’t a teacher: school and college students, engineers and job seekers. No type = an early teacher account. */
 const isStudentUser = (u: AccessUser) => !!u.accountType && u.accountType !== "teacher";
 
 export const orientationPassed = (user: AccessUser) => user.isAdmin === true || (user.orientationPassed ?? hasPassedOrientation(user.examAttempts));
 
 /** Learners open course material only when their profile is complete and an admin assigned the course. */
 export function canAccessCourse(user: AccessUser, courseId: string) {
-  // The mandatory orientation is open to every signed-in learner, even before the profile is complete.
-  if (courseId === ORIENTATION_COURSE_ID) return true;
+  // The orientation is mandatory for teachers only, and open to them even before the profile is complete.
+  if (courseId === ORIENTATION_COURSE_ID) return user.isAdmin === true || !isStudentUser(user);
   return user.isAdmin === true || (user.profileComplete && user.assignedCourses.includes(courseId));
 }
 

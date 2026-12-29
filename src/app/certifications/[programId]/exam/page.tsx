@@ -6,7 +6,7 @@ import SiteHeader from "@/components/SiteHeader";
 import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import { IconBadge, IconCheck, IconLock } from "@/components/Icons";
-import { examEligibility, isCourseComplete } from "@/lib/access";
+import { canAccessCourse, examEligibility, isCourseComplete } from "@/lib/access";
 import { activeCourses, coursesFor } from "@/lib/catalog";
 import { getCatalog } from "@/lib/catalogStore";
 import { requireLearner, requireUser } from "@/lib/dal";
@@ -29,6 +29,8 @@ async function ExamContent({ params }: { params: Params }) {
   // The orientation quiz is open before the profile is complete; certification exams need the profile.
   const here = `/certifications/${programId}/exam`;
   const user = program.orientation ? await requireUser(here) : await requireLearner(here);
+  // The orientation quiz is for teachers only.
+  if (program.orientation && !canAccessCourse(user, ORIENTATION_COURSE_ID)) redirect("/my-learning");
   if (!program.exam.questions.length) redirect("/my-learning/courses#programs");
   const eligible = examEligibility(user, program.id, courses);
 

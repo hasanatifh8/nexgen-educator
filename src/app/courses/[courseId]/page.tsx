@@ -67,6 +67,8 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
   // The mandatory orientation has no sales page: go straight to the next lesson, or to its quiz when done.
   if (program.orientation) {
     if (!user) redirect(`/register?as=${signupAsFor(course.category)}&next=${encodeURIComponent(`/courses/${course.id}`)}`);
+    // It is mandatory for teachers only; students, engineers and job seekers never see it.
+    if (!canAccessCourse(user, course.id)) redirect("/my-learning");
     const p = courseProgress(course, user.progress[course.id]);
     redirect(p.total > 0 && p.count === p.total ? `/certifications/${program.id}/exam` : `/courses/${course.id}/learn/${(p.next ?? p.lessons[0]).id}`);
   }

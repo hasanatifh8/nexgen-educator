@@ -1,3 +1,4 @@
+import { isStudent } from "./accounts";
 import { allLessons, type Catalog } from "./catalog";
 import { isAdminEmail } from "./dal";
 import type { StoredUser } from "./users";
@@ -42,6 +43,8 @@ export function progressRows(users: StoredUser[], { programs, courses }: Catalog
       if (!program) continue;
       const assigned = u.assignedCourses.includes(c.id);
       const started = (u.progress[c.id]?.length ?? 0) > 0;
+      // The orientation is mandatory for teachers only, so it is listed only for them.
+      if (program.orientation && isStudent(u)) continue;
       if (!assigned && !started && !program.orientation) continue;
 
       const lessons = allLessons(c).map((l) => l.id);
