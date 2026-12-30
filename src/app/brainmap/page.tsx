@@ -15,7 +15,7 @@ import SkillsTable from "@/components/brainmap/SkillsTable";
 import k from "@/components/brainmap/kids.module.css";
 import { THINGS, type Thing } from "@/lib/brainmap/art";
 import {
-  BRAINMAP_COURSE_ID, BRAINMAP_MINUTES, BRAINMAP_NAME, BRAINMAP_PATH, BRAINMAP_PLATFORM_FEE, BRAINMAP_PRICE, BRAINMAP_QUESTIONS, BRAINMAP_REPORT_PATH, BRAINMAP_TAGLINE, BRAINMAP_TEST_PATH, PARTS, SKILLS, SKILL_IDS, brainMapEligibility, type PartId,
+  BRAINMAP_CLOSED_TEXT, BRAINMAP_COURSE_ID, BRAINMAP_LAST_DAY, BRAINMAP_MINUTES, BRAINMAP_NAME, BRAINMAP_PATH, BRAINMAP_PLATFORM_FEE, BRAINMAP_PRICE, BRAINMAP_QUESTIONS, BRAINMAP_RANK_DAY, BRAINMAP_REPORT_PATH, BRAINMAP_TAGLINE, BRAINMAP_TEST_PATH, PARTS, SKILLS, SKILL_IDS, brainMapClosed, brainMapEligibility, ranksOut, type PartId,
 } from "@/lib/brainmap/config";
 import { PERCENTILE_FROM } from "@/lib/brainmap/report";
 import { getAttempt, isOver } from "@/lib/brainmap/store";
@@ -29,7 +29,7 @@ import { findUserById } from "@/lib/users";
 
 export const metadata: Metadata = pageMetadata({
   title: "BrainMap AI: Brain-Strength & AI-Readiness Test (Up to Class 10)",
-  description: "A fun online test for school students up to Class 10: 20 puzzle-style questions in 25 minutes. Find your Brain Style, your All India Rank in your class, a 2-page report card, a study plan using AI and a QR certificate.",
+  description: "A fun online test for school students up to Class 10: 20 puzzle-style questions in 25 minutes. Find your Brain Style, your All India Rank in your class, a 2-page report card, a study plan using AI and a QR certificate. Open till 10 February 2027.",
   path: BRAINMAP_PATH,
 });
 
@@ -39,8 +39,9 @@ const REPORT = ["Your Brain Style", "5 skill bars", "3 study tips", "2 ready-to-
 
 const FAQ: [string, string][] = [
   ["Is there anything to study first?", "No. There is no syllabus. The questions are puzzles and small real-life mysteries, so the best preparation is a good night’s sleep."],
+  ["When can I take the test, and when do ranks come out?", `You can join and take the test on any day till ${BRAINMAP_LAST_DAY}. If you join, please take it by that date, because it closes at the end of the day. Your report card and certificate are ready as soon as you finish. All India Ranks come out on ${BRAINMAP_RANK_DAY}: log in on that day and open your report.`],
   ["Who can take it?", "School students up to Class 10. Accounts on this site start at Class 6. If you are under 18, your parent approves your account by email first."],
-  ["What does All India Rank mean here?", `It is your rank among all the students of your class who have taken BrainMap AI on this site. More points rank higher, and if points are equal, the faster student does. Ranks move as more students join. A percentile appears once ${PERCENTILE_FROM} students of your class have finished.`],
+  ["What does All India Rank mean here?", `It is your rank among all the students of your class who have taken BrainMap AI on this site. More points rank higher, and if points are equal, the faster student does. Ranks come out on ${BRAINMAP_RANK_DAY}, after the test has closed, so that everyone is compared fairly. The top 10% see their exact rank. If fewer than ${PERCENTILE_FROM} students of your class take part, we show no percentile.`],
   ["Can I take it again?", "Each payment covers one attempt, so that ranks stay fair. If your internet or power fails, open the test again within the 25 minutes and carry on. Your answers are saved as you go."],
   ["Is this an IQ or medical test?", "No. It is a fun way to notice how you like to think and to pick up study ideas. It does not measure intelligence and it is not a medical or psychological assessment."],
   ["What do you do with my answers?", "We use them to make your report and rank. Only you and our team can see them. We don’t publish a list of ranks, and we show no ads on these pages."],
@@ -60,16 +61,18 @@ async function JoinCard() {
     </div>
   );
 
+  const closed = brainMapClosed();
   if (session && user) {
     const owns = session.isAdmin || session.assignedCourses.includes(BRAINMAP_COURSE_ID);
     if (owns) {
       const attempt = await getAttempt(session.id);
       if (attempt && isOver(attempt)) {
-        return go("Your BrainMap is ready", "Open your rank, report card and certificate.", BRAINMAP_REPORT_PATH, "Open my report",
+        return go("Your BrainMap is ready", ranksOut() ? "Ranks are out! Open your result, report card and certificate." : `Open your report card and certificate. Ranks come out on ${BRAINMAP_RANK_DAY}.`, BRAINMAP_REPORT_PATH, "Open my report",
           session.isAdmin ? <Link href={BRAINMAP_TEST_PATH} className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-brand-ink hover:underline">Admin: preview the test again</Link> : undefined);
       }
       if (attempt) return go("Your test is running", "The clock is still ticking. Carry on from where you stopped.", BRAINMAP_TEST_PATH, "Carry on");
-      return go(`Hello, ${session.firstName}!`, "Your test is unlocked. Pick a quiet time: you need 25 minutes and can take it once.", BRAINMAP_TEST_PATH, session.isAdmin ? "Preview the test" : "Go to the test");
+      if (closed && !session.isAdmin) return go("The test has closed", `${BRAINMAP_CLOSED_TEXT} If you paid but could not take it, please write to us.`, "/support", "Contact us");
+      return go(`Hello, ${session.firstName}!`, `Your test is unlocked. Take it by ${BRAINMAP_LAST_DAY}. Pick a quiet time: you need 25 minutes and can take it once.`, BRAINMAP_TEST_PATH, session.isAdmin ? "Preview the test" : "Go to the test");
     }
   }
   if (!course || course.disabled || course.launch) {
@@ -80,11 +83,20 @@ async function JoinCard() {
       </div>
     );
   }
+  if (closed) {
+    return (
+      <div>
+        <p className="font-display text-2xl font-bold text-navy-900">The test has closed</p>
+        <p className="mt-1.5 text-slate-600">{BRAINMAP_CLOSED_TEXT} {ranksOut() ? "Ranks are out." : `Ranks come out on ${BRAINMAP_RANK_DAY}.`} If you took the test, log in to open your report.</p>
+        <Link href={session ? "/students#school" : `/login?next=${encodeURIComponent(BRAINMAP_REPORT_PATH)}`} className="btn-secondary mt-6 w-full">{session ? "See courses for school students" : "Log in"}</Link>
+      </div>
+    );
+  }
   const fees = <div className="mt-5"><FeeLines price={course.price} platformFee={course.platformFee} /></div>;
   if (!session || !user) {
     return (
       <>
-        {go("Join BrainMap AI", "One payment, one attempt. No subscription.", `/register?as=school&next=${encodeURIComponent(`${BRAINMAP_PATH}#join`)}`, "Sign up as a school student", fees)}
+        {go("Join BrainMap AI", `One payment, one attempt. Take the test by ${BRAINMAP_LAST_DAY}.`, `/register?as=school&next=${encodeURIComponent(`${BRAINMAP_PATH}#join`)}`, "Sign up as a school student", fees)}
         <Link href={`/login?next=${encodeURIComponent(`${BRAINMAP_PATH}#join`)}`} className="btn-secondary mt-3 w-full">I already have an account</Link>
       </>
     );
@@ -105,7 +117,7 @@ async function JoinCard() {
   return (
     <div>
       <p className="font-display text-2xl font-bold text-navy-900">Join BrainMap AI</p>
-      <p className="mt-1.5 mb-5 text-slate-600">One payment, one attempt. The test unlocks as soon as you pay.</p>
+      <p className="mt-1.5 mb-5 text-slate-600">One payment, one attempt. The test unlocks as soon as you pay. Take it by {BRAINMAP_LAST_DAY}.</p>
       <PayBox price={course.price} platformFee={course.platformFee} providerName={providerName(provider)} testMode={onlinePaymentsTestMode()} savedPromo={user.promos?.[BRAINMAP_COURSE_ID]} />
     </div>
   );
@@ -209,6 +221,11 @@ export default function BrainMapPage() {
                 <a href="#join" className={`${k.toy} bg-white px-7`}>Take the test for ₹{BRAINMAP_PRICE}</a>
               </div>
               <p className="mt-5 text-lg leading-snug font-semibold">₹{BRAINMAP_PRICE} + ₹{BRAINMAP_PLATFORM_FEE} platform fee. No GST added, no other charges.</p>
+              <dl className="mt-6 grid max-w-xl grid-cols-2 gap-3 sm:gap-4">
+                {[["Test open till", BRAINMAP_LAST_DAY, "bg-white"], ["Ranks come out on", BRAINMAP_RANK_DAY, "bg-[var(--mint)]"]].map(([t, d, bg]) => (
+                  <div key={t} className={`rounded-2xl border-[3px] border-[#0f2a4a] px-4 py-2.5 ${bg}`}><dt className="font-semibold">{t}</dt><dd className="text-xl leading-tight font-extrabold sm:text-2xl">{d}</dd></div>
+                ))}
+              </dl>
             </div>
           </div>
         </section>
@@ -255,12 +272,12 @@ export default function BrainMapPage() {
           <Drip from="#fff" />
           <div className={`${wrap} pt-10 pb-20 lg:pb-28`}>
             <h2 className={h2}>What every student gets</h2>
-            <p className={lede}>All of this is ready as soon as you finish.</p>
+            <p className={lede}>Your report card and certificate are ready as soon as you finish. Ranks come out on {BRAINMAP_RANK_DAY}.</p>
             <div className="mt-12 grid items-start gap-10 md:grid-cols-2 lg:grid-cols-[1fr_1.25fr_1fr] lg:gap-7">
               <div className={`${k.pop} bg-white p-6 lg:mt-10 lg:-rotate-2`}>
                 <MedalArt />
                 <h3 className="mt-4 text-2xl leading-tight font-extrabold">All India Rank &amp; Percentile</h3>
-                <p className="mt-2 text-lg leading-snug font-medium">You are ranked only with your own class. The top 10% see their exact rank. Everyone else gets a strength badge.</p>
+                <p className="mt-2 text-lg leading-snug font-medium">Out on {BRAINMAP_RANK_DAY}. You are ranked only with your own class. The top 10% see their exact rank. Everyone else gets a strength badge.</p>
               </div>
               <div className="md:row-span-2 lg:row-span-1">
                 <StyleCard />

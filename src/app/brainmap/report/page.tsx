@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
-import { BRAINMAP_CERT_TITLE, BRAINMAP_PATH, BRAINMAP_PROGRAM_ID, BRAINMAP_REPORT_PATH, BRAINMAP_TEST_PATH } from "@/lib/brainmap/config";
+import { BRAINMAP_CERT_TITLE, BRAINMAP_PATH, BRAINMAP_PROGRAM_ID, BRAINMAP_REPORT_PATH, BRAINMAP_TEST_PATH, ranksOut } from "@/lib/brainmap/config";
 import { reportFor, standingOf } from "@/lib/brainmap/report";
 import { finishAttempt, getAttempt, isOver, listResults, resultOf } from "@/lib/brainmap/store";
 import { certificateData } from "@/lib/certificate/data";
@@ -38,7 +38,7 @@ async function Report() {
       student={{ name: earned?.holderName ?? name, className: result.className, school: result.school, date }}
       report={report}
       score={{ points: result.points, max: result.maxPoints, correct: result.correct }}
-      standing={standingOf(result, all)}
+      standing={standingOf(result, all, ranksOut())}
       certificate={cert}
       settings={settings}
     />

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
-import { BRAINMAP_COURSE_ID, BRAINMAP_PATH, BRAINMAP_REPORT_PATH, BRAINMAP_TEST_PATH, brainMapEligibility } from "@/lib/brainmap/config";
+import { BRAINMAP_CLOSED_TEXT, BRAINMAP_COURSE_ID, BRAINMAP_PATH, BRAINMAP_REPORT_PATH, BRAINMAP_TEST_PATH, brainMapClosed, brainMapEligibility } from "@/lib/brainmap/config";
 import { getAttempt, isOver } from "@/lib/brainmap/store";
 import { requireLearner } from "@/lib/dal";
 import { findUserById } from "@/lib/users";
@@ -18,11 +18,12 @@ async function Test() {
   const [attempt, record] = await Promise.all([getAttempt(user.id), findUserById(user.id)]);
   if (attempt && isOver(attempt) && !user.isAdmin) redirect(BRAINMAP_REPORT_PATH);
   const eligible = record ? brainMapEligibility(record) : { ok: false as const, message: "Please log in again." };
-  if (!attempt && !user.isAdmin && !eligible.ok) {
+  const closed = brainMapClosed();
+  if (!attempt && !user.isAdmin && (closed || !eligible.ok)) {
     return (
       <div className="card mx-auto max-w-xl p-8 text-center">
-        <h1 className="font-display text-2xl font-bold text-navy-900">This test isn’t for your account</h1>
-        <p className="mt-2 text-slate-600">{eligible.message}</p>
+        <h1 className="font-display text-2xl font-bold text-navy-900">{closed ? "The test has closed" : "This test isn’t for your account"}</h1>
+        <p className="mt-2 text-slate-600">{closed ? `${BRAINMAP_CLOSED_TEXT} If you paid but could not take it, please write to us.` : !eligible.ok && eligible.message}</p>
         <Link href="/support" className="btn-secondary mt-6">Contact support</Link>
       </div>
     );

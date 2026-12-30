@@ -19,6 +19,18 @@ export const BRAINMAP_REPORT_PATH = "/brainmap/report";
 export const BRAINMAP_PRICE = 99;
 export const BRAINMAP_PLATFORM_FEE = 10;
 
+/**
+ * This round's dates, in Indian time. Joining and starting stop when the last day ends; a test already running may
+ * finish its 25 minutes. Nobody sees a rank before the rank day. Change all four lines together for a new round.
+ */
+const CLOSES_AT = Date.parse("2027-02-11T00:00:00+05:30");
+const RANKS_AT = Date.parse("2027-02-15T00:00:00+05:30");
+export const BRAINMAP_LAST_DAY = "10 February 2027";
+export const BRAINMAP_RANK_DAY = "15 February 2027";
+export const brainMapClosed = (now = Date.now()) => now >= CLOSES_AT;
+export const ranksOut = (now = Date.now()) => now >= RANKS_AT;
+export const BRAINMAP_CLOSED_TEXT = `BrainMap AI closed on ${BRAINMAP_LAST_DAY}.`;
+
 export const BRAINMAP_MINUTES = 25;
 export const BRAINMAP_QUESTIONS = 20;
 

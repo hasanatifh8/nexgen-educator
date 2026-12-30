@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Certificate, { useEffectiveSettings } from "@/components/Certificate";
 import CertificateDownload from "@/components/CertificateDownload";
 import { IconCheck, IconDownload, IconHome, IconLightbulb, IconSparkles, IconStar } from "@/components/Icons";
-import { PERCENTILE_FROM, type Report, type Standing } from "@/lib/brainmap/report";
+import { type Report, type Standing } from "@/lib/brainmap/report";
 import type { ReportPdfInput } from "@/lib/brainmap/reportPdf";
 import type { CertificateData } from "@/lib/certificate/design";
 import { verifyUrl, type SiteSettings } from "@/lib/siteSettings";
@@ -23,12 +23,12 @@ const count = (n: number) => n.toLocaleString("en-IN");
 /** Rank for the top of the class, otherwise a badge: what the page and the PDF both say. */
 export function standingText(s: Standing | null, badge: string) {
   if (!s) return { big: badge, label: "Strength badge", small: "Admin preview: not ranked." };
-  const among = `${count(s.of)} Class ${s.className} ${s.of === 1 ? "student" : "students"} so far`;
-  const pct = s.percentile !== undefined ? `Percentile ${s.percentile}: ahead of ${s.percentile}% of Class ${s.className} students who have taken this test. ` : "";
-  const later = s.early ? `Percentiles begin once ${PERCENTILE_FROM} students of your class have finished.` : "Ranks move as more students join.";
+  if (s.pending !== undefined) return { big: s.pending, label: "Your All India Rank comes out on", small: `Your strength badge today: ${badge}. Open this page again on ${s.pending} to see your result.` };
+  const among = `${count(s.of)} Class ${s.className} ${s.of === 1 ? "student" : "students"} who took this test`;
+  const pct = s.percentile !== undefined ? ` Percentile ${s.percentile}: ahead of ${s.percentile}% of the others.` : "";
   return s.rank
-    ? { big: `Rank ${count(s.rank)}`, label: "All India Rank", small: `Among ${among}. ${pct}${later}` }
-    : { big: badge, label: "Your strength badge", small: `Earned among ${among}. ${pct}${s.early ? later : ""}`.trim() };
+    ? { big: `Rank ${count(s.rank)}`, label: "All India Rank", small: `Among ${among}.${pct}` }
+    : { big: badge, label: "Your strength badge", small: `Earned among ${among}.${pct}` };
 }
 
 export default function ReportView({ student, report, score, standing, certificate, settings }: Props) {

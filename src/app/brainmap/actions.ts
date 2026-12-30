@@ -1,6 +1,6 @@
 "use server";
 
-import { BRAINMAP_COURSE_ID, brainMapEligibility, type TestQuestion } from "@/lib/brainmap/config";
+import { BRAINMAP_CLOSED_TEXT, BRAINMAP_COURSE_ID, brainMapClosed, brainMapEligibility, type TestQuestion } from "@/lib/brainmap/config";
 import { finishAttempt, getAttempt, isOver, openAttempt, questionsFor, resetAttempt, saveAnswers, type Answers } from "@/lib/brainmap/store";
 import { getCurrentUser } from "@/lib/dal";
 import { hit } from "@/lib/rateLimit";
@@ -32,6 +32,7 @@ export async function startBrainMap(): Promise<StartResult> {
   }
   if (!attempt) {
     // Checked only for a new attempt: moving up a class must not lock anyone out of a test they already started.
+    if (!session.isAdmin && brainMapClosed()) return { ok: false, error: BRAINMAP_CLOSED_TEXT };
     const eligible = brainMapEligibility(user);
     if (!session.isAdmin && !eligible.ok) return { ok: false, error: eligible.message };
     attempt = await openAttempt({ userId: user.id, className: session.isAdmin ? "8" : user.student!.className!, school: user.student?.school ?? "", ranked: !session.isAdmin });

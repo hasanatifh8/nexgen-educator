@@ -1,3 +1,4 @@
+import { BRAINMAP_LAST_DAY, BRAINMAP_RANK_DAY } from "@/lib/brainmap/config";
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage, { LegalContact } from "@/components/LegalPage";
@@ -46,7 +47,7 @@ export default function TermsPage() {
         <h2 id="exams">Exams and certificates</h2>
         <ul>
           <li>Exams are timed and taken online. You may attempt an exam up to 3 times in any 24 hours.</li>
-          <li>The BrainMap AI test can be taken once per payment, so that ranks are fair. It is for self-discovery and fun. It is not a medical, psychological or IQ assessment, and “All India Rank” means the rank among students of the same class who have taken this test.</li>
+          <li>The BrainMap AI test can be taken once per payment, so that ranks are fair. It can be taken till {BRAINMAP_LAST_DAY}, and ranks are shown in each student’s report from {BRAINMAP_RANK_DAY}. It is for self-discovery and fun. It is not a medical, psychological or IQ assessment, and “All India Rank” means the rank among students of the same class who have taken this test.</li>
           <li>Exams must be your own work. We may cancel results or withdraw a certificate if we find cheating or impersonation.</li>
           <li>Every certificate has a credential ID and QR code that anyone can check on our <Link href="/verify">verify page</Link>.</li>
           <li>

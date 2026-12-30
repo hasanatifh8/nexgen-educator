@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BRAINMAP_COURSE_ID, BRAINMAP_TEST_PATH } from "@/lib/brainmap/config";
+import { BRAINMAP_COURSE_ID, BRAINMAP_LAST_DAY, BRAINMAP_RANK_DAY, BRAINMAP_TEST_PATH, brainMapClosed, ranksOut } from "@/lib/brainmap/config";
 import { reportFor } from "@/lib/brainmap/report";
 import { listResults } from "@/lib/brainmap/store";
 import { isAdminEmail, requireAdmin } from "@/lib/dal";
@@ -25,7 +25,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/brain
 
   return (
     <>
-      <AdminTitle title="BrainMap AI" subtitle={`${joined.length} joined, ${ranked.length} finished. Rank is within the student’s class. Reset gives a student a fresh attempt, for example after a power cut.`}
+      <AdminTitle title="BrainMap AI" subtitle={`${joined.length} joined, ${ranked.length} finished. Open till ${BRAINMAP_LAST_DAY}. ${ranksOut() ? `Students have seen their ranks since ${BRAINMAP_RANK_DAY}.` : `Ranks here are only for our team: students see theirs from ${BRAINMAP_RANK_DAY}.`} Rank is within the student’s class. Reset gives a student a fresh attempt, for example after a power cut.`}
         action={<Link href={BRAINMAP_TEST_PATH} className="btn-secondary">Preview the test</Link>} />
       {sp.reset === "1" && <p role="status" className="mt-6 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 ring-1 ring-emerald-200">Done. The student can take the test again.</p>}
       <div className="card mt-6 overflow-hidden">
@@ -33,7 +33,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/brain
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-slate-50 text-xs text-slate-500">
-                <tr>{["Student", "Class", "Rank", "Points", "Time", "Brain Style", "Finished", ""].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr>
+                <tr>{["Student", "Class", ranksOut() ? "Rank" : "Rank so far", "Points", "Time", "Brain Style", "Finished", ""].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {p.items.map((r) => {
@@ -48,7 +48,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/brain
                       <td className="px-4 py-3 whitespace-nowrap">{mins(r.durationMs)}</td>
                       <td className="px-4 py-3">{reportFor(r).style}</td>
                       <td className="px-4 py-3 whitespace-nowrap">{fmtDate(r.finishedAt)}</td>
-                      <td className="px-4 py-3">{u && <ConfirmDelete action={resetBrainMapAction} id={u.id} name={name} label="Reset" question={`Reset the test for ${name}? This deletes their result and certificate, and they can take it again.`} />}</td>
+                      <td className="px-4 py-3">{u && <ConfirmDelete action={resetBrainMapAction} id={u.id} name={name} label="Reset" question={`Reset the test for ${name}? This deletes their result and certificate${brainMapClosed() ? ". The test has closed, so they can’t take it again." : ", and they can take it again."}`} />}</td>
                     </tr>
                   );
                 })}

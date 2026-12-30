@@ -1,4 +1,4 @@
-import { PARTS, SKILLS, SKILL_IDS, type PartId, type SkillId } from "./config";
+import { BRAINMAP_RANK_DAY, PARTS, SKILLS, SKILL_IDS, type PartId, type SkillId } from "./config";
 
 /** Scoring, Brain Styles, report text and ranks. Pure functions; no questions or answers in here. */
 
@@ -146,20 +146,22 @@ export const PERCENTILE_FROM = 20;
 /** More points first; equal points: less time first. */
 const better = (a: BrainMapResult, b: BrainMapResult) => b.points - a.points || a.durationMs - b.durationMs;
 
-export type Standing = {
+/** Before the rank day the browser gets only the date, never a provisional rank. */
+export type Standing = { pending: string } | Ranked;
+type Ranked = {
+  pending?: undefined;
   className: string;
-  /** Students of the same class who have finished so far. */
+  /** Students of the same class who took the test. */
   of: number;
   /** Exact rank for the top 10% of the class. While the class is small: the top 3, if also in the top half. */
   rank?: number;
   /** Share of the other students in the class ranked below this one. Only when it is encouraging (50 or more). */
   percentile?: number;
-  /** Too few finishers for a percentile yet. */
-  early: boolean;
 };
 
-export function standingOf(mine: BrainMapResult, all: BrainMapResult[]): Standing | null {
+export function standingOf(mine: BrainMapResult, all: BrainMapResult[], declared: boolean): Standing | null {
   if (!mine.ranked) return null;
+  if (!declared) return { pending: BRAINMAP_RANK_DAY };
   const group = all.filter((r) => r.ranked && r.className === mine.className);
   const of = group.length;
   const rank = group.filter((r) => better(r, mine) < 0).length + 1;
@@ -169,7 +171,6 @@ export function standingOf(mine: BrainMapResult, all: BrainMapResult[]): Standin
   return {
     className: mine.className,
     of,
-    early,
     ...(rank === 1 || rank <= Math.ceil(of * 0.1) || (rank <= 3 && rank * 2 <= of) ? { rank } : {}),
     ...(percentile !== undefined && percentile >= 50 ? { percentile } : {}),
   };

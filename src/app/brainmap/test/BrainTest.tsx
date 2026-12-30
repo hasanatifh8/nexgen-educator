@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import Pic from "@/components/brainmap/Pic";
 import { IconArrowLeft, IconArrowRight, IconCheck, IconEye, IconTimer } from "@/components/Icons";
-import { BRAINMAP_MINUTES, BRAINMAP_QUESTIONS, BRAINMAP_REPORT_PATH, PARTS, SKILLS, type PartId, type TestQuestion } from "@/lib/brainmap/config";
+import { BRAINMAP_MINUTES, BRAINMAP_QUESTIONS, BRAINMAP_RANK_DAY, BRAINMAP_REPORT_PATH, PARTS, SKILLS, type PartId, type TestQuestion } from "@/lib/brainmap/config";
 import { saveBrainMap, startBrainMap, submitBrainMap } from "../actions";
 
 type Answers = Record<string, number>;
@@ -158,6 +158,7 @@ export default function BrainTest({ name, resuming, preview }: { name: string; r
             "You can take the test only once, so choose a quiet time and place.",
             "Some pictures show for a few seconds and then hide. You see them only once.",
             "Wrong answers don’t lose points, so always try. If two students have equal points, the faster one ranks higher.",
+            `Your report is ready as soon as you finish. Ranks come out on ${BRAINMAP_RANK_DAY}.`,
             "Do it on your own. The report is only useful if the answers are yours.",
           ].map((t) => (
             <li key={t} className="flex gap-3"><IconCheck className="mt-1 h-4 w-4 shrink-0 text-violet-700" /> {t}</li>

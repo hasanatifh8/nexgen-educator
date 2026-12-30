@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { isProfileComplete } from "@/lib/accounts";
-import { BRAINMAP_COURSE_ID, brainMapEligibility } from "@/lib/brainmap/config";
+import { BRAINMAP_CLOSED_TEXT, BRAINMAP_COURSE_ID, brainMapClosed, brainMapEligibility } from "@/lib/brainmap/config";
 import { cashfreeMode } from "@/lib/cashfree";
 import { getCourse } from "@/lib/catalogStore";
 import { getCurrentUser } from "@/lib/dal";
@@ -59,6 +59,7 @@ export async function startOnlinePaymentAction(courseId: string, promoCode: stri
   if (!user || !isProfileComplete(user)) return { ok: false, error: "Please complete your profile before paying." };
   if (!course || course.disabled || course.launch || course.price <= 0) return { ok: false, error: "This course is not available for online payment." };
   if (course.id === BRAINMAP_COURSE_ID) {
+    if (brainMapClosed()) return { ok: false, error: BRAINMAP_CLOSED_TEXT };
     const eligible = brainMapEligibility(user);
     if (!eligible.ok) return { ok: false, error: eligible.message };
   }
