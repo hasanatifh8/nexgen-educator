@@ -31,6 +31,7 @@ export const metadata: Metadata = pageMetadata({
   title: "BrainMap AI: Brain-Strength & AI-Readiness Test (Up to Class 10)",
   description: "A fun online test for school students up to Class 10: 20 puzzle-style questions in 25 minutes. Find your Brain Style, your All India Rank in your class, a 2-page report card, a study plan using AI and a QR certificate. Open till 10 February 2027.",
   path: BRAINMAP_PATH,
+  ownImage: true,
 });
 
 const kids = Baloo_2({ variable: "--font-kids", subsets: ["latin"] });
