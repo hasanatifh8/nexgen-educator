@@ -23,7 +23,7 @@ import {
 } from "./Icons";
 
 const FINDER = "/find-my-course";
-const SCHOOLS = { label: "For Schools", href: "/teachers#institutions" };
+const BRAINMAP = { label: "BrainMap", href: "/brainmap" };
 const ALL_COURSES = { label: "All courses", href: "/courses" };
 const SUPPORT = { label: "Support", href: "/support" };
 const FREE_PROMPTS = { label: "Free AI prompts", href: "/prompts" };
@@ -42,7 +42,7 @@ const COURSE_GROUPS: { title: string; tag: string; tone: string; links: CourseLi
     links: [
       { label: "For school teachers", href: "/teachers", blurb: "Use AI for lesson plans, checking work and everyday teaching", icon: IconBook },
       { label: "For school students", href: "/students#school", blurb: "Classes 6–12: a smart, safe and honest study buddy", icon: IconLightbulb },
-      { label: "BrainMap AI test", href: "/brainmap", blurb: "Up to Class 10: 20 fun questions, your Brain Style and rank", icon: IconSparkles },
+      { label: "For schools & principals", href: "/teachers#institutions", blurb: "Bring AI training to your whole school and request a demo", icon: IconBuilding },
     ],
   },
   {
@@ -57,9 +57,11 @@ const COURSE_GROUPS: { title: string; tag: string; tone: string; links: CourseLi
   },
 ];
 
-const COURSE_PATHS = ["/teachers", "/students", "/brainmap", "/engineering", "/role-ready"];
+const COURSE_PATHS = ["/teachers", "/students", "/engineering", "/role-ready"];
 
 export type NavUser = { firstName: string; lastName: string; plan: "free" | "pro"; isAdmin?: boolean } | null;
+
+const NewBadge = () => <span className="rounded-full bg-accent-strong px-1.5 py-0.5 text-[10px] leading-none font-bold text-white uppercase">New</span>;
 
 function Avatar({ user }: { user: NonNullable<NavUser> }) {
   return (
@@ -215,20 +217,20 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const plainLink = (l: { label: string; href: string }, icon?: ReactNode) => (
+  const plainLink = (l: { label: string; href: string }, badge?: ReactNode) => (
     <Link
       href={l.href}
       aria-current={pathname === l.href ? "page" : undefined}
-      className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-50 hover:text-navy-900 ${
+      className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors hover:bg-slate-50 hover:text-navy-900 ${
         pathname === l.href ? "bg-sky-50 text-brand-ink" : "text-slate-600"
       }`}
     >
-      {icon}
       {l.label}
+      {badge}
     </Link>
   );
 
-  const mobileLink = (l: { label: string; href: string }, extra?: ReactNode) => (
+  const mobileLink = (l: { label: string; href: string }, extra?: ReactNode, badge?: ReactNode) => (
     <Link
       href={l.href}
       onClick={() => setOpen(false)}
@@ -239,6 +241,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
     >
       {extra}
       {l.label}
+      {badge}
     </Link>
   );
 
@@ -249,15 +252,16 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
       }`}
     >
       <nav aria-label="Main" className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Logo />
+        <div className="shrink-0"><Logo /></div>
 
         <ul className="hidden items-center gap-1 lg:flex">
           <CoursesMenu pathname={pathname} />
-          <li>{plainLink(SCHOOLS)}</li>
-          <li>{plainLink(ALL_COURSES, <IconSearch className="h-4 w-4" />)}</li>
-          {/* Wide screens only: at lg the bar is already full. */}
-          <li className="hidden xl:block">{plainLink(FREE_PROMPTS, <IconSparkles className="h-4 w-4" />)}</li>
-          <li>{plainLink(SUPPORT, <IconLifebuoy className="h-4 w-4" />)}</li>
+          <li>{plainLink(BRAINMAP, <NewBadge />)}</li>
+          {/* Signed out, laptops have no room for this one; the Courses menu has it too. */}
+          <li className={user ? "" : "hidden xl:block"}>{plainLink(ALL_COURSES)}</li>
+          {/* Wide screens and signed-out visitors only: otherwise the bar is already full. */}
+          <li className={user ? "hidden" : "hidden xl:block"}>{plainLink(FREE_PROMPTS)}</li>
+          <li>{plainLink(SUPPORT)}</li>
         </ul>
 
         <div className="hidden items-center justify-end gap-2 lg:flex">
@@ -279,7 +283,7 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
                 <Avatar user={user} />
                 <span className="text-sm leading-tight">
                   <span className="block font-semibold text-navy-900">{user.firstName}</span>
-                  <span className="text-xs font-semibold text-brand-ink">{user.isAdmin ? "Administrator" : "My Learning"}</span>
+                  <span className="text-xs font-semibold whitespace-nowrap text-brand-ink">{user.isAdmin ? "Administrator" : "My Learning"}</span>
                 </span>
               </Link>
               <form action={logout}>
@@ -290,8 +294,8 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
             </>
           ) : (
             <>
-              <Link href="/login" className="btn px-3 text-navy-900 hover:text-brand-ink">Log In</Link>
-              <Link href="/register" className="btn-primary">Register free</Link>
+              <Link href="/login" className="btn px-3 whitespace-nowrap text-navy-900 hover:text-brand-ink">Log In</Link>
+              <Link href="/register" className="btn-primary whitespace-nowrap">Register free</Link>
             </>
           )}
         </div>
@@ -329,6 +333,8 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
             <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-xs font-semibold ring-1 ring-orange-200">30 sec</span>
           </Link>
 
+          <div className="mt-2">{mobileLink(BRAINMAP, <IconLightbulb className="h-5 w-5 text-brand-ink" />, <NewBadge />)}</div>
+
           {COURSE_GROUPS.map((g) => (
             <div key={g.title} className="mt-4">
               <p className="flex items-center gap-2 px-3 pb-1 text-xs font-bold tracking-wide text-slate-500 uppercase">
@@ -346,7 +352,6 @@ export function NavbarView({ user, loading = false, pathname }: NavbarProps & { 
 
           <ul className="mt-3 border-t border-slate-100 pt-3">
             {user && !user.isAdmin && <li>{mobileLink({ label: "My Learning", href: "/my-learning" }, <IconBook className="h-5 w-5 text-slate-500" />)}</li>}
-            <li>{mobileLink(SCHOOLS, <IconBuilding className="h-5 w-5 text-slate-500" />)}</li>
             <li>{mobileLink(ALL_COURSES, <IconSearch className="h-5 w-5 text-slate-500" />)}</li>
             <li>{mobileLink(FREE_PROMPTS, <IconSparkles className="h-5 w-5 text-slate-500" />)}</li>
             <li>{mobileLink({ label: "Help & Support", href: SUPPORT.href }, <IconLifebuoy className="h-5 w-5 text-slate-500" />)}</li>
