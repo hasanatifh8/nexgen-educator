@@ -123,7 +123,7 @@ async function Payments() {
       <div className="mt-6 flex gap-3 rounded-2xl bg-sky-50 p-5 text-sm text-sky-900 ring-1 ring-sky-100">
         <IconInfo className="mt-0.5 h-5 w-5 shrink-0" />
         <p>
-          Paid courses are a one-time fee per course, plus 18% GST (BrainMap AI has a flat platform fee and no GST). {onlinePaymentsEnabled() ? "Pay securely online by UPI, card or netbanking and the course unlocks instantly — or, if you prefer, our representative can call you and share the payment details." : "After you enroll, our representative calls you for a short telephonic round and shares the payment details (UPI or bank transfer)."} Once a payment is confirmed, its status updates here.
+          Paid courses are a one-time fee per course, plus 18% GST (BrainMap AI has a flat platform fee instead). {onlinePaymentsEnabled() ? "Pay securely online by UPI, card or netbanking and the course unlocks instantly — or, if you prefer, our representative can call you and share the payment details." : "After you enroll, our representative calls you for a short telephonic round and shares the payment details (UPI or bank transfer)."} Once a payment is confirmed, its status updates here.
         </p>
       </div>
       <p className="mt-4 text-sm text-slate-600">

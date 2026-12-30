@@ -220,7 +220,7 @@ export default function BrainMapPage() {
                 <a href="#samples" className={`${k.toy} bg-[#d6156b] px-7 text-white`}>Try a puzzle now <IconArrowRight className="h-5 w-5" /></a>
                 <a href="#join" className={`${k.toy} bg-white px-7`}>Take the test for ₹{BRAINMAP_PRICE}</a>
               </div>
-              <p className="mt-5 text-lg leading-snug font-semibold">₹{BRAINMAP_PRICE} + ₹{BRAINMAP_PLATFORM_FEE} platform fee. No GST added, no other charges.</p>
+              <p className="mt-5 text-lg leading-snug font-semibold">₹{BRAINMAP_PRICE} + ₹{BRAINMAP_PLATFORM_FEE} platform fee. No other charges.</p>
               <dl className="mt-6 grid max-w-xl grid-cols-2 gap-3 sm:gap-4">
                 {[["Test open till", BRAINMAP_LAST_DAY, "bg-white"], ["Ranks come out on", BRAINMAP_RANK_DAY, "bg-[var(--mint)]"]].map(([t, d, bg]) => (
                   <div key={t} className={`rounded-2xl border-[3px] border-[#0f2a4a] px-4 py-2.5 ${bg}`}><dt className="font-semibold">{t}</dt><dd className="text-xl leading-tight font-extrabold sm:text-2xl">{d}</dd></div>

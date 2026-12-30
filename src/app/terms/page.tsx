@@ -35,7 +35,7 @@ export default function TermsPage() {
         <h2 id="fees">Course fees and payment</h2>
         <ul>
           <li>Registration is free. Each paid course has a one-time fee, shown on the course page, plus 18% GST. There is no subscription.</li>
-          <li>The BrainMap AI test has a one-time fee plus a flat platform fee, both shown before you pay. No GST is added on top.</li>
+          <li>The BrainMap AI test has a one-time fee plus a flat platform fee, both shown before you pay.</li>
           <li>You can pay online by UPI, card or net banking through our payment partners, or ask our representative to call you first.</li>
           <li>A paid course unlocks after we receive your payment.</li>
           <li>If a payment fails or you are charged twice, contact us and we will put it right.</li>
