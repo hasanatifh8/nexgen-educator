@@ -9,6 +9,8 @@ export type BrainMapResult = {
   /** Class and school when the test was taken; ranks are within this class for good. */
   className: string;
   school: string;
+  /** Question set. Missing = the first, easier set; ranks never mix the two. */
+  set?: 2;
   points: number;
   maxPoints: number;
   correct: number;
@@ -146,6 +148,9 @@ export const PERCENTILE_FROM = 20;
 /** More points first; equal points: less time first. */
 const better = (a: BrainMapResult, b: BrainMapResult) => b.points - a.points || a.durationMs - b.durationMs;
 
+/** Students ranked against each other: same class, same question set. */
+export const sameGroup = (a: BrainMapResult, b: BrainMapResult) => a.className === b.className && a.set === b.set;
+
 /** Before the rank day the browser gets only the date, never a provisional rank. */
 export type Standing = { pending: string } | Ranked;
 type Ranked = {
@@ -162,7 +167,7 @@ type Ranked = {
 export function standingOf(mine: BrainMapResult, all: BrainMapResult[], declared: boolean): Standing | null {
   if (!mine.ranked) return null;
   if (!declared) return { pending: BRAINMAP_RANK_DAY };
-  const group = all.filter((r) => r.ranked && r.className === mine.className);
+  const group = all.filter((r) => r.ranked && sameGroup(r, mine));
   const of = group.length;
   const rank = group.filter((r) => better(r, mine) < 0).length + 1;
   const below = group.filter((r) => better(mine, r) < 0).length;

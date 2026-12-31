@@ -142,7 +142,7 @@ export default function BrainTest({ name, resuming, preview }: { name: string; r
     return (
       <div className="card mx-auto max-w-2xl p-6 sm:p-10">
         <h1 className="font-display text-3xl font-bold tracking-tight text-navy-900">{resuming ? `Welcome back, ${name}` : `Ready, ${name}?`}</h1>
-        <p className="mt-2 text-lg text-slate-600">{resuming ? "Your test is still running and your answers are saved. Carry on from where you stopped." : "There is nothing to memorise. Just think, and enjoy the puzzles."}</p>
+        <p className="mt-2 text-lg text-slate-600">{resuming ? "Your test is still running and your answers are saved. Carry on from where you stopped." : "There is no syllabus. Read slowly, think in steps, and enjoy the puzzles."}</p>
         <ol className="mt-6 divide-y divide-slate-100 rounded-xl ring-1 ring-slate-200">
           {([1, 2, 3] as PartId[]).map((p) => (
             <li key={p} className="flex items-center gap-4 px-4 py-3">
@@ -155,8 +155,9 @@ export default function BrainTest({ name, resuming, preview }: { name: string; r
         <ul className="mt-6 space-y-2.5 text-slate-700">
           {[
             `${BRAINMAP_QUESTIONS} questions in ${BRAINMAP_MINUTES} minutes. The clock doesn’t stop once you begin.`,
+            "These puzzles are meant to be tough. Keep a pencil and paper for rough work, and skip a question if you are stuck: you can come back to it.",
             "You can take the test only once, so choose a quiet time and place.",
-            "Some pictures show for a few seconds and then hide. You see them only once.",
+            "Some pictures show for a few seconds and then hide. You see them only once, so use your memory and don’t write them down.",
             "Wrong answers don’t lose points, so always try. If two students have equal points, the faster one ranks higher.",
             `Your report is ready as soon as you finish. Ranks come out on ${BRAINMAP_RANK_DAY}.`,
             "Do it on your own. The report is only useful if the answers are yours.",

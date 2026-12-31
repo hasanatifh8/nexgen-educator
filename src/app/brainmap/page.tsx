@@ -244,7 +244,7 @@ export default function BrainMapPage() {
           <div className="bg-[var(--sky)]"><Drip from="var(--cream)" /></div>
           <div className={`${wrap} pt-10 pb-16 lg:pb-24`}>
             <h2 className={h2}>{BRAINMAP_QUESTIONS} questions. {BRAINMAP_MINUTES} minutes. 3 levels.</h2>
-            <p className={lede}>It starts easy and gets trickier. How far can your brain go?</p>
+            <p className={lede}>It starts tricky and gets tougher. How far can your brain go?</p>
             <Board cols={5} className="mx-auto mt-12 grid max-w-md sm:hidden" />
             <Board cols={10} className="mt-12 hidden sm:grid" />
             <ol className="mt-14 grid gap-6 md:grid-cols-3">

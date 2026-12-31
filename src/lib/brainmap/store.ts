@@ -3,6 +3,7 @@ import { getJson, setJson, withLock } from "../store";
 import { awardCertificate, findUserById, markLessonComplete, revokeCertificate, clearLessonProgress } from "../users";
 import { BRAINMAP_CERT_TITLE, BRAINMAP_COURSE_ID, BRAINMAP_LESSON_ID, BRAINMAP_MINUTES, BRAINMAP_PROGRAM_ID, type TestQuestion } from "./config";
 import { QUESTIONS } from "./questions";
+import { FIRST_QUESTIONS } from "./questionsFirst";
 import { reportFor, scoreTest, type BrainMapResult } from "./report";
 
 /**
@@ -64,15 +65,19 @@ export function openAttempt(who: { userId: string; className: string; school: st
   });
 }
 
+/** The question set this attempt was started with. */
+const isFirstSet = (a: Attempt) => !(QUESTIONS[0].id in a.optionOrder);
+const bankOf = (a: Attempt) => (isFirstSet(a) ? FIRST_QUESTIONS : QUESTIONS);
+
 /** The questions as this student sees them: options in their own order, no answers or explanations. */
 export const questionsFor = (a: Attempt): TestQuestion[] =>
-  QUESTIONS.map(({ id, part, skill, story, prompt, picture, study, options }) => ({ id, part, skill, story, prompt, picture, study, options: a.optionOrder[id].map((i) => options[i]) }));
+  bankOf(a).map(({ id, part, skill, story, prompt, picture, study, options }) => ({ id, part, skill, story, prompt, picture, study, options: a.optionOrder[id].map((i) => options[i]) }));
 
 /** Keeps only real question ids and option positions. */
-function clean(input: unknown): Answers {
+function clean(a: Attempt, input: unknown): Answers {
   const out: Answers = {};
   if (!input || typeof input !== "object") return out;
-  for (const q of QUESTIONS) {
+  for (const q of bankOf(a)) {
     const v = (input as Record<string, unknown>)[q.id];
     if (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < q.options.length) out[q.id] = v;
   }
@@ -85,7 +90,7 @@ export function saveAnswers(userId: string, attemptId: string, input: unknown, s
     const a = await getAttempt(userId);
     if (!a || a.id !== attemptId) return null;
     if (isOver(a)) return a;
-    a.answers = clean(input);
+    a.answers = clean(a, input);
     if (submit) a.submittedAt = Math.min(Date.now(), a.endsAt);
     await setJson(attemptKey(userId), a);
     return a;
@@ -99,14 +104,15 @@ export function saveAnswers(userId: string, attemptId: string, input: unknown, s
 export async function finishAttempt(userId: string): Promise<BrainMapResult | null> {
   const a = await getAttempt(userId);
   if (!a || !isOver(a)) return null;
-  const right = new Set(QUESTIONS.filter((q) => a.answers[q.id] !== undefined && a.optionOrder[q.id]?.[a.answers[q.id]] === 0).map((q) => q.id));
+  const bank = bankOf(a);
+  const right = new Set(bank.filter((q) => a.answers[q.id] !== undefined && a.optionOrder[q.id]?.[a.answers[q.id]] === 0).map((q) => q.id));
   const finished = a.submittedAt ?? a.endsAt;
   const result = await withLock(RESULTS_KEY, async () => {
     const all = await listResults();
     const existing = all.find((r) => r.attemptId === a.id);
     if (existing) return existing;
     const { className, school, ranked } = a;
-    const r: BrainMapResult = { userId, attemptId: a.id, className, school, ranked, ...scoreTest(QUESTIONS, right), durationMs: finished - a.startedAt, finishedAt: new Date(finished).toISOString() };
+    const r: BrainMapResult = { userId, attemptId: a.id, className, school, ranked, ...(isFirstSet(a) ? {} : { set: 2 as const }), ...scoreTest(bank, right), durationMs: finished - a.startedAt, finishedAt: new Date(finished).toISOString() };
     await setJson(RESULTS_KEY, [...all.filter((x) => x.userId !== userId), r]);
     return r;
   });

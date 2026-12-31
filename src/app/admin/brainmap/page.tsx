@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { BRAINMAP_COURSE_ID, BRAINMAP_LAST_DAY, BRAINMAP_RANK_DAY, BRAINMAP_TEST_PATH, brainMapClosed, ranksOut } from "@/lib/brainmap/config";
-import { reportFor } from "@/lib/brainmap/report";
+import { reportFor, sameGroup } from "@/lib/brainmap/report";
 import { listResults } from "@/lib/brainmap/store";
 import { isAdminEmail, requireAdmin } from "@/lib/dal";
 import { fmtDate } from "@/lib/learner";
@@ -17,7 +17,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/brain
   const [sp, users, results] = await Promise.all([searchParams, listUsers(), listResults()]);
   const byId = new Map(users.map((u) => [u.id, u]));
   const ranked = results.filter((r) => r.ranked);
-  const place = (r: (typeof ranked)[number]) => ranked.filter((x) => x.className === r.className && (x.points > r.points || (x.points === r.points && x.durationMs < r.durationMs))).length + 1;
+  const place = (r: (typeof ranked)[number]) => ranked.filter((x) => sameGroup(x, r) && (x.points > r.points || (x.points === r.points && x.durationMs < r.durationMs))).length + 1;
   const joined = users.filter((u) => !isAdminEmail(u.email) && u.assignedCourses.includes(BRAINMAP_COURSE_ID));
   const finished = new Set(results.map((r) => r.userId));
   const waiting = joined.filter((u) => !finished.has(u.id));
@@ -25,7 +25,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/brain
 
   return (
     <>
-      <AdminTitle title="BrainMap AI" subtitle={`${joined.length} joined, ${ranked.length} finished. Open till ${BRAINMAP_LAST_DAY}. ${ranksOut() ? `Students have seen their ranks since ${BRAINMAP_RANK_DAY}.` : `Ranks here are only for our team: students see theirs from ${BRAINMAP_RANK_DAY}.`} Rank is within the student’s class. Reset gives a student a fresh attempt, for example after a power cut.`}
+      <AdminTitle title="BrainMap AI" subtitle={`${joined.length} joined, ${ranked.length} finished. Open till ${BRAINMAP_LAST_DAY}. ${ranksOut() ? `Students have seen their ranks since ${BRAINMAP_RANK_DAY}.` : `Ranks here are only for our team: students see theirs from ${BRAINMAP_RANK_DAY}.`} Rank is within the student’s class. “Old easy set” marks tests started before the questions were made harder; they are ranked separately, and Reset lets those students take the new test. Reset gives a student a fresh attempt, for example after a power cut.`}
         action={<Link href={BRAINMAP_TEST_PATH} className="btn-secondary">Preview the test</Link>} />
       {sp.reset === "1" && <p role="status" className="mt-6 rounded-lg bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 ring-1 ring-emerald-200">Done. The student can take the test again.</p>}
       <div className="card mt-6 overflow-hidden">
@@ -44,7 +44,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/admin/brain
                       <td className="px-4 py-3">{u ? <Link href={`/admin/users/${u.id}`} className="font-semibold text-navy-900 hover:text-brand-ink">{name}</Link> : name}<span className="block text-xs text-slate-500">{r.school}</span></td>
                       <td className="px-4 py-3">{r.className}</td>
                       <td className="px-4 py-3 font-semibold text-navy-900">{place(r)}</td>
-                      <td className="px-4 py-3">{r.points}/{r.maxPoints}</td>
+                      <td className="px-4 py-3">{r.points}/{r.maxPoints}{!r.set && <span className="block text-xs font-semibold text-accent-deep">Old easy set</span>}</td>
                       <td className="px-4 py-3 whitespace-nowrap">{mins(r.durationMs)}</td>
                       <td className="px-4 py-3">{reportFor(r).style}</td>
                       <td className="px-4 py-3 whitespace-nowrap">{fmtDate(r.finishedAt)}</td>

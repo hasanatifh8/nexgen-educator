@@ -87,9 +87,9 @@ export const SKILLS: Record<SkillId, { name: string; sub: string; feels: string;
 export type PartId = 1 | 2 | 3;
 /** Points per correct answer rise with the part, so the harder questions separate the top ranks. */
 export const PARTS: Record<PartId, { title: string; level: string; range: string; points: number; text: string }> = {
-  1: { title: "Warm-Up", level: "Easy", range: "Questions 1–7", points: 1, text: "Fun picture patterns, shape matching and simple “odd one out” puzzles, so every student starts with confidence." },
-  2: { title: "Brain Strengths", level: "Medium", range: "Questions 8–15", points: 2, text: "Everyday thinking questions that measure memory, focus, words and visual imagination." },
-  3: { title: "Smart Challenge", level: "Hard", range: "Questions 16–20", points: 3, text: "Step-by-step logic and real-life AI thinking questions that help separate the Top 10% All India Rankers." },
+  1: { title: "Warm-Up", level: "Tricky", range: "Questions 1–7", points: 1, text: "Picture patterns, turned shapes and “find the mistake” puzzles. Fun, but look twice before you answer." },
+  2: { title: "Brain Strengths", level: "Hard", range: "Questions 8–15", points: 2, text: "Puzzles with more than one step that test memory, focus, words and visual imagination." },
+  3: { title: "Smart Challenge", level: "Expert", range: "Questions 16–20", points: 3, text: "Tough step-by-step logic and AI thinking questions that help separate the Top 10% All India Rankers." },
 };
 
 export type Eligibility = { ok: true } | { ok: false; reason: "not-school" | "class"; message: string };

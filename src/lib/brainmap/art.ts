@@ -34,12 +34,14 @@ export function shape(name: ShapeName, r = 24) {
 }
 
 /** A regular shape with `dots` dots inside, for the “secret rule” puzzle. */
-export function dotted(name: ShapeName, dots: number) {
+export const dotted = (name: ShapeName, dots: number) => svg(110, 100, dottedShape(name, dots));
+function dottedShape(name: ShapeName, dots: number) {
+  const far = name === "triangle" ? 10 : 14; // triangles have less room, so their dots stay closer in
   const around = Array.from({ length: dots }, (_, i) => {
-    const a = ((-90 + (360 / dots) * i) * Math.PI) / 180;
-    return `<circle cx="${(13 * Math.cos(a)).toFixed(1)}" cy="${(13 * Math.sin(a) + (name === "triangle" ? 5 : 0)).toFixed(1)}" r="3.6" fill="${INK}"/>`;
+    const a = (((dots === 2 ? 0 : -90) + (360 / dots) * i) * Math.PI) / 180;
+    return `<circle cx="${(far * Math.cos(a)).toFixed(1)}" cy="${(far * Math.sin(a) + (name === "triangle" ? 3 : 0)).toFixed(1)}" r="4.4" fill="${INK}"/>`;
   }).join("");
-  return svg(110, 100, at(55, name === "triangle" ? 56 : 50, shape(name, 36) + around));
+  return at(55, name === "triangle" ? 56 : 50, shape(name, 36) + around);
 }
 
 /** A robot, in colour or as a shadow. */
@@ -77,7 +79,7 @@ export type Thing = keyof typeof THINGS;
 
 /** Objects in a row on a desk. */
 export const desk = (items: Thing[]) =>
-  svg(400, 120, `<rect x="6" y="80" width="388" height="16" rx="5" fill="#d6a56f" ${S}/>${items.map((t, i) => at(18 + i * 75, 20, THINGS[t])).join("")}`);
+  svg(items.length * 75 + 25, 120, `<rect x="6" y="80" width="${items.length * 75 + 13}" height="16" rx="5" fill="#d6a56f" ${S}/>${items.map((t, i) => at(18 + i * 75, 20, THINGS[t])).join("")}`);
 
 /** A 5 × 4 map with the start square bottom-left. Cells are [column, row], counted from the bottom-left as 1. */
 export function map(things: [Thing, number, number][]) {
@@ -89,7 +91,7 @@ export function map(things: [Thing, number, number][]) {
 }
 
 /** The park scene for “what quietly changed?”. */
-export function park(apples: number) {
+export function park(apples: number, { flag = C.pink, windows = 2 }: { flag?: string; windows?: 1 | 2 } = {}) {
   const spots = [[262, 62], [292, 48], [318, 72], [284, 86], [310, 100]].slice(0, apples);
   const bird = (x: number, y: number) => `<path d="M${x} ${y} q8 -9 14 0 q6 -9 14 0" stroke="${INK}" stroke-width="3"/>`;
   return svg(400, 220, `
@@ -97,10 +99,10 @@ export function park(apples: number) {
     <circle cx="46" cy="42" r="20" fill="${C.yellow}" ${S}/>
     ${bird(110, 36)}${bird(154, 54)}${bird(194, 30)}
     <rect x="60" y="100" width="104" height="80" fill="#fef3c7" ${S}/><path d="M48 104 L112 62 L176 104 z" fill="${C.orange}" ${S}/>
-    <rect x="72" y="118" width="22" height="20" fill="#fff" ${S}/><rect x="130" y="118" width="22" height="20" fill="#fff" ${S}/><rect x="102" y="142" width="20" height="38" fill="${C.violet}" ${S}/>
+    <rect x="72" y="118" width="22" height="20" fill="#fff" ${S}/>${windows === 2 ? `<rect x="130" y="118" width="22" height="20" fill="#fff" ${S}/>` : ""}<rect x="102" y="142" width="20" height="38" fill="${C.violet}" ${S}/>
     <rect x="280" y="118" width="16" height="66" fill="#a16207" ${S}/><circle cx="290" cy="76" r="48" fill="${C.green}" ${S}/>
     ${spots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#ef4444" ${S}/>`).join("")}
-    <path d="M364 188 V96" ${S} stroke-width="4"/><path d="M364 98 h26 v20 h-26 z" fill="${C.pink}" ${S}/>
+    <path d="M364 188 V96" ${S} stroke-width="4"/><path d="M364 98 h26 v20 h-26 z" fill="${flag}" ${S}/>
     <g transform="translate(196 162)"><rect x="6" y="8" width="34" height="16" rx="7" fill="#d6a56f" ${S}/><circle cx="44" cy="6" r="9" fill="#d6a56f" ${S}/><path d="M12 24 v10 M34 24 v10 M6 12 l-8 -8" ${S}/></g>`);
 }
 
@@ -112,7 +114,7 @@ export function bars() {
 
 /** Number code on shapes. */
 export const code = (items: [ShapeName, number][]) =>
-  svg(400, 100, items.map(([s, n], i) => at(44 + i * 78, 50, shape(s, 32) + label(0, s === "triangle" ? 12 : 7, n, 21))).join(""));
+  svg(items.length * 78 + 10, 100, items.map(([s, n], i) => at(44 + i * 78, 50, shape(s, 32) + label(0, s === "triangle" ? 12 : 7, n, 21))).join(""));
 
 export const row = (items: (ShapeName | "?")[]) =>
   svg(items.length * 62 + 10, 72, items.map((s, i) => at(36 + i * 62, s === "triangle" ? 40 : 36, s === "?" ? `<rect x="-24" y="-24" width="48" height="48" rx="8" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-dasharray="5 6"/>${label(0, 9, "?", 26)}` : shape(s, 22))).join(""));
@@ -130,8 +132,8 @@ export const layouts = {
 export const sheet = (holes: [number, number][]) =>
   svg(120, 120, `<rect x="10" y="10" width="100" height="100" fill="#fff7ed" ${S}/><path d="M60 10 V110 M10 60 H110" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 5"/>${holes.map(([x, y]) => `<circle cx="${10 + x}" cy="${10 + y}" r="5.5" fill="${INK}"/>`).join("")}`);
 
-/** The same sheet being folded: right half over left, then top half down, then one hole near the folded corner. */
-export const folding = () => {
+/** The same sheet being folded: right half over left, then top half down, then punched. Holes are placed as on `sheet`. */
+export const folding = (holes: [number, number][] = [[38, 62]]) => {
   const arrow = (x: number) => `<path d="M${x} 74 h22 m-8 -7 l8 7 l-8 7" ${S}/>`;
   const ghost = `fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 5"`;
   return svg(560, 150, `
@@ -141,6 +143,37 @@ export const folding = () => {
     ${arrow(278)}
     <rect x="314" y="24" width="100" height="100" ${ghost}/><rect x="314" y="74" width="50" height="50" fill="#fdba74" ${S}/>
     ${arrow(420)}
-    <rect x="450" y="24" width="100" height="100" ${ghost}/><rect x="450" y="74" width="50" height="50" fill="#fdba74" ${S}/><circle cx="488" cy="86" r="5.5" fill="${INK}"/>
+    <rect x="450" y="24" width="100" height="100" ${ghost}/><rect x="450" y="74" width="50" height="50" fill="#fdba74" ${S}/>${holes.map(([x, y]) => `<circle cx="${450 + x}" cy="${24 + y}" r="5.5" fill="${INK}"/>`).join("")}
     ${label(64, 144, "1. Fold", 13)}${label(214, 144, "2. Fold again", 13)}${label(364, 144, "3. Folded", 13)}${label(500, 144, "4. Punch", 13)}`);
 };
+
+/** A 3 × 3 grid of dotted shapes with the last box empty. */
+export const matrix = (cells: [ShapeName, number][]) =>
+  svg(346, 316, Array.from({ length: 9 }, (_, i) => {
+    const x = 5 + (i % 3) * 112;
+    const y = 5 + Math.floor(i / 3) * 102;
+    const c = cells[i];
+    return `<rect x="${x}" y="${y}" width="112" height="102" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>${at(x + 1, y + 1, c ? dottedShape(c[0], c[1]) : label(55, 63, "?", 38))}`;
+  }).join(""));
+
+/** Number-machine cards: what went in, and what came out. */
+export const machine = (pairs: [number, number][]) =>
+  svg(pairs.length * 78 + 6, 128, pairs.map(([a, b], i) => at(6 + i * 78, 6, `<rect width="66" height="116" rx="12" fill="#ede9fe" ${S}/>${label(33, 36, a, 24)}<path d="M33 48 v20 m-7 -7 l7 7 l7 -7" ${S}/>${label(33, 101, b, 24, "#6d28d9")}`)).join(""));
+
+/** A five-square tile, given quarter turns and, for the wrong answers, a flip. */
+export function tile(turns: number, flipped = false) {
+  const cells = [[1, 0], [2, 0], [0, 1], [1, 1], [1, 2]].map(([a, b]) => {
+    let [x, y] = [flipped ? 2 - a : a, b];
+    for (let i = 0; i < turns; i++) [x, y] = [2 - y, x];
+    return `<rect x="${10 + x * 30}" y="${10 + y * 30}" width="30" height="30" fill="${C.orange}" ${S}/>`;
+  });
+  return svg(110, 110, cells.join(""));
+}
+
+/** Six joined squares that fold into a cube, in steps from top left to bottom right. */
+export const net = (faces: ShapeName[]) =>
+  svg(268, 204, [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]].map(([x, y], i) => at(6 + x * 64, 6 + y * 64, `<rect width="64" height="64" fill="#fff7ed" ${S}/>${at(32, faces[i] === "triangle" ? 36 : 32, shape(faces[i], 19))}`)).join(""));
+
+/** Pieces of chain, three links each. */
+export const chains = (n: number) =>
+  svg(n * 104 + 8, 60, Array.from({ length: n }, (_, i) => [0, 1, 2].map((j) => `<ellipse cx="${28 + i * 104 + j * 26}" cy="30" rx="18" ry="11" stroke="${j === 1 ? C.orange : "#64748b"}" stroke-width="6"/>`).join("")).join(""));
