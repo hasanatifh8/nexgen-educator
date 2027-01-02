@@ -395,7 +395,7 @@ async function CourseOverview({ params, searchParams }: { params: P["params"]; s
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold text-navy-900">{m.title}</span>
                         <span className="text-xs text-slate-500">
-                          {m.lessons.length} lessons · {m.lessons.reduce((n, l) => n + l.minutes, 0)} min
+                          {m.lessons.length} {m.lessons.length === 1 ? "lesson" : "lessons"} · {m.lessons.reduce((n, l) => n + l.minutes, 0)} min
                           {unlocked && doneInModule > 0 && <> · <span className="font-semibold text-emerald-600">{doneInModule}/{m.lessons.length} done</span></>}
                         </span>
                       </span>

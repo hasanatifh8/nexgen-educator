@@ -36,7 +36,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Role-Ready Tracks for IT Jobs: Live 1:1 Mock Interview with an Industry Expert",
   description:
-    "Prepare for fresher IT jobs in India: Software Engineer, Data Analyst and AI Engineer tracks. Learn what each role’s tests ask, take two mock exams, then a live 1:1 mock interview with a senior industry expert (not AI) and a written scorecard.",
+    "Prepare for fresher IT jobs in India: Software Engineer, Data Analyst, AI Engineer, SOC Analyst and Agentic AI tracks. Learn what each role’s tests ask, take two mock exams, then a live 1:1 mock interview with a senior industry expert (not AI) and a written scorecard.",
   path: "/role-ready",
 });
 
@@ -73,8 +73,8 @@ const VALUE = [
 ];
 
 const STEPS = [
-  { icon: IconTarget, title: "Pick your target role", body: "Software Engineer, Data Analyst, AI Engineer or SOC Analyst: roles in demand for freshers, chosen from 2026 hiring and industry data." },
-  { icon: IconBook, title: "Learn what the role is tested on", body: "18 to 22 short lessons with worked examples, real code, queries and logs, and how each hiring round works at IT companies." },
+  { icon: IconTarget, title: "Pick your target role", body: "Software Engineer, Data Analyst, AI Engineer, SOC Analyst or Agentic AI Engineer: roles in demand, chosen from 2026 hiring and industry data." },
+  { icon: IconBook, title: "Learn what the role is tested on", body: "18 to 23 lessons with worked examples, real code, queries and logs, and how each hiring round works at IT companies." },
   { icon: IconTimer, title: "Take two mock exams", body: "A practice paper with every answer explained, then a strict role assessment that unlocks your live interview." },
   { icon: IconUsers, title: "Face a real interviewer", body: "Pick times that suit you, meet a senior industry expert on video, then get your written scorecard by email." },
 ];
@@ -105,7 +105,7 @@ const FAQ = [
   },
   {
     q: "Which track should I choose?",
-    a: "Software Engineer suits B.Tech, BCA and MCA graduates. AI Engineer is a tech track that needs Python. SOC Analyst suits IT and computer science graduates (BCA, B.Sc IT, B.Tech, MCA) who want a cybersecurity career. Data Analyst is open to any degree, including B.Com, B.Sc and BBA. Not sure? Ask for a call below and we’ll help you choose.",
+    a: "Software Engineer suits B.Tech, BCA and MCA graduates. AI Engineer is a tech track that needs Python. Agentic AI Engineer is the advanced one, for people who already build with Python and web APIs. SOC Analyst suits IT and computer science graduates (BCA, B.Sc IT, B.Tech, MCA) who want a cybersecurity career. Data Analyst is open to any degree, including B.Com, B.Sc and BBA. Not sure? Ask for a call below and we’ll help you choose.",
   },
   { q: "Do I get a certificate?", a: "No. Role-Ready Tracks are interview preparation, not a certificate course. What you get is real practice, a written scorecard and an honest view of how ready you are." },
   {
@@ -120,6 +120,7 @@ const AUDIENCE: Record<string, string> = {
   "role-ready-data-analyst": "Any degree · B.Com, B.Sc, BBA, B.Tech",
   "role-ready-ai-engineer": "Tech track · Python required",
   "role-ready-soc-analyst": "IT track · BCA, B.Sc IT, B.Tech",
+  "role-ready-agentic-ai": "Advanced tech track · For developers",
 };
 
 const tracksIn = ({ programs, courses }: Catalog) =>
@@ -146,7 +147,7 @@ async function TrackCards() {
         return (
           <article
             key={p.id}
-            className={`group flex flex-col justify-between rounded-3xl border border-slate-200 border-t-4 bg-white p-7 shadow-card transition-all duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1 ${i % 2 ? "border-t-accent" : "border-t-navy-900"}`}
+            className={`group flex flex-col justify-between rounded-3xl border border-slate-200 border-t-4 bg-white p-7 shadow-card transition-all duration-300 hover:shadow-xl lg:last:odd:col-span-2 motion-safe:hover:-translate-y-1 ${i % 2 ? "border-t-accent" : "border-t-navy-900"}`}
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -327,11 +328,11 @@ export default function RoleReadyPage() {
           <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <Eyebrow>Choose your role</Eyebrow>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">Four tracks, built around how IT companies hire.</h2>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">Five tracks, built around how IT companies hire.</h2>
               <p className="mt-3 text-slate-600">Every track includes the lessons, both mock exams and the live mock interview. The price you see is the price you pay, with GST shown.</p>
             </div>
             <div className="mt-12">
-              <Suspense fallback={<div className="grid gap-8 lg:grid-cols-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-[34rem] animate-pulse rounded-3xl bg-white ring-1 ring-slate-200" />)}</div>}>
+              <Suspense fallback={<div className="grid gap-8 lg:grid-cols-2">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="h-[34rem] animate-pulse rounded-3xl bg-white ring-1 ring-slate-200" />)}</div>}>
                 <TrackCards />
               </Suspense>
             </div>
