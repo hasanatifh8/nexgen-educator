@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Careers — jobs and internships at NextGen Educator",
   description: HIRING_PAUSED
     ? "Careers at NextGen Educator in Vadodara, Pune and Prayagraj. We’ve paused hiring for now and aren’t taking applications for any role or internship. Please check back later."
-    : "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering, marketing, advertising and brand promotion (many remote) and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students.",
+    : "Join NextGen Educator in Vadodara, Pune, Prayagraj or remotely. Open roles in AI training, content, research and analytics, engineering, marketing, school partnerships and brand promotion (many remote) and admissions, plus paid internships for CSE, IT, MCA and MBA (Marketing, HR) students, and school outreach internships for any degree.",
   path: "/careers",
 });
 
@@ -122,9 +122,9 @@ async function Openings() {
             <div>
               <span className="eyebrow">Student internship programme</span>
               <h2 className="section-title mt-4">Paid internships for students</h2>
-              <p className="section-lede">3- and 6-month internships for CSE, IT and MCA students, and for MBA students in Marketing and HR. Real projects, a mentor, a monthly stipend and a certificate — and pre-placement offers for our best interns.</p>
+              <p className="section-lede">3- and 6-month internships for CSE, IT and MCA students, for MBA students in Marketing and HR, and for students of any degree in school outreach. Real projects, a mentor, a monthly stipend and a certificate — and pre-placement offers for our best interns.</p>
               <ul className="mt-6 space-y-2 text-sm text-slate-700">
-                {["Monthly stipend, paid on time", "Internship certificate and letter of recommendation", "Hybrid or remote options for most roles", "Pre-placement offer (PPO) for strong performers"].map((t) => (
+                {["Monthly stipend, paid on time", "Internship certificate and letter of recommendation", "Hybrid or remote options for some roles", "Pre-placement offer (PPO) for strong performers"].map((t) => (
                   <li key={t} className="flex items-center gap-2"><IconBadge className="h-4 w-4 shrink-0 text-violet-600" /> {t}</li>
                 ))}
               </ul>
@@ -164,7 +164,7 @@ export default function CareersPage() {
             <p className="mt-6 max-w-2xl text-lg text-slate-300">
               {HIRING_PAUSED
                 ? "We’re an ed-tech team in Vadodara, Pune and Prayagraj. We’ve paused hiring for all roles and internships for now."
-                : "We’re a fast-growing ed-tech team in Vadodara, Pune and Prayagraj. We’re hiring trainers, writers, analysts, engineers and counsellors — and paid interns from CSE, IT, MCA and MBA programmes."}
+                : "We’re a fast-growing ed-tech team in Vadodara, Pune and Prayagraj. We’re hiring trainers, writers, analysts, engineers, counsellors and school partnership executives — and paid interns from CSE, IT, MCA, MBA and other programmes."}
             </p>
             {!HIRING_PAUSED && (
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
